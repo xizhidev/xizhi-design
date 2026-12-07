@@ -70,57 +70,17 @@ export const components = {
     return { ...doc, code: "import '@xizhi/design/blocknote.css';\n" + doc.code };
   })(),
 
-  AiEmbeddedAppCard: {
-    id: "ai-embedded-app-card",
-    title: "MCP App 对话卡片",
-    description: "在助手回复里承载 MCP 工具返回的交互界面，例如披萨选择器、预约表单或配置面板。用户可以直接操作应用，再把选择带回会话。卡片也可承载宿主已经渲染的 React 面板。",
-    api: "children 接收宿主渲染的应用内容。loading 显示加载指示，error 显示失败原因，fallback 提供原始工具结果。fullscreen 默认开启。下方示例使用 Work monorepo 内部的 McpAppFrame 处理资源加载、沙箱和 ui/message；独立项目可用自己的 MCP Apps 宿主接入相同的卡片和草稿流程。",
-    code: `import { useAui } from "@assistant-ui/react";
-import { McpAppFrame, type McpAppFrameProps } from "@xizhi/agent-react";
-import { EmbeddedAppCard } from "@xizhi/design/ai-elements";
-
-// 放在对话的工具结果区域，与 Composer 共用 AssistantRuntimeProvider。
-// presentation 来自宿主解析后的 MCP 工具结果。
-// sandboxUrl 由宿主提供，指向已部署的 MCP App 沙箱入口。
-type Props = Pick<McpAppFrameProps, "presentation" | "output" | "sandboxUrl">;
-
-export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
-  const aui = useAui();
-
-  return (
-    <McpAppFrame
-      presentation={presentation}
-      output={output}
-      sandboxUrl={sandboxUrl}
-      onMessage={(text) => {
-        // 披萨应用通过 ui/message 回传选择。追加到已有草稿，交给用户确认。
-        const composer = aui.thread.composer();
-        const draft = composer.getState().text;
-        composer.setText(draft.trim() ? draft + "\\n" + text : text);
-      }}
-    >
-      {({ status, loadingDelayed, error }, frame) => (
-        <EmbeddedAppCard
-          heading="披萨选择器"
-          loading={status === "loading" && loadingDelayed}
-          statusText={status === "received" ? "已填入输入框" : undefined}
-          error={error}
-          fallback={error ? output : undefined}
-        >
-          {frame}
-        </EmbeddedAppCard>
-      )}
-    </McpAppFrame>
-  );
-}`,
-    composition: [
-      "MCP 服务器注册 show_pizza_picker，并把工具关联到 ui://xizhi/pizza-picker.html。",
-      "宿主解析工具及其 UI 资源，交给 McpAppFrame 加载 HTML 和处理 ui/message。",
-      "EmbeddedAppCard 负责卡片、加载、失败回退和全屏。",
-      "onMessage 将选择写入同一会话的 Composer 草稿，用户可编辑并确认发送。",
-      "可运行的服务端示例位于 Work 仓库的 examples/mcp-app-pizza-picker。",
-    ].join("\n"),
-  },
+  AiEmbeddedAppCard: component(
+    'ai-embedded-app-card',
+    'MCP App 对话卡片',
+    '在助手回复里展示宿主已经渲染的交互界面，例如选择器或表单。',
+    'children 接收宿主渲染的内容。loading 显示加载状态，error 显示失败原因，fallback 提供原始工具结果。fullscreen 默认开启。MCP 资源加载、沙箱通信和会话草稿由宿主处理。',
+    {
+      imports: ['EmbeddedAppCard'],
+      packageName: '@xizhi/design/ai-elements',
+      jsx: '<EmbeddedAppCard heading="交互预览"><button type="button">确认选择</button></EmbeddedAppCard>',
+    },
+  ),
   ...shadcnComponents,
   ...aiElementDocs,
   LineChart: component('ui-chart-line', '折线图', '可直接在业务页面中使用的折线图。', 'data 接收 label 和 value，height 设置绘图区高度，title 提供图表标题。',

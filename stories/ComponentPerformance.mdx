@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="设计指南/组件性能测试" />
+
+# 组件性能测试
+
+用 Storybook 的独立预览复测组件。对比两个版本时，固定故事 ID、主题、浏览器、视口、缓存策略和输入数据。组件交互耗时和整页 Web Vitals 分开记录。
+
+## 本地复测
+
+在仓库根目录构建 Storybook，再启动静态预览。
+
+```sh
+bun install
+bun run build-storybook
+python3 -m http.server 6008 --bind 127.0.0.1 --directory storybook-static
+```
+
+打开 `http://127.0.0.1:6008/iframe.html?id=ai-thread--preview&viewMode=story`。在 Chrome DevTools 的 Performance 面板录制页面重载和实际操作。冷缓存与热缓存分别采样。记录首屏标记、交互到下一帧绘制的耗时，以及长任务或掉帧。编辑器初始化、流式回复完成等异步阶段单独记录。
+
+记录版本、环境、故事、操作、有效样本数、中位数和 P95。样本较少时保留原始范围，用于复测定位。未产生有效指标时留空。实验室预览的指标只能反映这套采样条件。
+
+## 可复测场景
+
+| 示例 | 固定操作 | 关注指标 |
+| --- | --- | --- |
+| [Button 默认预览](./?path=/story/ui-button--default) | 首次加载，Tab 聚焦和键盘激活。 | FCP、长任务。 |
+| [CodeEditor 代码编辑与语言切换](./?path=/story/ui-code-editor--preview) | 等待 Monaco 就绪，切换语言并输入固定文本。 | 编辑器就绪时间、输入响应。 |
+| [Thread 会话预览](./?path=/story/ai-thread--preview) | 输入固定消息并发送，等待流式回复。 | 输入响应、首段展示、回复完成时间。 |
+| [Reasoning 交互预览](./?path=/story/ai-reasoning--preview) | 展开和收起，按相同次数重复。 | 操作到绘制时间、布局偏移。 |
+
+## 已有实测
+
+以下是 [CHANGELOG](./?path=/docs/开始使用-changelog--docs) 中候选版本的历史样本。环境为 Apple M4 Pro、Darwin 25.3.0、Chrome 158.0.8127.108。组件指标各有 5 个有效样本，下表取中位数。Web Vitals 各有 2 个样本，LCP 列为样本范围。
+
+| 主预览 | FCP | 示例就绪 | 交互响应 | LCP 范围 |
+| --- | ---: | ---: | ---: | ---: |
+| Thread | 92 ms | 104.1 ms | 输入 27.4 ms | 332–368 ms |
+| Reasoning | 68 ms | 80.9 ms | 折叠 25.5 ms | 108–160 ms |
+
+新增或修改组件后，用相同条件复测，把有效样本和变化写入更新日志。

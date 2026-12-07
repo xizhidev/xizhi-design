@@ -54,14 +54,14 @@ const preview: Preview = {
 
         if (sectionOrder) return sectionOrder;
         if (leftGroup === '开始使用') {
-          const pages = ['快速上手', 'CHANGELOG'];
+          const pages = ['快速上手', 'CHANGELOG', 'Agent 接入'];
           const leftPage = pages.indexOf(leftComponent);
           const rightPage = pages.indexOf(rightComponent);
           return (leftPage < 0 ? pages.length : leftPage) -
             (rightPage < 0 ? pages.length : rightPage);
         }
         if (leftGroup === '设计指南') {
-          const pages = ['设计价值观', '设计规范', '设计模式', '设计资源'];
+          const pages = ['设计价值观', '设计规范', '设计模式', '设计资源', '组件性能测试'];
           return pages.indexOf(leftComponent) - pages.indexOf(rightComponent);
         }
         if (leftGroup === '动效') {

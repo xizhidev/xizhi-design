@@ -1,0 +1,76 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="开始使用/Agent 接入" />
+
+# Agent 接入
+
+把目标组件的 Storybook 文档和项目的现有主题交给 Agent。选型先看可交互示例，接入时从文档里的「基础用法」或「常用场景」复制公开导入和 JSX。
+
+## 准备组件库
+
+在业务项目根目录确认是否已安装 `@xizhi/design`。
+
+```sh
+npm ls @xizhi/design
+```
+
+需要试用尚未发布的改动时，在组件库仓库内构建并生成本地包。
+
+```sh
+bun install
+bun run build
+npm pack --ignore-scripts
+```
+
+回到业务项目，使用上一步输出的实际文件名安装。
+
+```sh
+npm install /path/to/xizhi-design-0.1.0.tgz
+```
+
+## 给 Agent 的资料
+
+| 资料 | 用途 |
+| --- | --- |
+| [快速上手](./?path=/docs/开始使用-快速上手--docs) | 核对组件导入方式和全局样式入口。 |
+| [设计令牌](./?path=/docs/foundation-design-tokens--docs) | 核对浅色、深色和自定义主题使用的语义变量。 |
+| [Button](./?path=/docs/ui-button--docs) 与 [Select](./?path=/docs/ui-select--docs) | 核对基础控件的用法、交互示例和参数。 |
+| [Thread](./?path=/docs/ai-thread--docs) 与 [Composer](./?path=/docs/ai-composer--docs) | 核对对话布局、输入框与宿主会话运行时的接入方式。 |
+
+应用入口加载一次 `@xizhi/design/styles.css`。基础组件从 `@xizhi/design` 导入。AI Element 从 `@xizhi/design/ai-elements` 导入。接入 Thread 或 Composer 时，使用应用已有的 `AssistantRuntimeProvider` 或按示例接入，消息状态和发送逻辑由应用提供。
+
+## 项目使用约定
+
+可以把这段合并到业务项目的 `AGENTS.md`，并补充项目自己的主题、文档地址和验证命令。
+
+```text
+优先复用 @xizhi/design 的公开组件和语义令牌。
+使用前核对对应 Storybook 页的导入、参数和交互示例。
+按项目现有主题检查正常、禁用、加载和错误状态，核对键盘焦点和操作。
+提交前运行项目已有的类型检查，并验证任务涉及的交互。
+```
+
+## Prompt 示例
+
+```text
+用 @xizhi/design 实现项目筛选面板。先查 Select 和 Button 的 Storybook
+示例，沿用项目当前主题。实现筛选、重置和键盘操作。完成后列出
+实际使用的组件、导入路径和已经验证的场景。
+```
+
+## 安装 Skills
+
+安装包含 Skills 的组件库版本后，在业务项目根目录将所需目录复制到 `.agents/skills/`。在 Codex 打开项目后，可用对应的 `$技能名` 调用。
+
+```sh
+mkdir -p .agents/skills
+cp -R node_modules/@xizhi/design/skills/xizhi-design .agents/skills/
+cp -R node_modules/@xizhi/design/skills/xizhi-html-prd .agents/skills/
+```
+
+| Skill | 用途 | 文档 |
+| --- | --- | --- |
+| `xizhi-design` | 选用组件，实现或评审 React 界面。 | [SKILL.md](./skills/xizhi-design/SKILL.md) · [逐组件参考](./skills/xizhi-design/references/components.md) |
+| `xizhi-html-prd` | 用真实组件实现可交互的 HTML 原型和需求评审页。 | [SKILL.md](./skills/xizhi-html-prd/SKILL.md) · [逐组件参考](./skills/xizhi-html-prd/references/components.md) |
+
+组件库仓库的 `AGENTS.md` 记录代码、Storybook 文档和组件参考的维护约定。更新组件注册表后，运行 `bun run generate:skills` 更新两份参考，再运行 `bun run check:skills` 检查同步。
