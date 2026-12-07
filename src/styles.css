@@ -149,6 +149,7 @@
 
 .gradient-action {
   background-image: var(--action-gradient);
+  color: var(--primary-foreground);
 }
 
 [data-slot='input'][data-variant='gradient']:not(:is(:disabled, [aria-invalid='true'])),

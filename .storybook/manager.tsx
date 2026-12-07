@@ -8,6 +8,19 @@ import { componentLabels } from './component-labels';
 import { deprecatedComponents } from './deprecated-components';
 import { themes } from './themes';
 
+const managerThemes = {
+  light: create({
+    base: 'light', brandTitle: 'Xizhi Design', colorSecondary: '#526582',
+    appBg: '#f7f7f7', appContentBg: '#ffffff', appBorderColor: '#e5e5e5',
+    textColor: '#212121', barBg: '#ffffff',
+  }),
+  dark: create({
+    base: 'dark', brandTitle: 'Xizhi Design', colorSecondary: '#9bb1d1',
+    appBg: '#191919', appContentBg: '#212121', appBorderColor: '#373737',
+    textColor: '#f5f5f5', barBg: '#212121',
+  }),
+};
+
 const sidebarTagStyle: React.CSSProperties = {
   border: '1px solid currentColor',
   borderRadius: 4,
@@ -19,7 +32,7 @@ const sidebarTagStyle: React.CSSProperties = {
 };
 
 addons.setConfig({
-  theme: create({ base: 'light', brandTitle: 'Xizhi Design', colorSecondary: '#154d43' }),
+  theme: managerThemes.light,
   sidebar: {
     renderLabel: (item) => {
       const label = item.type === 'docs' && item.name === 'Docs' ? '文档' : item.name;
@@ -48,6 +61,10 @@ function ThemeTool() {
   const [globals, updateGlobals, storyGlobals] = useGlobals();
 
   const current = themes.find(({ value }) => value === globals.theme) ?? themes[0];
+
+  React.useEffect(() => {
+    addons.setConfig({ theme: current.value === 'dark' ? managerThemes.dark : managerThemes.light });
+  }, [current.value]);
 
   if (storyGlobals.theme) return <Button disabled>主题 · {current.label}</Button>;
 
