@@ -1,6 +1,17 @@
 import type { ComponentDoc } from "./components.js";
 
 export const aiElementDocs = {
+  AiOverflowTitle: {
+    id: "ai-overflow-title",
+    title: "溢出标题",
+    description: "用于空间有限的会话标题。默认单行截断，只有溢出时才在悬停后滚动，移开后恢复起点。",
+    api: "传入标题字符串，并由外层限定宽度。overflowStyle 可设为 fade，让超出的文字在边缘渐隐。在 SidebarMenuButton 内，悬停整行或键盘聚焦也会触发。开启减少动态效果时始终保持静止。",
+    code: `import { OverflowTitle } from "@xizhi/design/ai-elements";
+
+export function Example() {
+  return <div style={{ width: 180 }}><OverflowTitle>整理项目更新与后续工作安排</OverflowTitle></div>;
+}`,
+  },
   AiArtifactPreview: {
     id: "ai-artifact-preview",
     title: "会话产物预览",
@@ -350,14 +361,14 @@ export function Example() {
     "id": "ai-tool-group",
     "title": "工具组",
     "description": "汇总同组工具及其执行状态。",
-    "api": "通过示例中的属性传入展示数据。",
+    "api": "组件可单独折叠，默认收起。defaultOpen 指定初始状态，open 和 onOpenChange 用于外部控制。presentation 默认 card，也可用 inline 将工具组嵌入运行记录。",
     "code": "import { useState } from \"react\";\nimport { ToolGroup } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <ToolGroup label=\"资料检索\" tools={[{ id: \"1\", name: \"搜索\", target: \"项目资料\", state: \"done\" }]} open={open} onOpenChange={setOpen} />\n  );\n}"
   },
   "AiRunActivity": {
     "id": "ai-run-activity",
     "title": "运行活动",
     "description": "汇总回复生成时的说明和工具活动。",
-    "api": "通过示例中的属性传入展示数据。",
+    "api": "组件可单独折叠，默认收起。defaultOpen 指定初始状态，open 和 onOpenChange 用于外部控制。durationLabel 可显示耗时。entries 的 content 可以嵌入独立折叠的 ToolGroup，收起外层后保留内层状态。",
     "code": "import { useState } from \"react\";\nimport { RunActivity } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <RunActivity status=\"complete\" statusLabel=\"已完成\" entries={[{ id: \"1\", kind: \"commentary\", label: \"查找资料\", content: \"已读取会议记录。\" }]} open={open} onOpenChange={setOpen} />\n  );\n}"
   },
   "AiToolTimeline": {

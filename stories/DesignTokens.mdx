@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/blocks';
+import * as DesignTokens from './design-tokens.stories';
+
+<Meta of={DesignTokens} name="Docs" />
+
+# 设计令牌
+
+导入 `@xizhi/design/styles.css` 即可使用基础色阶和主题变量。默认使用浅色，在页面根元素添加 `dark` 类切换到深色。
+
+- **Xizhi 浅色 / 深色**：直接查看固定主题，可按令牌名过滤。
+- **自定义品牌主题**：选浅色或深色作为基础，按分类调整基础色、语义色、排版、圆角和其他组件令牌，预览后导出 CSS 和 `design.md`。
+- **标准色卡**：查看固定色阶，点击复制变量引用。
+
+## 分层规范
+
+| 层级 | 定义 | 示例 |
+| --- | --- | --- |
+| 基础令牌 | 可直接测量或复用的值，按类型命名 | 色阶 `--blue-500`、基本间距 `--spacing` |
+| 语义令牌 | 说明在哪种场景使用，可在浅深主题中取不同值 | `--background`、`--primary`、`--status-error` |
+| 组件令牌 | 组件局部的颜色或交互状态，优先引用语义令牌 | 侧栏背景用 `--sidebar`，按钮悬停用 `--button-primary-hover` |
+
+新令牌使用小写连字符。基础色按「色系 + 色阶」命名，语义令牌按「用途」命名，组件令牌按「组件 + 用途 + 状态」命名。先找现有语义令牌，再决定是否新增组件令牌。图表系列、代码高亮与终端是专用角色，避免用它们替代通用 UI 状态色。
+
+当前排版包含字体栈、控件文字、辅助文字、对话框标题和内容行高。间距以 `--spacing` 为基础单位，尚未单列完整的间距与高度表。
+
+## 分类预览
+
+按主题查看各分类的令牌值和实际效果：[Xizhi 浅色](./?path=/story/foundation-design-tokens--light) · [Xizhi 深色](./?path=/story/foundation-design-tokens--dark)。

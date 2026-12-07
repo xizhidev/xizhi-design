@@ -5,7 +5,6 @@ import { addons, types, useGlobals } from 'storybook/internal/manager-api';
 import { create } from '@storybook/theming/create';
 import { version } from '../package.json';
 import { componentLabels } from './component-labels';
-import { deprecatedComponents } from './deprecated-components';
 import { themes } from './themes';
 
 const managerThemes = {
@@ -15,8 +14,8 @@ const managerThemes = {
     textColor: '#212121', barBg: '#ffffff',
   }),
   dark: create({
-    base: 'dark', brandTitle: 'Xizhi Design', colorSecondary: '#9bb1d1',
-    appBg: '#191919', appContentBg: '#212121', appBorderColor: '#373737',
+    base: 'dark', brandTitle: 'Xizhi Design', colorSecondary: '#91b8f5',
+    appBg: '#212222', appContentBg: '#191919', appBorderColor: '#373737',
     textColor: '#f5f5f5', barBg: '#212121',
   }),
 };
@@ -43,14 +42,12 @@ addons.setConfig({
           ?? componentLabels.get(componentId)
         : item.type === 'docs' ? componentLabels.get(componentId) : undefined;
       const showTitle = title && label !== '文档' && title !== label;
-      const deprecated = Object.hasOwn(deprecatedComponents, componentId);
-      if (!showTitle && !deprecated) return label;
+      if (!showTitle) return label;
 
       return (
         <span style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 5 }}>
           {label}
           {showTitle && <span style={sidebarTagStyle}>{title}</span>}
-          {deprecated && <span style={{ ...sidebarTagStyle, color: '#991b1b', backgroundColor: '#fee2e2', borderColor: '#f87171', opacity: 1 }}>已废弃</span>}
         </span>
       );
     },

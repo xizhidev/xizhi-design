@@ -10,7 +10,7 @@ import { MarkdownText } from './markdown-text.js';
 function UserMessage() {
   return (
     <MessagePrimitive.Root data-role="user" className="fade-in slide-in-from-bottom-1 animate-in flex flex-col items-end gap-1 px-2 duration-150 motion-reduce:animate-none">
-      <div className="w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl bg-muted px-4 py-2 text-sm"><MessagePrimitive.Parts /></div>
+      <div data-slot="thread-user-bubble" className="w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2"><MessagePrimitive.Parts /></div>
       <MessageBranchPicker />
     </MessagePrimitive.Root>
   );

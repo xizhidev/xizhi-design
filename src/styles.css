@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './colors.css';
 @import './tokens.css';
 @import './ai-elements/elements.css';
 @import '@assistant-ui/react-markdown/styles/dot.css';
@@ -283,4 +284,73 @@
 
 [data-slot='dropdown-menu-content'][data-appearance='filled'] [role^='menuitem'][data-highlighted] {
   background: color-mix(in srgb, var(--accent), black 14%);
+}
+
+/* Shared states for standard controls and conversation input. */
+[data-variant='default']:is(button, [role='button']):enabled:active {
+  background-color: var(--button-primary-active);
+  opacity: 1;
+}
+
+:is(button, [role='button']):where([data-variant='outline'], [data-variant='ghost']):enabled:hover {
+  background-color: var(--control-hover);
+}
+
+:is(button, [role='button'])[data-variant='outline']:enabled:hover {
+  border-color: var(--control-hover-border);
+}
+
+:is(button, [role='button']):where([data-variant='outline'], [data-variant='ghost']):enabled:active {
+  background-color: var(--control-active);
+  opacity: 1;
+}
+
+:is(button[data-variant], [role='button'][data-variant], [data-slot='composer-send']):focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 2px;
+}
+
+[data-slot='composer-bar'] {
+  background-color: var(--composer-surface);
+  color: var(--foreground);
+  font-size: var(--type-control);
+  line-height: var(--type-content-leading);
+}
+
+[data-slot='composer-send']:enabled:not([aria-disabled='true']) {
+  background-color: var(--send-background);
+  color: var(--send-foreground);
+}
+
+[data-slot='composer-send']:enabled:not([aria-disabled='true']):hover { background-color: var(--send-hover); }
+[data-slot='composer-send']:enabled:not([aria-disabled='true']):active { background-color: var(--send-active); }
+[data-slot='composer-send']:is(:disabled, [aria-disabled='true']) { opacity: .55; }
+
+[data-slot='input'] {
+  font-size: var(--type-control);
+}
+
+[data-slot='dialog-title'] { font-size: var(--type-dialog-title); }
+[data-slot='dialog-description'] { font-size: var(--type-control); }
+
+[data-slot='input']:enabled:hover:not(:focus, [aria-invalid='true']) {
+  border-color: var(--control-focus);
+}
+
+[data-slot='input']:not([aria-invalid='true']):focus-visible {
+  border-color: var(--control-focus);
+}
+
+@media (forced-colors: active) {
+  [data-slot='composer-bar']:has([data-slot='composer-input']:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+[data-slot='thread-user-bubble'] {
+  background-color: var(--message-user-background);
+  color: var(--message-user-foreground);
+  font-size: var(--type-control);
+  line-height: var(--type-content-leading);
 }

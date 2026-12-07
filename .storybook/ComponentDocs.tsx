@@ -1,9 +1,9 @@
+import { useDarkDocs } from './ThemeDocsContainer';
 import { Canvas, Controls, Description, Primary, Source, Stories, Title, useOf } from '@storybook/blocks';
 import { Tag } from "../src/components/tag.js";
 import { ChartGallery } from '../stories/support-chart-gallery.js';
 import { components } from '../src/docs/components.js';
 
-import { deprecatedComponents } from './deprecated-components';
 
 function literalOptions(type: string | undefined): string[] {
   if (!type) return [];
@@ -73,6 +73,7 @@ function ComponentApi() {
 }
 
 export function ComponentDocs() {
+  const dark = useDarkDocs();
   const { story } = useOf('story', ['story']);
   const { csfFile } = useOf('meta', ['meta']);
   const doc = Object.values(components).find(({ id }) => id === story.componentId);
@@ -84,21 +85,11 @@ export function ComponentDocs() {
   const examples = otherStories.filter((example) => example !== workExample && !caseStories.includes(example));
 
   if (!doc) return <><Title /><Description /><Primary /><Controls /><Stories /></>;
-  const replacement = deprecatedComponents[doc.id];
 
   return (
     <article className={doc.id === 'ui-chart' ? 'component-guide chart-container-guide' : 'component-guide'}>
       <Title>{doc.title}</Title>
       <p>{doc.description}</p>
-      {replacement && (
-        <p className="component-deprecation">
-          <strong>已废弃，下个版本移除。</strong>{' '}
-          新代码请使用 <a href={`./?path=/docs/${replacement.id}--docs`} target="_top"><code>{replacement.name}</code></a>。
-          {doc.id === 'ui-keyboardshortcut' && '需要根据平台显示快捷键修饰键时，请由调用方提供按键标签。'}
-          {doc.id === 'ui-settingsselect' && '使用 SelectTrigger、SelectContent 和 SelectItem 组合选项。SettingsMultiSelect 维持现有支持。'}
-        </p>
-      )}
-
       {doc.id === 'ui-chart' && <ChartGallery />}
 
       <section className="component-guide-preview" aria-labelledby="preview">
@@ -126,12 +117,12 @@ export function ComponentDocs() {
 
       <h2 id="basic-usage">基础用法</h2>
       <p>如果应用还没有加载组件样式，请先在入口导入 <code>@xizhi/design/styles.css</code>。</p>
-      <Source language="tsx" code={doc.code} />
+      <Source dark={dark} language="tsx" code={doc.code} />
 
       {'composition' in doc && doc.composition && (
         <>
           <h2 id="composition">组件结构</h2>
-          <Source language="text" code={doc.composition} />
+          <Source dark={dark} language="text" code={doc.composition} />
         </>
       )}
 

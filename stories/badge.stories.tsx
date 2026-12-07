@@ -21,7 +21,15 @@ export const Default: Story = {
   name: '默认',
   args: {
     children: '测试版',
+    variant: 'subtle',
   },
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-6 text-sm">
+      <span className="inline-flex items-center gap-2"><Badge variant="dot" aria-hidden="true" />有新动态</span>
+      <span className="inline-flex items-center gap-2">收件箱 <Badge variant="count">3</Badge></span>
+      <Badge {...args} />
+    </div>
+  ),
 };
 
 export const InSentence: Story = {
@@ -44,4 +52,25 @@ export const Variants: Story = {
       <Badge variant="outline">已启用</Badge>
     </div>
   ),
+};
+
+export const Dot: Story = {
+  name: '状态圆点',
+  render: () => <span className="inline-flex items-center gap-2 text-sm"><Badge variant="dot" aria-hidden="true" />有新动态</span>,
+};
+
+export const Count: Story = {
+  name: '数字与溢出文案',
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4 text-sm">
+      <span className="inline-flex items-center gap-2">收件箱 <Badge variant="count">3</Badge></span>
+      <span className="inline-flex items-center gap-2">全部消息 <Badge variant="count">99+</Badge></span>
+    </div>
+  ),
+};
+
+export const CustomText: Story = {
+  name: '自定义文字',
+  args: { children: '仅团队可见', variant: 'subtle' },
+  render: (args) => <Badge {...args} />,
 };

@@ -20,8 +20,8 @@ export function Composer({ placeholder = '输入消息', disabled, running, tool
   return (
     <ComposerPrimitive.Root data-slot="composer" className="relative w-full">
       <ComposerBar className={className}>
-        <ComposerPrimitive.Input aria-label={placeholder} placeholder={placeholder} disabled={disabled}
-          className="max-h-40 min-h-10 w-full resize-none bg-transparent px-2 py-1 text-sm outline-none" />
+        <ComposerPrimitive.Input data-slot="composer-input" aria-label={placeholder} placeholder={placeholder} disabled={disabled}
+          className="max-h-40 min-h-10 w-full resize-none border-0 bg-transparent px-2 py-1 text-sm shadow-none outline-none" />
         <ComposerToolbar>
           {tools}
           <div className="ml-auto">

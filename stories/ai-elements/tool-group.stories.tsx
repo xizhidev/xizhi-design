@@ -31,3 +31,19 @@ export const WorkExample: StoryObj = {
     </WorkConversationExample>
   ),
 };
+
+function InlineExample() {
+  return (
+    <ToolGroup
+      presentation="inline"
+      label="检查项目文件"
+      defaultOpen
+      tools={[
+        { id: "scan", name: "搜索", target: "组件文档", state: "done" },
+        { id: "read", name: "读取", target: "主题变量", state: "running" },
+      ]}
+    />
+  );
+}
+
+export const Inline: StoryObj = { name: "行内折叠", render: InlineExample };

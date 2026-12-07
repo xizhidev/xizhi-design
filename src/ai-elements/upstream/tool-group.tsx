@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { CheckIcon, ChevronRightIcon, Loader2Icon, XIcon } from "lucide-react";
 import { cn } from "../../lib/cn.js";
 import { mono, paper } from "../surfaces.js";
@@ -18,8 +18,10 @@ export interface GroupedTool {
 export function ToolGroup({
   label,
   tools,
-  open,
+  open: controlledOpen,
+  defaultOpen = false,
   onOpenChange,
+  presentation = "card",
   className,
   ...props
 }: Omit<
@@ -28,14 +30,28 @@ export function ToolGroup({
 > & {
   label: string;
   tools: readonly GroupedTool[];
-  open: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
+  presentation?: "card" | "inline";
   onOpenChange?: (open: boolean) => void;
 }) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = controlledOpen ?? internalOpen;
+
+  function changeOpen(next: boolean) {
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  }
+
+  const contentId = useId();
+  const interactive = controlledOpen === undefined || onOpenChange !== undefined;
+  const inline = presentation === "inline";
   const running = tools.filter((tool) => tool.state === "running").length;
   const failed = tools.filter((tool) => tool.state === "failed").length;
   const headerClassName = cn(
     "flex items-center gap-2.5 px-3.5 py-2.5 text-start",
-    onOpenChange && "hover:bg-foreground/[0.03] transition-colors",
+    inline && "rounded-md text-muted-foreground",
+    interactive && "hover:bg-foreground/[0.03] transition-colors",
   );
   const header = (
     <>
@@ -43,16 +59,17 @@ export function ToolGroup({
         className={cn(
           "text-muted-foreground size-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
           open && "rotate-90",
+          inline && "order-last",
         )}
       />
       <span className="min-w-0 flex-1 truncate text-[13.5px]">{label}</span>
-      <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
+      {!inline && <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
         {running > 0
           ? `${tools.length - running}/${tools.length}`
           : failed > 0
             ? `${failed} failed`
             : `${tools.length} done`}
-      </span>
+      </span>}
       {running > 0 ? (
         <Loader2Icon className="text-muted-foreground size-3.5 shrink-0 animate-spin motion-reduce:animate-none" />
       ) : failed > 0 ? (
@@ -67,18 +84,19 @@ export function ToolGroup({
     <div
       data-slot="tool-group"
       className={cn(
-        paper,
-        "flex w-full max-w-sm flex-col overflow-hidden rounded-2xl",
+        "flex w-full flex-col",
+        inline ? "border-s border-border ps-3" : cn(paper, "max-w-sm overflow-hidden rounded-2xl"),
         className,
       )}
 
       {...props}
     >
-      {onOpenChange ? (
+      {interactive ? (
         <button
           type="button"
           aria-expanded={open}
-          onClick={() => onOpenChange(!open)}
+          aria-controls={contentId}
+          onClick={() => changeOpen(!open)}
           className={headerClassName}
         >
           {header}
@@ -87,8 +105,8 @@ export function ToolGroup({
         <div className={headerClassName}>{header}</div>
       )}
 
-      {open && (
-        <div className="border-foreground/[0.06] fade-in slide-in-from-top-1 animate-in flex flex-col border-t duration-200">
+      <div id={contentId} hidden={!open}>
+        <div className={cn("fade-in slide-in-from-top-1 animate-in flex flex-col duration-200", !inline && "border-foreground/[0.06] border-t")}>
           {tools.map((tool) => (
             <div
               key={tool.id}
@@ -122,7 +140,7 @@ export function ToolGroup({
             </div>
           ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

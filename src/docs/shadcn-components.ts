@@ -97,7 +97,7 @@ export function Example() {
     "id": "ui-color-picker",
     "title": "颜色选择器",
     "description": "从色板、十六进制输入或屏幕取色选择颜色。",
-    "api": "value 和 onValueChange 用于受控模式，defaultValue 设置初始颜色。屏幕取色需要浏览器支持，色板和输入仍可使用。",
+    "api": "value 和 onValueChange 用于受控模式，defaultValue 设置初始颜色。屏幕取色需要浏览器支持，色板和输入仍可使用。可用 showEyeDropper={false} 隐藏独立的屏幕取色按钮。",
     "code": "import { ColorPicker } from \"@xizhi/design\";\n\nexport function Example() {\n  return <ColorPicker label=\"品牌色\" defaultValue=\"#2563eb\" />;\n}"
   },
   FloatButton: {
@@ -335,7 +335,7 @@ export function Example() {
     id: "ui-sidebar",
     title: "侧栏",
     description: "为应用提供可折叠的导航区。",
-    api: "将 Sidebar 放在 SidebarProvider 内，SidebarTrigger 用于切换。",
+    api: "将 Sidebar 放在 SidebarProvider 内，SidebarTrigger 用于切换。在 SidebarMenuItem 内把 SidebarMenuBadge 放在按钮旁，variant 可设为 dot、count 或 loading，图标折叠态也会显示。loading 可用于标记正在生成的会话。通过按钮的 aria-label 提供新动态或未读数量。",
     code: "import { Folder, LayoutDashboard, Settings } from 'lucide-react';\nimport {\n  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,\n  SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton,\n  SidebarMenuItem, SidebarProvider,\n} from \"@xizhi/design\";\n\nconst sections = [\n  { label: '工作台', Icon: LayoutDashboard, active: true },\n  { label: '项目', Icon: Folder, active: false },\n];\n\nexport function Example() {\n  return (\n    <SidebarProvider className=\"h-64 !min-h-0 w-full max-w-xl overflow-hidden rounded-xl border bg-card\">\n      <Sidebar collapsible=\"none\" className=\"!w-40 shrink-0 border-r sm:!w-48\">\n        <SidebarHeader className=\"border-b px-3 py-4\">\n          <span className=\"text-sm font-semibold\">Xizhi 工作区</span>\n        </SidebarHeader>\n        <SidebarContent>\n          <SidebarGroup>\n            <SidebarGroupLabel>工作区导航</SidebarGroupLabel>\n            <SidebarGroupContent>\n              <SidebarMenu>\n                {sections.map(({ label, Icon, active }) => (\n                  <SidebarMenuItem key={label}>\n                    <SidebarMenuButton isActive={active}><Icon aria-hidden=\"true\" />{label}</SidebarMenuButton>\n                  </SidebarMenuItem>\n                ))}\n              </SidebarMenu>\n            </SidebarGroupContent>\n          </SidebarGroup>\n        </SidebarContent>\n        <SidebarFooter>\n          <SidebarMenu>\n            <SidebarMenuItem><SidebarMenuButton><Settings aria-hidden=\"true\" />设置</SidebarMenuButton></SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarFooter>\n      </Sidebar>\n      <section className=\"min-w-0 grow p-5\">\n        <h3 className=\"text-base font-semibold\">工作台</h3>\n        <p className=\"mt-2 text-sm text-muted-foreground\">这里展示当前项目和最近活动。</p>\n      </section>\n    </SidebarProvider>\n  );\n}",
   },
   Spinner: {

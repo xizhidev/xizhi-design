@@ -42,3 +42,4 @@ export * from './tool-timeline.js';
 export * from './tool-surface.js';
 export * from './thread.js';
 export * from './artifact-preview.js';
+export * from "./overflow-title.js";

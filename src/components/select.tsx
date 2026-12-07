@@ -8,7 +8,7 @@ import {
 } from "./combobox.js"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
-import { Check, ChevronDown, X } from "lucide-react"
+import { Check, ChevronDown } from "lucide-react"
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 import { cn } from "../lib/cn.js"
 
@@ -25,104 +25,6 @@ const selectPopupClassName =
 
 const selectItemClassName =
   "relative flex w-full cursor-default items-center rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
-
-type SettingsSelectProps<T extends string> = {
-  value: T
-  options: SelectOption<T>[]
-  onValueChange: (value: T) => void
-  className?: string
-  positionerClassName?: string
-  disabled?: boolean
-  ariaLabel?: string
-  placeholder?: string
-  onClear?: () => void
-  clearLabel?: string
-}
-
-/** @deprecated 改用 Select、SelectTrigger 和 SelectItem。将在下一个版本移除。 */
-export function SettingsSelect<T extends string>({
-  value,
-  options,
-  onValueChange,
-  className,
-  positionerClassName,
-  disabled,
-  ariaLabel,
-  placeholder = "",
-  onClear,
-  clearLabel = "Clear selection",
-}: SettingsSelectProps<T>) {
-  const select = (
-    <SelectPrimitive.Root
-      value={value}
-      onValueChange={(next) => {
-        if (next != null) onValueChange(next as T)
-      }}
-      disabled={disabled}
-    >
-      <SelectPrimitive.Trigger
-        data-slot="settings-select-trigger"
-        aria-label={ariaLabel}
-        className={cn(selectTriggerClassName, onClear && "pr-12", className)}
-      >
-        <SelectPrimitive.Value data-slot="settings-select-value" className="min-w-0 flex-1 truncate text-left">
-          {(current) =>
-            options.find((opt) => opt.value === current)?.label || placeholder
-          }
-        </SelectPrimitive.Value>
-        <SelectPrimitive.Icon data-slot="settings-select-icon" className="shrink-0 text-muted-foreground">
-          <ChevronDown className="size-4" />
-        </SelectPrimitive.Icon>
-      </SelectPrimitive.Trigger>
-
-      <SelectPrimitive.Portal>
-        <SelectPrimitive.Positioner
-          data-slot="settings-select-positioner"
-          className={cn("z-50", positionerClassName)}
-          sideOffset={4}
-          alignItemWithTrigger={false}
-        >
-          <SelectPrimitive.Popup data-slot="settings-select-popup" className={selectPopupClassName}>
-            <SelectPrimitive.List data-slot="settings-select-list">
-              {options.map((option) => (
-                <SelectPrimitive.Item
-                  data-slot="settings-select-item"
-                  key={option.value}
-                  value={option.value}
-                  className={selectItemClassName}
-                >
-                  <SelectPrimitive.ItemText>
-                    {option.label}
-                  </SelectPrimitive.ItemText>
-                  <SelectPrimitive.ItemIndicator className="absolute right-2 flex size-3.5 items-center justify-center">
-                    <Check className="size-4" />
-                  </SelectPrimitive.ItemIndicator>
-                </SelectPrimitive.Item>
-              ))}
-            </SelectPrimitive.List>
-          </SelectPrimitive.Popup>
-        </SelectPrimitive.Positioner>
-      </SelectPrimitive.Portal>
-    </SelectPrimitive.Root>
-  )
-
-  if (!onClear) return select
-
-  return (
-    <div className="relative">
-      {select}
-      <button
-        type="button"
-        aria-label={clearLabel}
-        disabled={disabled}
-        onClick={onClear}
-        className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
-      >
-        <X className="size-3.5" />
-      </button>
-    </div>
-  )
-}
 
 type SettingsMultiSelectProps<T extends string> = {
   values: T[]

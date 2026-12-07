@@ -313,12 +313,33 @@ html[data-xizhi-theme="dark"] .docs-story {
   margin-block: 0;
 }
 
-html[data-xizhi-theme] .sbdocs.sbdocs-wrapper {
+[data-xizhi-docs-theme] .sbdocs.sbdocs-wrapper,
+[data-xizhi-docs-theme] .sbdocs.sbdocs-preview {
   background: var(--background);
   color: var(--foreground);
 }
 
-html[data-xizhi-theme] .sbdocs-content :is(h1, h2, h3, h4, p, li, th, td),
-html[data-xizhi-theme] .sbdocs-toc--custom a {
+[data-xizhi-docs-theme] .sbdocs-content :is(h1, h2, h3, h4, p, li, th, td):not(:where(.docs-story *)),
+[data-xizhi-docs-theme] .sbdocs-toc--custom a {
   color: inherit;
+}
+
+[data-xizhi-docs-theme] .sbdocs-content :is(p, li, td) > code:not(:where(.docs-story *)) {
+  background: var(--code-block-bg);
+  color: var(--code-block-fg);
+  border: 1px solid var(--code-block-border);
+  border-radius: 0.35em;
+  padding: 0.08em 0.35em;
+}
+
+[data-xizhi-docs-theme] .sbdocs-content table:not(:where(.docs-story *)) tbody tr {
+  background: var(--background);
+}
+
+[data-xizhi-docs-theme] .sbdocs-content table:not(:where(.docs-story *)) tbody tr:nth-child(even) {
+  background: var(--card);
+}
+
+[data-xizhi-docs-theme] .sbdocs-content table:not(:where(.docs-story *)) :is(th, td) {
+  border-color: var(--border);
 }

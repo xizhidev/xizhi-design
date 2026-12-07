@@ -65,15 +65,6 @@ export const Destructive: Story = {
   },
 };
 
-export const Gradient: Story = {
-  name: '渐变主操作',
-  args: { variant: 'gradient', size: 'lg', children: '进入空智四库' },
-  parameters: { docs: { source: { code: `import { Spinner } from '../src/components/spinner.js';
-import { Button } from '@xizhi/design';
-
-<Button variant="gradient" size="lg">进入空智四库</Button>` } } },
-};
-
 const variantExamples = {
   default: '主按钮',
   neutral: '中性实底',

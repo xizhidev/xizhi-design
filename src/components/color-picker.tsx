@@ -14,13 +14,14 @@ export type ColorPickerProps = {
   defaultValue?: string;
   onValueChange?: (color: string) => void;
   disabled?: boolean;
+  showEyeDropper?: boolean;
   className?: string;
 };
 
 const isHex = (value: string) => /^#[0-9a-f]{6}$/i.test(value);
 
 export function ColorPicker({
-  label = '颜色', value, defaultValue = '#2563eb', onValueChange, disabled, className,
+  label = '颜色', value, defaultValue = '#2563eb', onValueChange, disabled, showEyeDropper = true, className,
 }: ColorPickerProps) {
   const id = useId();
   const [internal, setInternal] = useState(defaultValue);
@@ -59,7 +60,7 @@ export function ColorPicker({
       <div className="flex items-center gap-2">
         <input type="color" value={isHex(color) ? color : '#000000'} aria-label={`${label}色板`}
           disabled={disabled} onChange={(event) => change(event.currentTarget.value)}
-          className="size-9 shrink-0 cursor-pointer rounded-md border border-input bg-background p-1" />
+          className="size-9 shrink-0 cursor-pointer rounded-md border border-input bg-background p-1 disabled:cursor-not-allowed" />
         <Input id={id} value={draft} spellCheck={false} maxLength={7} disabled={disabled}
           onChange={(event) => {
             const next = event.currentTarget.value;
@@ -67,11 +68,11 @@ export function ColorPicker({
             else setDraft(next);
           }}
           onBlur={() => setDraft(color)} />
-        <Button type="button" size="icon-lg" variant="outline" aria-label="屏幕取色"
+        {showEyeDropper && <Button type="button" size="icon-lg" variant="outline" aria-label="屏幕取色"
           title={supported ? '屏幕取色' : '此浏览器不支持屏幕取色'}
           disabled={disabled || picking || !supported} onClick={() => void pick()}>
           <Pipette aria-hidden="true" />
-        </Button>
+        </Button>}
       </div>
       {error && <span role="alert" className="text-xs text-destructive">{error}</span>}
     </div>

@@ -9,7 +9,7 @@ bun install
 bun run storybook
 ```
 
-访问 http://localhost:6007，从「开始使用 / 组件预览」进入。侧栏提供独立的组件示例与文档。运行 `bun run build-storybook` 生成静态站点。
+访问 http://localhost:6007，从「开始使用 / 快速上手」进入。侧栏提供独立的组件示例与文档。运行 `bun run build-storybook` 生成静态站点。
 
 ## 使用
 

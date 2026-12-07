@@ -1,5 +1,7 @@
 "use client"
 
+import { Spinner } from "./spinner.js"
+
 import { PanelLeftIcon } from "lucide-react"
 
 import * as React from "react"
@@ -585,18 +587,27 @@ function SidebarMenuAction({
 
 function SidebarMenuBadge({
   className,
+  children,
+  variant = "default",
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & { variant?: "default" | "dot" | "count" | "loading" }) {
   return (
     <div
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
+      data-variant={variant}
       className={cn(
-        "pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        "pointer-events-none absolute select-none",
+        variant === "default" && "right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        variant === "dot" && "end-0.5 top-0.5 size-2 rounded-full bg-blue-600 dark:bg-blue-500",
+        variant === "count" && "end-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-700 px-1 text-[10px] leading-none font-semibold text-white tabular-nums",
+        variant === "loading" && "end-2 top-2 grid size-4 place-items-center text-muted-foreground",
         className
       )}
       {...props}
-    />
+    >
+      {variant === "loading" ? <Spinner className="size-3.5 motion-reduce:animate-none" /> : children}
+    </div>
   )
 }
 

@@ -41,7 +41,6 @@ export {
   DialogTrigger,
 } from './components/dialog.js';
 export * from './components/dropdown-menu.js';
-export { KeyboardShortcut } from './components/keyboard-shortcut.js';
 export { DatePicker, formatDateValue, parseDateValue, type DatePickerProps } from './components/date-picker.js';
 export { Popover, PopoverContent, PopoverTrigger } from './components/popover.js';
 export {
@@ -114,9 +113,6 @@ export {
 } from './components/toast.js';
 export { useHighlightedCode } from './hooks/use-highlighted-code.js';
 
-export * from './components/map-toolbar.js';
-export * from './components/map-navigation-controls.js';
-export * from './components/geoscene-map.js';
 export * from './components/knowledge-graph.js';
 export * from './components/workflow-graph.js';
 

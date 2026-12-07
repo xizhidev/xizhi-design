@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronRightIcon } from "lucide-react";
 import { cn } from "../../lib/cn.js";
 import {
@@ -31,8 +31,9 @@ export type RunActivityProps = {
   /** Formatted from the caller's persisted run timing. */
   durationLabel?: ReactNode;
   entries: readonly RunActivityEntry[];
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Pending decisions and recovery controls remain outside the disclosure. */
   attention?: ReactNode;
   /** Final-answer content remains outside the disclosure. */
@@ -45,12 +46,21 @@ export function RunActivity({
   statusLabel,
   durationLabel,
   entries,
-  open,
+  open: controlledOpen,
+  defaultOpen = false,
   onOpenChange,
   attention,
   children,
   className,
 }: RunActivityProps) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = controlledOpen ?? internalOpen;
+
+  function changeOpen(next: boolean) {
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  }
+
   const latestActivity =
     status === "running"
       ? entries.slice().reverse().find((entry) => entry.label.trim())?.label
@@ -70,7 +80,7 @@ export function RunActivity({
       className={cn("flex min-w-0 flex-col gap-3", className)}
     >
       {entries.length > 0 ? (
-        <Collapsible open={open} onOpenChange={onOpenChange}>
+        <Collapsible open={open} onOpenChange={changeOpen}>
           <CollapsibleTrigger
             aria-busy={status === "running"}
             className="group/trigger text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex max-w-full items-center gap-1.5 rounded-md py-1 text-sm outline-none focus-visible:ring-[3px]"
@@ -81,7 +91,7 @@ export function RunActivity({
             />
             {summary}
           </CollapsibleTrigger>
-          <CollapsibleContent className={cn(collapsePanel, "peer")}>
+          <CollapsibleContent keepMounted className={cn(collapsePanel, "peer")}>
             <ol className="border-border ms-1.5 flex min-w-0 flex-col gap-3 border-s ps-3.5 pt-2 text-sm wrap-anywhere">
               {entries.map((entry) => (
                 <li key={entry.id} data-activity-kind={entry.kind}>

@@ -698,3 +698,29 @@
   background: var(--background);
   color: var(--foreground);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-slot='overflow-title'][data-overflow]:hover,
+      [data-slot='sidebar-menu-button']:is(:hover, :focus-visible) [data-slot='overflow-title'][data-overflow])
+    > [data-slot='overflow-title-text'] {
+    width: max-content;
+    animation: overflow-title-scroll var(--overflow-title-duration) 350ms ease-in-out infinite alternate;
+  }
+
+  [data-slot='overflow-title']:dir(rtl) > [data-slot='overflow-title-text'] {
+    --overflow-title-direction: 1;
+  }
+}
+
+@keyframes overflow-title-scroll {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(calc(var(--overflow-title-distance) * var(--overflow-title-direction, -1))); }
+}
+
+[data-slot='overflow-title'][data-overflow-style='fade'][data-overflow] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+}
+
+[data-slot='overflow-title'][data-overflow-style='fade'][data-overflow]:dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
+}

@@ -5,6 +5,7 @@ import './utilities.css';
 import './docs.css';
 import { defaultTheme } from './themes';
 import { ComponentDocs } from './ComponentDocs';
+import { ThemeDocsContainer } from './ThemeDocsContainer';
 
 function PreviewTheme({ theme, children }: { theme: string; children: ReactNode }) {
   useLayoutEffect(() => {
@@ -37,13 +38,14 @@ const preview: Preview = {
     layout: 'centered',
     backgrounds: { disable: true },
     docs: {
+      container: ThemeDocsContainer,
       toc: { title: '本页目录', headingSelector: 'h2, h3' },
       page: ComponentDocs,
     },
     options: {
       // @ts-expect-error Storybook evaluates the serialized comparator as plain JavaScript.
       storySort: (left, right) => {
-        const groups = ['开始使用', '设计指南', '设计基础', '基础组件', 'AI Element', 'Maps', '动效'];
+        const groups = ['开始使用', '设计指南', '设计基础', '基础组件', 'AI Element', '动效'];
         const [leftGroup, leftComponent] = left.title.split('/');
         const [rightGroup, rightComponent] = right.title.split('/');
         const leftRank = groups.indexOf(leftGroup);
@@ -52,7 +54,7 @@ const preview: Preview = {
 
         if (sectionOrder) return sectionOrder;
         if (leftGroup === '开始使用') {
-          const pages = ['快速上手', 'CHANGELOG', '组件预览'];
+          const pages = ['快速上手', 'CHANGELOG'];
           const leftPage = pages.indexOf(leftComponent);
           const rightPage = pages.indexOf(rightComponent);
           return (leftPage < 0 ? pages.length : leftPage) -

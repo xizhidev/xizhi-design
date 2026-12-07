@@ -1,7 +1,7 @@
 "use client"
 
 import { Clock3 } from "lucide-react"
-import { SettingsSelect } from "./select.js"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js"
 import { cn } from "../lib/cn.js"
 
 type TimePickerProps = {
@@ -39,23 +39,27 @@ function TimePicker({ value, onValueChange, disabled, ariaLabel, className }: Ti
       aria-label={ariaLabel}
       className={cn("flex h-9 items-center rounded-md border border-input bg-background", className)}
     >
-      <SettingsSelect
-        value={hour}
-        options={HOUR_OPTIONS}
-        onValueChange={(nextHour) => onValueChange(`${nextHour}:${minute}`)}
-        disabled={disabled}
-        ariaLabel={ariaLabel ? `${ariaLabel} hour` : undefined}
-        className="h-8 min-w-15 border-0 bg-transparent px-2 font-normal shadow-none"
-      />
+      <Select value={hour} items={HOUR_OPTIONS} disabled={disabled} onValueChange={(next) => {
+        if (next !== null) onValueChange(`${next}:${minute}`)
+      }}>
+        <SelectTrigger aria-label="小时" className="h-8 min-w-15 border-0 bg-transparent px-2 font-normal shadow-none">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {HOUR_OPTIONS.map(({ value, label }) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+        </SelectContent>
+      </Select>
       <span className="text-sm text-muted-foreground">:</span>
-      <SettingsSelect
-        value={minute}
-        options={MINUTE_OPTIONS}
-        onValueChange={(nextMinute) => onValueChange(`${hour}:${nextMinute}`)}
-        disabled={disabled}
-        ariaLabel={ariaLabel ? `${ariaLabel} minute` : undefined}
-        className="h-8 min-w-15 border-0 bg-transparent px-2 font-normal shadow-none"
-      />
+      <Select value={minute} items={MINUTE_OPTIONS} disabled={disabled} onValueChange={(next) => {
+        if (next !== null) onValueChange(`${hour}:${next}`)
+      }}>
+        <SelectTrigger aria-label="分钟" className="h-8 min-w-15 border-0 bg-transparent px-2 font-normal shadow-none">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {MINUTE_OPTIONS.map(({ value, label }) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+        </SelectContent>
+      </Select>
       <Clock3 className="mr-2 size-4 shrink-0 text-muted-foreground" />
     </div>
   )
