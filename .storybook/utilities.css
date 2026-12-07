@@ -1,0 +1,4 @@
+@reference "../src/styles.css";
+@source "../stories";
+
+@tailwind utilities;

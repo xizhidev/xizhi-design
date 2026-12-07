@@ -1,0 +1,15 @@
+@import '@xterm/xterm/css/xterm.css';
+
+.yu-terminal-view {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--terminal-bg, #1a1a18);
+}
+
+.yu-terminal-view > .xterm {
+  height: 100%;
+}

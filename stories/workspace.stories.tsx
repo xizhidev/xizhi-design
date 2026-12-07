@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button, Input } from '../src';
+import { Button, Input } from '../src/index.js';
 import './workspace.css';
 
 function ProjectForm() {
@@ -22,17 +22,19 @@ function ProjectForm() {
       </header>
       <form className="demo-form" onSubmit={save} onReset={() => { setSaved(''); setInvalid(false); }}>
         <h2>新建项目</h2>
+        <label htmlFor="project-name">项目名称</label>
         <Input
-          label="项目名称"
+          id="project-name"
+          aria-describedby="project-hint"
           name="project"
           placeholder="例如：读书清单"
           aria-invalid={invalid || undefined}
-          hint={invalid ? '请输入项目名称。' : '名称会显示在项目列表中。'}
           onChange={() => { setInvalid(false); setSaved(''); }}
         />
+        <p id="project-hint">{invalid ? '请输入项目名称。' : '名称会显示在项目列表中。'}</p>
         <div className="demo-actions">
           <Button type="submit">创建项目</Button>
-          <Button type="reset" variant="secondary">重置</Button>
+          <Button type="reset" variant="outline">重置</Button>
         </div>
         <div role="status">{saved && `已创建「${saved}」。`}</div>
       </form>

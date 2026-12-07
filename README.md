@@ -1,6 +1,6 @@
 # Xizhi Design
 
-个人项目使用的 React 组件库。目前提供按钮和带标签的输入框。
+个人项目使用的 React 组件库，提供基础组件、AI Element 和动效。
 
 ## 本地预览
 
@@ -9,13 +9,22 @@ bun install
 bun run storybook
 ```
 
-访问 http://localhost:6007，打开「开始使用 / 组件预览」。静态构建使用 `bun run build-storybook`。
+访问 http://localhost:6007，从「开始使用 / 组件预览」进入。侧栏提供独立的组件示例与文档。运行 `bun run build-storybook` 生成静态站点。
 
 ## 使用
 
 ```tsx
-import { Button, Input } from '@xizhi/design';
+import { Button } from '@xizhi/design';
+import { StreamingText } from '@xizhi/design/ai-elements';
 import '@xizhi/design/styles.css';
 ```
 
-组件通过 `--xd-action`、`--xd-surface` 等 CSS 变量提供样式覆盖入口。
+可在应用根节点覆盖 `--background`、`--foreground`、`--primary` 等语义变量。
+
+## 构建
+
+```sh
+bun run typecheck
+bun run build
+npm pack --dry-run --ignore-scripts
+```

@@ -1,0 +1,65 @@
+"use client";
+
+import type { ComponentProps } from "react";
+import { cn } from "../../lib/cn.js";
+import { mono } from "../surfaces.js";
+
+function RollingDigit({ digit }: { digit: number }) {
+  return (
+    <span className="inline-flex h-[1.15em] overflow-hidden">
+      <span
+        className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+        style={{ transform: `translateY(-${digit * 1.15}em)` }}
+      >
+        {Array.from({ length: 10 }, (_, i) => (
+          <span key={i} className="h-[1.15em] leading-[1.15]">
+            {i}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+export function NumberTicker({
+  value,
+  prefix = "",
+  suffix = "",
+  decimals = 0,
+  label,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "children" | "value" | "label"> & {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+}) {
+  const formatted = prefix + value.toLocaleString("zh-CN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+
+  return (
+    <div
+      data-slot="number-ticker"
+      className={cn("flex flex-col items-center gap-2.5", className)}
+
+      {...props}
+    >
+      <span
+        className="flex text-3xl font-medium tracking-tight tabular-nums"
+        aria-label={formatted}
+      >
+        {formatted.split("").map((char, i) =>
+          /\d/.test(char) ? (
+            <RollingDigit key={i} digit={Number(char)} />
+          ) : (
+            <span key={i} className="h-[1.15em] leading-[1.15]">
+              {char}
+            </span>
+          ),
+        )}
+      </span>
+      <span className={cn(mono, "text-muted-foreground")}>{label}</span>
+    </div>
+  );
+}

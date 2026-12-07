@@ -1,0 +1,372 @@
+@import '@blocknote/shadcn/style.css';
+
+.yd-blocknote {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.yd-blocknote-status, .yd-blocknote-zoom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+
+.yd-blocknote-status { padding: .5rem .75rem; }
+.yd-blocknote-status {
+  grid-row: 4;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: .8125rem;
+  border-top: 1px solid var(--border);
+}
+
+.yd-blocknote-layout { grid-row: 3; display: flex; flex-wrap: wrap; min-width: 0; }
+.yd-blocknote-outline {
+  flex: 1 1 10rem;
+  max-width: 14rem;
+  max-height: 36rem;
+  overflow: auto;
+  padding: .5rem;
+  border-inline-end: 1px solid var(--border);
+  font-size: .875rem;
+}
+.yd-blocknote-outline-item {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+}
+
+.yd-blocknote-viewport {
+  flex: 999 1 24rem;
+  min-width: 0;
+  max-height: 36rem;
+  overflow: auto;
+  padding: clamp(.5rem, 3vw, 1.5rem);
+  background: var(--muted);
+}
+.yd-blocknote-paper {
+  width: min(100%, 48rem);
+  min-height: 24rem;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vw, 3rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.yd-blocknote-surface {
+  --bn-colors-editor-text: var(--card-foreground);
+  --bn-colors-editor-background: var(--card);
+  --bn-colors-menu-text: var(--popover-foreground);
+  --bn-colors-menu-background: var(--popover);
+  --bn-colors-hovered-background: var(--accent);
+  --bn-colors-hovered-text: var(--accent-foreground);
+  --bn-colors-border: var(--border);
+  --bn-font-family: inherit;
+}
+/* BlockNote applies the surface class to its detached portal roots as well. */
+.yd-blocknote-surface :is(.bn-menu-dropdown, [data-slot="dropdown-menu-sub-content"]) {
+  inline-size: max-content;
+  min-inline-size: min(8rem, var(--available-width, 100vw));
+  max-inline-size: var(--available-width, 100vw);
+  max-block-size: var(--available-height, 80vh);
+  overflow: auto;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.yd-blocknote-surface :is(
+  [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"],
+  [data-slot="dropdown-menu-label"], [data-slot="select-label"],
+  [data-slot="select-value"], [data-slot="tooltip-content"]
+) {
+  white-space: nowrap;
+}
+
+.yd-blocknote-surface :is([data-slot="tooltip-content"], [data-slot="select-content"], .bn-suggestion-menu) {
+  inline-size: max-content;
+}
+
+.yd-blocknote-surface :is([data-slot="select-content"], .bn-suggestion-menu),
+.yd-blocknote-menu {
+  max-inline-size: var(--available-width, 100vw);
+  overflow-x: auto;
+}
+
+.yd-blocknote-surface [data-slot="tooltip-content"] {
+  max-inline-size: none;
+}
+
+.yd-blocknote-surface .bn-menu-dropdown [data-slot="dropdown-menu-label"] {
+  color: var(--muted-foreground);
+}
+
+.yd-blocknote-surface .bn-menu-dropdown :is([data-highlighted], [data-popup-open]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.yd-blocknote .bn-editor {
+  padding-inline: clamp(1rem, 5vw, 3rem);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.yd-blocknote .bn-editor [data-content-type="heading"]:is(:not([data-level]), [data-level="1"]) {
+  --level: var(--font-size-2xl, 1.5rem);
+}
+
+.yd-blocknote .bn-editor [data-content-type="heading"][data-level="2"] {
+  --level: var(--font-size-xl, 1.25rem);
+}
+
+.yd-blocknote .bn-editor [data-content-type="heading"][data-level="3"] {
+  --level: var(--font-size-lg, 1.125rem);
+}
+
+@media (max-width: 40rem) {
+  .yd-blocknote-outline {
+    flex-basis: 100%;
+    max-width: none;
+    max-height: 9rem;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.yd-blocknote-toolbar {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-width: 0;
+  margin: .625rem;
+  padding: .25rem .5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.yd-blocknote-toolbar-wide {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  width: 100%;
+}
+
+.yd-blocknote-toolbar-compact { display: none; }
+
+@container (max-width: 34rem) {
+  .yd-blocknote-toolbar-wide { display: none; }
+  .yd-blocknote-toolbar-compact { display: block; }
+  .yd-blocknote-search { flex-wrap: wrap; }
+  .yd-blocknote-search input { flex: 1 0 100%; }
+}
+
+.yd-blocknote-compact-menu {
+  max-block-size: var(--available-height, 80vh);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.yd-blocknote-compact-menu::-webkit-scrollbar {
+  width: .5rem;
+}
+
+.yd-blocknote-compact-menu::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border: 2px solid var(--popover);
+  border-radius: 999px;
+}
+
+.yd-blocknote-toolbar-group, .yd-blocknote-toolbar-end, .yd-blocknote-search {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  white-space: nowrap;
+}
+
+.yd-blocknote-toolbar-group, .yd-blocknote-toolbar-end { flex: none; }
+.yd-blocknote-toolbar-group + .yd-blocknote-toolbar-group {
+  padding-inline-start: .625rem;
+  border-inline-start: 1px solid var(--border);
+}
+.yd-blocknote-toolbar-end { margin-inline-start: auto; }
+.yd-blocknote-toolbar .yd-blocknote-caret { width: .75rem; height: .75rem; }
+.yd-blocknote-toolbar .yd-blocknote-collapsed { transform: rotate(180deg); }
+
+.yd-blocknote-toolbar button:enabled,
+.yd-blocknote-menu [role="menuitem"]:not([data-disabled], [aria-disabled="true"]),
+.yd-blocknote-surface :is(button, [role^="menuitem"], [role="option"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+.yd-blocknote-menu { inline-size: max-content; }
+.yd-blocknote-menu [role^="menuitem"] { white-space: nowrap; }
+.yd-blocknote-search { grid-row: 2; gap: .5rem; padding: .25rem .75rem .625rem; font-size: .8125rem; }
+.yd-blocknote-search input { min-width: 0; }
+
+.yd-blocknote-surface .bn-panel {
+  inline-size: min(25rem, calc(100vw - 2rem));
+  padding: .75rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+
+.yd-blocknote-surface .bn-panel [data-slot="tabs-list"]:has(> [role="tab"]:only-child) {
+  display: none;
+}
+
+.yd-blocknote-surface .bn-panel [data-slot="card"] {
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+.yd-blocknote-surface .bn-panel [data-slot="card-content"] { padding: 0; }
+
+.yd-blocknote-surface .bn-panel .bn-form:has([data-test="embed-input"]) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+}
+
+.yd-blocknote-surface .bn-panel [data-test="embed-input"] {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.yd-blocknote-surface .bn-panel [data-test="embed-input-button"] {
+  flex: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+
+.yd-blocknote[data-fullscreen] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.yd-blocknote[data-fill-viewport] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.yd-blocknote[data-fullscreen] .yd-blocknote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.yd-blocknote[data-fullscreen] .yd-blocknote-layout:has(.yd-blocknote-outline) {
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+}
+
+.yd-blocknote[data-fullscreen] :is(.yd-blocknote-viewport, .yd-blocknote-outline) {
+  min-height: 0;
+  max-height: none;
+}
+
+.yd-blocknote[data-fullscreen] .yd-blocknote-outline {
+  max-width: none;
+  border-inline-end: 1px solid var(--border);
+  border-bottom: 0;
+}
+
+@container (max-width: 40rem) {
+  .yd-blocknote[data-fullscreen] .yd-blocknote-layout:has(.yd-blocknote-outline) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: fit-content(min(9rem, 30%)) minmax(0, 1fr);
+  }
+
+  .yd-blocknote[data-fullscreen] .yd-blocknote-outline {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.yd-blocknote[data-fullscreen] .yd-blocknote-paper {
+  min-height: 100%;
+}
+
+.yd-blocknote ::highlight(yd-blocknote-search-match) {
+  background-color: #fef08a;
+  color: #422006;
+}
+
+.yd-blocknote ::highlight(yd-blocknote-search-current) {
+  background-color: #fb923c;
+  color: #431407;
+}
+
+.yd-blocknote-surface button.yd-blocknote-drag-handle { cursor: grab; }
+.yd-blocknote-surface button.yd-blocknote-drag-handle:active { cursor: grabbing; }
+
+/* Keep floating controls outside the scrolling document, inside the fullscreen root. */
+.yd-blocknote-menu-portal {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* The block controls sit to the left of the block's content. */
+.yd-blocknote .bn-editor[contenteditable="true"] {
+  padding-left: 5rem;
+}
+
+.yd-blocknote-surface .bn-side-menu {
+  gap: 0;
+  padding-right: .25rem;
+}
+
+.yd-blocknote-surface .bn-side-menu button {
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  min-width: 0;
+  height: 1.5rem;
+  padding: 0;
+}
+
+.yd-blocknote-surface :is(.bn-side-menu button, .bn-table-handle) svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.yd-blocknote-surface .bn-table-handle {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Offset the stock heading placement to center the 24px controls on the token-sized first line. */
+.yd-blocknote-surface .bn-side-menu[data-heading-level="1"] {
+  translate: 0 calc(15px + var(--font-size-2xl, 1.5rem) * .75 - .75rem - 39px);
+}
+
+.yd-blocknote-surface .bn-side-menu[data-heading-level="2"] {
+  translate: 0 calc(15px + var(--font-size-xl, 1.25rem) * .75 - .75rem - 27px);
+}
+
+.yd-blocknote-surface .bn-side-menu[data-heading-level="3"] {
+  translate: 0 calc(15px + var(--font-size-lg, 1.125rem) * .75 - .75rem - 18.5px);
+}

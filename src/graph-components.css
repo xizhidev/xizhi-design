@@ -1,0 +1,189 @@
+.yd-knowledge-canvas {
+  --yd-graph-surface: color-mix(in srgb, var(--card) 65%, var(--background));
+  --yd-graph-grid: color-mix(in srgb, var(--muted-foreground) 23%, transparent);
+  --yd-graph-line: color-mix(in srgb, var(--muted-foreground) 78%, var(--card));
+  --yd-graph-active: light-dark(#4263a8, #91b0ff);
+  position: relative;
+  isolation: isolate;
+  color-scheme: light;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 100%;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+  background-color: var(--yd-graph-surface);
+  background-image: radial-gradient(circle, var(--yd-graph-grid) 0.8px, transparent 1px);
+  background-position: center;
+  background-size: 20px 20px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  touch-action: none;
+  cursor: grab;
+}
+
+.dark .yd-knowledge-canvas { color-scheme: dark; }
+.yd-knowledge-canvas:active { cursor: grabbing; }
+.yd-knowledge-canvas[data-hovering-node] { cursor: pointer; }
+
+.yd-knowledge-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.yd-knowledge-swatch {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--muted-foreground);
+}
+
+/* 实体分类色只用于图谱标记。 */
+.yd-knowledge-swatch[data-tone="0"] { background: var(--yd-graph-active); }
+.yd-knowledge-swatch[data-tone="1"] { background: light-dark(#7258a0, #b7a0e6); }
+.yd-knowledge-swatch[data-tone="2"] { background: light-dark(#377967, #7ec5af); }
+.yd-knowledge-swatch[data-tone="3"] { background: light-dark(#986932, #d9ac71); }
+.yd-knowledge-swatch[data-tone="4"] { background: light-dark(#9b536b, #dd9bb2); }
+.yd-knowledge-swatch[data-tone="5"] { background: light-dark(#337789, #74bbce); }
+
+.yd-knowledge-layout-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--yd-graph-surface);
+}
+
+.yd-knowledge-zoom {
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-end: 16px;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.yd-knowledge-zoom button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.yd-knowledge-zoom button:hover { background: var(--accent); }
+.yd-knowledge-zoom button:focus-visible { outline: 2px solid var(--yd-graph-active); }
+.yd-knowledge-zoom button:disabled { opacity: 0.4; cursor: default; }
+
+.yd-workflow-graph {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--muted) 28%, var(--background));
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  --xy-edge-stroke: var(--muted-foreground);
+  --xy-background-pattern-dots-color: var(--border);
+}
+
+.yd-workflow-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+
+.yd-workflow-node {
+  width: 188px;
+  height: 148px;
+}
+
+.yd-workflow-task, .yd-workflow-marker {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.yd-workflow-task {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  text-align: start;
+  cursor: pointer;
+}
+
+.yd-workflow-task[aria-pressed="true"], .yd-workflow-task:hover {
+  border-color: var(--primary);
+}
+
+.yd-workflow-task strong, .yd-workflow-description {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yd-workflow-task strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+}
+
+.yd-workflow-task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.yd-workflow-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  color: var(--primary);
+}
+
+.yd-workflow-description, .yd-workflow-status {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.yd-workflow-status { margin-top: auto; }
+.yd-workflow-status[data-tone="success"] { color: var(--success); }
+.yd-workflow-status[data-tone="running"] { color: var(--primary); }
+.yd-workflow-status[data-tone="waiting"] { color: var(--warning); }
+.yd-workflow-status[data-tone="failed"] { color: var(--destructive); }
+
+.yd-workflow-marker {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.yd-workflow-graph .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
