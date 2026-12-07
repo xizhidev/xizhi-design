@@ -4,7 +4,7 @@ import { Button, Tag } from '../src/index.js';
 
 export default {
   id: 'ui-tag',
-  title: '基础组件/标签',
+  title: '基础组件/Tag',
   component: Tag,
   tags: ['autodocs', '!dev'],
   argTypes: { variant: { options: ['subtle', 'outline', 'solid', 'info', 'success', 'warning', 'error'] } },

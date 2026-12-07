@@ -34,7 +34,7 @@ function Example() {
 
 export default {
   id: 'ui-form',
-  title: '基础组件/表单',
+  title: '基础组件/Form',
   component: Form,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

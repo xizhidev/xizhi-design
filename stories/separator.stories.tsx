@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Separator } from '../src/components/separator.js';
 
 const meta = {
-  id: 'ui-separator', title: '基础组件/分隔线',
+  id: 'ui-separator', title: '基础组件/Separator',
   component: Separator,
   tags: ['autodocs', '!dev'],
   parameters: {

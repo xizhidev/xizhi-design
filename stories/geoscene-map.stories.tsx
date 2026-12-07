@@ -19,7 +19,7 @@ const exampleSource = [
 
 export default {
   id: 'maps-geoscene-map',
-  title: 'Maps/GeoScene 地图',
+  title: 'Maps/GeoSceneMap',
   component: GeoSceneMap,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

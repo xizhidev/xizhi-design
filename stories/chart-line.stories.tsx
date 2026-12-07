@@ -3,7 +3,7 @@ import { LineChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-line',
-  title: '基础组件/折线图',
+  title: '基础组件/LineChart',
   component: LineChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

@@ -7,7 +7,7 @@ import * as advanced from './anime-advanced-examples';
 import advancedSource from './anime-advanced-examples.tsx?raw';
 import { apiCase } from './api-case';
 
-export default { title: "动效/Anime.js/动画接口案例", id: "motion-anime-api", tags: ["autodocs"] } satisfies Meta;
+export default { title: "动效/Anime.js/API 案例", id: "motion-anime-api", tags: ["autodocs"] } satisfies Meta;
 
 export const Animate: StoryObj = {
   name: "animate()",

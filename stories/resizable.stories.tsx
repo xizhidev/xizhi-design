@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-resizable',
-  title: '基础组件/可调整面板',
+  title: '基础组件/ResizablePanelGroup',
   component: ResizablePanelGroup,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

@@ -9,7 +9,7 @@ import {
 } from '../src/components/avatar.js';
 
 const meta = {
-  id: 'ui-avatar', title: '基础组件/头像',
+  id: 'ui-avatar', title: '基础组件/Avatar',
   component: Avatar,
   tags: ['autodocs', '!dev'],
   parameters: {

@@ -20,7 +20,7 @@ function Example() {
 
 export default {
   id: 'maps-map-navigation-controls',
-  title: 'Maps/地图导航控件',
+  title: 'Maps/MapNavigationControls',
   component: MapNavigationControls,
   tags: ['autodocs'],
 } satisfies Meta<typeof MapNavigationControls>;

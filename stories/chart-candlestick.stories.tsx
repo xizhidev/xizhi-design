@@ -3,7 +3,7 @@ import { CandlestickChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-candlestick',
-  title: '基础组件/K 线图',
+  title: '基础组件/CandlestickChart',
   component: CandlestickChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

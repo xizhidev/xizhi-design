@@ -11,7 +11,7 @@ const examples = {
 };
 
 const meta = {
-  id: 'ui-alert', title: '基础组件/提示',
+  id: 'ui-alert', title: '基础组件/Alert',
   component: Alert,
   tags: ['autodocs', '!dev'],
   args: { variant: 'default' },

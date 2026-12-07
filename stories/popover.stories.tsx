@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button, Popover, PopoverContent, PopoverTrigger } from '../src/index.js';
 
-export default { id: 'ui-popover', title: '基础组件/气泡面板', component: Popover, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '在触发元素旁显示补充内容，也可承载轻量操作。' } } } } satisfies Meta<typeof Popover>;
+export default { id: 'ui-popover', title: '基础组件/Popover', component: Popover, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '在触发元素旁显示补充内容，也可承载轻量操作。' } } } } satisfies Meta<typeof Popover>;
 
 export const Default: StoryObj = {
   name: '默认',

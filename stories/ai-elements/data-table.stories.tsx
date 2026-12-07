@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-data-table",
-  title: "AI Element/数据表格",
+  title: "AI Element/DataTable",
   component: DataTable,
   parameters: { layout: "padded" },
   tags: ["autodocs", "!dev"],

@@ -3,7 +3,7 @@ import { BorderBeam, Button } from '../src/index.js';
 
 export default {
   id: 'ui-border-beam',
-  title: '基础组件/流光边框',
+  title: '基础组件/BorderBeam',
   component: BorderBeam,
   tags: ['autodocs', '!dev'],
   argTypes: { trigger: { options: ['always', 'hover'] } },

@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-breadcrumb',
-  title: '基础组件/面包屑',
+  title: '基础组件/Breadcrumb',
   component: Breadcrumb,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

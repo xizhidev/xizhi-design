@@ -15,7 +15,7 @@ function Example({ hideUser = false }: { hideUser?: boolean } = {}) {
 
 export default {
   id: "ai-message-pair",
-  title: "AI Element/消息对",
+  title: "AI Element/MessagePair",
   component: MessagePair,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

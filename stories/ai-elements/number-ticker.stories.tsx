@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-number-ticker",
-  title: "AI Element/数字指标",
+  title: "AI Element/NumberTicker",
   component: NumberTicker,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

@@ -39,7 +39,7 @@ function EasingExample({ compare = false }: { compare?: boolean }) {
 
 export default {
   id: 'motion-gsap-ease-motion',
-  title: '动效/GSAP/自定义缓动',
+  title: '动效/GSAP/GsapEaseMotion',
   component: GsapEaseMotion,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof GsapEaseMotion>;

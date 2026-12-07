@@ -23,7 +23,7 @@ const createRenderer: WebGLCanvasProps['createRenderer'] = (gl) => ({
 
 export default {
   id: 'ui-webgl-canvas',
-  title: '基础组件/WebGL 画布',
+  title: '基础组件/WebGLCanvas',
   component: WebGLCanvas,
   parameters: { layout: 'padded' },
   tags: ['autodocs', '!dev'],

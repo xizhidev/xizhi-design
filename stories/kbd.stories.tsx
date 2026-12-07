@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-kbd',
-  title: '基础组件/键盘按键',
+  title: '基础组件/Kbd',
   component: Kbd,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

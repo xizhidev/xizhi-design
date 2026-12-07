@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-radio-group',
-  title: '基础组件/单选组',
+  title: '基础组件/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

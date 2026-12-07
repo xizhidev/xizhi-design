@@ -25,7 +25,7 @@ function Example() {
 
 export default {
   id: 'ui-message-scroller',
-  title: '基础组件/消息滚动区',
+  title: '基础组件/MessageScroller',
   component: MessageScroller,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-carousel',
-  title: '基础组件/轮播',
+  title: '基础组件/Carousel',
   component: Carousel,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

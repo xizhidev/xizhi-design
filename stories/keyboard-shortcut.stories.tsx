@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { KeyboardShortcut } from '../src/components/keyboard-shortcut.js';
 
 const meta = {
-  id: 'ui-keyboardshortcut', title: '基础组件/快捷键',
+  id: 'ui-keyboardshortcut', title: '基础组件/KeyboardShortcut',
   component: KeyboardShortcut,
   tags: ['autodocs', '!dev'],
   parameters: {

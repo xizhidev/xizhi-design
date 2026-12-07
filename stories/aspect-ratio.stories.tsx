@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-aspect-ratio',
-  title: '基础组件/固定宽高比',
+  title: '基础组件/AspectRatio',
   component: AspectRatio,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

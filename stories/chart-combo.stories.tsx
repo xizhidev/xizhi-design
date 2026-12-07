@@ -3,7 +3,7 @@ import { ComboChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-combo',
-  title: '基础组件/组合图',
+  title: '基础组件/ComboChart',
   component: ComboChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

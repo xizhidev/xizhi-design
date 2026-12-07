@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-task-card",
-  title: "AI Element/任务卡片",
+  title: "AI Element/TaskCard",
   component: TaskCard,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

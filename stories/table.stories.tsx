@@ -40,7 +40,7 @@ function ResourceTable({ variant }: { variant: 'bordered' | 'borderless' }) {
 
 const meta = {
   id: 'ui-table',
-  title: '基础组件/表格',
+  title: '基础组件/Table',
   component: Table,
   tags: ['autodocs', '!dev'],
   argTypes: { variant: { options: ['borderless', 'bordered'], table: { defaultValue: { summary: 'borderless' } } } },

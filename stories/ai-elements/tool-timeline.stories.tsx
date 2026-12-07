@@ -17,7 +17,7 @@ function Example() {
 }
 export default {
   id: "ai-tool-timeline",
-  title: "AI Element/工具时间线",
+  title: "AI Element/ToolTimeline",
   component: ToolTimeline,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

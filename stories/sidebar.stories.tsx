@@ -48,7 +48,7 @@ function Example() {
 
 export default {
   id: 'ui-sidebar',
-  title: '基础组件/侧栏',
+  title: '基础组件/Sidebar',
   component: Sidebar,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

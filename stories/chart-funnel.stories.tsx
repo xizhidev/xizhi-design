@@ -3,7 +3,7 @@ import { FunnelChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-funnel',
-  title: '基础组件/漏斗图',
+  title: '基础组件/FunnelChart',
   component: FunnelChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

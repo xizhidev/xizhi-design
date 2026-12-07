@@ -15,7 +15,7 @@ const samples = {
 
 const meta = {
   id: 'ui-code-editor',
-  title: '基础组件/语法高亮编辑器',
+  title: '基础组件/CodeEditor',
   component: CodeEditor,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof CodeEditor>;

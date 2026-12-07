@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-toast',
-  title: '基础组件/通知浮层',
+  title: '基础组件/Toast',
   component: BaseToaster,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

@@ -5,7 +5,7 @@ import { FileBox } from 'lucide-react';
 
 export default {
   id: 'ui-card',
-  title: '基础组件/卡片',
+  title: '基础组件/Card',
   component: Card,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof Card>;

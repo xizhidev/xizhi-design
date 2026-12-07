@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../src/index.js';
 
-export default { id: 'ui-pagination', title: '基础组件/分页', component: Pagination, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '为列表提供页码和上一页、下一页操作。当前页通过 `isActive` 标记。' } } } } satisfies Meta<typeof Pagination>;
+export default { id: 'ui-pagination', title: '基础组件/Pagination', component: Pagination, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '为列表提供页码和上一页、下一页操作。当前页通过 `isActive` 标记。' } } } } satisfies Meta<typeof Pagination>;
 
 function PaginationExample() {
   const total = 15;

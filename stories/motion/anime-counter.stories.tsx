@@ -26,7 +26,7 @@ function CounterExample({ label, initial, next, action, ...animation }: ExampleP
 
 export default {
   id: 'motion-anime-counter',
-  title: '动效/Anime.js/数字动效',
+  title: '动效/Anime.js/AnimeCounter',
   component: AnimeCounter,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof AnimeCounter>;

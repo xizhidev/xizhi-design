@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-spec-sheet",
-  title: "AI Element/规格表",
+  title: "AI Element/SpecSheet",
   component: SpecSheet,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

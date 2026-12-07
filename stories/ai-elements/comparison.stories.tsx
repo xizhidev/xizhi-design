@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-comparison",
-  title: "AI Element/对比",
+  title: "AI Element/Comparison",
   component: Comparison,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

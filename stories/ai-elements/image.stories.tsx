@@ -10,7 +10,7 @@ function Example() {
 }
 export default {
   id: "ai-image",
-  title: "AI Element/消息图片",
+  title: "AI Element/Image",
   component: Image,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

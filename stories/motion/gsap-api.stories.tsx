@@ -7,7 +7,7 @@ import * as advanced from './gsap-advanced-examples';
 import advancedSource from './gsap-advanced-examples.tsx?raw';
 import { apiCase } from './api-case';
 
-export default { title: "动效/GSAP/动画接口案例", id: "motion-gsap-api", tags: ["autodocs"] } satisfies Meta;
+export default { title: "动效/GSAP/API 案例", id: "motion-gsap-api", tags: ["autodocs"] } satisfies Meta;
 
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";

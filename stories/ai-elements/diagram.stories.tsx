@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-diagram",
-  title: "AI Element/文本图示",
+  title: "AI Element/Diagram",
   component: Diagram,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

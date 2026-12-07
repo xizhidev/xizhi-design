@@ -12,7 +12,7 @@ function Example() {
 }
 export default {
   id: "ai-message-actions",
-  title: "AI Element/消息操作",
+  title: "AI Element/MessageActions",
   component: MessageActions,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

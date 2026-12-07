@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-web-search",
-  title: "AI Element/网页搜索",
+  title: "AI Element/WebSearch",
   component: WebSearch,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

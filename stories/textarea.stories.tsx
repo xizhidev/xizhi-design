@@ -3,7 +3,7 @@ import { Textarea } from '../src/components/textarea.js';
 
 const meta = {
   id: 'ui-textarea',
-  title: '基础组件/多行文本框',
+  title: '基础组件/Textarea',
   component: Textarea,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof Textarea>;

@@ -32,7 +32,7 @@ function Example() {
 
 export default {
   id: "ai-approval-card",
-  title: "AI Element/审批卡片",
+  title: "AI Element/ApprovalCard",
   component: ApprovalCard,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

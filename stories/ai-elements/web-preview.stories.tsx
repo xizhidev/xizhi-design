@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-web-preview",
-  title: "AI Element/网页预览",
+  title: "AI Element/WebPreview",
   component: WebPreview,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

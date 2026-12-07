@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-artifact-card",
-  title: "AI Element/产物卡片",
+  title: "AI Element/ArtifactCard",
   component: ArtifactCard,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

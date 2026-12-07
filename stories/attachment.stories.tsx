@@ -11,7 +11,7 @@ import { FileBox } from 'lucide-react';
 
 export default {
   id: 'ui-attachment',
-  title: '基础组件/附件',
+  title: '基础组件/Attachment',
   component: Attachment,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

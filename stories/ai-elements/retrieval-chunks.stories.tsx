@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-retrieval-chunks",
-  title: "AI Element/检索片段",
+  title: "AI Element/RetrievalChunks",
   component: RetrievalChunks,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

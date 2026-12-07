@@ -22,7 +22,7 @@ function RevealExample({ heading, description, ...motionProps }: ExampleProps) {
 
 export default {
   id: 'motion-reveal',
-  title: '动效/Motion/内容入场',
+  title: '动效/Motion/MotionReveal',
   component: MotionReveal,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof MotionReveal>;

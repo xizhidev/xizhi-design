@@ -18,7 +18,7 @@ function Example() {
 
 export default {
   id: 'ui-accordion',
-  title: '基础组件/折叠面板',
+  title: '基础组件/Accordion',
   component: Accordion,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

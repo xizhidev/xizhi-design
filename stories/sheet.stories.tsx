@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-sheet',
-  title: '基础组件/侧边浮层',
+  title: '基础组件/Sheet',
   component: Sheet,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

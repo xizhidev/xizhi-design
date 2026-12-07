@@ -56,7 +56,7 @@ function Interactive() {
 
 export default {
   id: 'ui-terminal-view',
-  title: '基础组件/终端视图',
+  title: '基础组件/TerminalView',
   component: TerminalView,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

@@ -3,7 +3,7 @@ import { VideoPlayer } from '../src/index.js';
 
 export default {
   id: 'ui-video-player',
-  title: '基础组件/视频播放器',
+  title: '基础组件/VideoPlayer',
   component: VideoPlayer,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

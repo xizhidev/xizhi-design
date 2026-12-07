@@ -25,7 +25,7 @@ function Example() {
 
 export default {
   id: 'ui-command',
-  title: '基础组件/命令列表',
+  title: '基础组件/Command',
   component: Command,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

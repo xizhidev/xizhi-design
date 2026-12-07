@@ -23,7 +23,7 @@ function StaggerExample({ items, columns, ...animation }: ExampleProps) {
 
 export default {
   id: 'motion-gsap-stagger',
-  title: '动效/GSAP/交错入场',
+  title: '动效/GSAP/GsapStagger',
   component: GsapStagger,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof GsapStagger>;

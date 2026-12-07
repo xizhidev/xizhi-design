@@ -27,7 +27,7 @@ function Example() {
 
 export default {
   id: 'ui-captcha',
-  title: '基础组件/图形验证码',
+  title: '基础组件/Captcha',
   component: Captcha,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof Captcha>;

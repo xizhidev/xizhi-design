@@ -3,7 +3,7 @@ import { BarChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-bar',
-  title: '基础组件/柱状图',
+  title: '基础组件/BarChart',
   component: BarChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

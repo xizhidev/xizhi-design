@@ -3,7 +3,7 @@ import { DonutChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-donut',
-  title: '基础组件/环图',
+  title: '基础组件/DonutChart',
   component: DonutChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

@@ -3,7 +3,7 @@ import { ScatterChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-scatter',
-  title: '基础组件/散点图',
+  title: '基础组件/ScatterChart',
   component: ScatterChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

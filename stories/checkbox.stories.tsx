@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-checkbox',
-  title: '基础组件/复选框',
+  title: '基础组件/Checkbox',
   component: Checkbox,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

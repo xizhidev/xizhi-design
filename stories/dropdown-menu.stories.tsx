@@ -13,7 +13,7 @@ import {
 } from '../src/components/dropdown-menu.js';
 
 const meta = {
-  id: 'ui-dropdownmenu', title: '基础组件/下拉菜单',
+  id: 'ui-dropdownmenu', title: '基础组件/DropdownMenu',
   component: DropdownMenu,
   tags: ['autodocs', '!dev'],
   parameters: {

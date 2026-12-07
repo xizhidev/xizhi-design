@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-thinking-indicator",
-  title: "AI Element/思考指示",
+  title: "AI Element/ThinkingIndicator",
   component: ThinkingIndicator,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

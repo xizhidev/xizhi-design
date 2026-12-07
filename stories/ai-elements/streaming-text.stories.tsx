@@ -24,7 +24,7 @@ function Example() {
 }
 export default {
   id: "ai-streaming-text",
-  title: "AI Element/流式文本",
+  title: "AI Element/StreamingText",
   component: StreamingText,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

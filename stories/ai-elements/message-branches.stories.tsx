@@ -11,7 +11,7 @@ function Example() {
 }
 export default {
   id: "ai-message-branches",
-  title: "AI Element/消息分支",
+  title: "AI Element/MessageBranches",
   component: MessageBranches,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

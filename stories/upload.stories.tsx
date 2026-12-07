@@ -5,7 +5,7 @@ import { Upload } from '../src/index.js';
 
 const meta = {
   id: 'ui-upload',
-  title: '基础组件/文件上传',
+  title: '基础组件/Upload',
   component: Upload,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof Upload>;

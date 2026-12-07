@@ -28,7 +28,7 @@ function Example() {
 
 export default {
   id: "ai-empty-state",
-  title: "AI Element/空会话",
+  title: "AI Element/EmptyState",
   component: EmptyState,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

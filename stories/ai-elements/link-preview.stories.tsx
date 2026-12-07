@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-link-preview",
-  title: "AI Element/链接预览",
+  title: "AI Element/LinkPreview",
   component: LinkPreview,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

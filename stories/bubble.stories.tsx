@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-bubble',
-  title: '基础组件/消息气泡',
+  title: '基础组件/Bubble',
   component: Bubble,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

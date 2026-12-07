@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { zhCN } from 'react-day-picker/locale';
 import { Calendar } from '../src/index.js';
 
-export default { id: 'ui-calendar', title: '基础组件/日历', component: Calendar, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '提供日期网格和月份导航，可用于单日期或日期范围选择。' } } } } satisfies Meta<typeof Calendar>;
+export default { id: 'ui-calendar', title: '基础组件/Calendar', component: Calendar, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '提供日期网格和月份导航，可用于单日期或日期范围选择。' } } } } satisfies Meta<typeof Calendar>;
 
 function SingleDateExample() {
   const [selected, setSelected] = useState<Date | undefined>(new Date(2026, 10, 26));

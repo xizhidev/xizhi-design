@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Skeleton } from '../src/components/skeleton.js';
 
 const meta = {
-  id: 'ui-skeleton', title: '基础组件/骨架屏',
+  id: 'ui-skeleton', title: '基础组件/Skeleton',
   component: Skeleton,
   tags: ['autodocs', '!dev'],
   parameters: {

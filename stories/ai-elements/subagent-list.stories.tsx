@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-subagent-list",
-  title: "AI Element/子智能体列表",
+  title: "AI Element/SubagentList",
   component: SubagentList,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

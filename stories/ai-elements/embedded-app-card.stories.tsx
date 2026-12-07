@@ -97,7 +97,7 @@ export function PizzaPickerExample() {
 
 const meta = {
   id: "ai-embedded-app-card",
-  title: "AI Element/MCP App 对话卡片",
+  title: "AI Element/EmbeddedAppCard",
   component: EmbeddedAppCard,
   tags: ["autodocs", "!dev"],
   excludeStories: ["PizzaPickerExample"],

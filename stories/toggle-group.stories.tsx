@@ -33,7 +33,7 @@ function Example() {
 
 export default {
   id: 'ui-toggle-group',
-  title: '基础组件/切换按钮组',
+  title: '基础组件/ToggleGroup',
   component: ToggleGroup,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

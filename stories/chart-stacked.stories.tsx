@@ -3,7 +3,7 @@ import { StackedBarChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-stacked',
-  title: '基础组件/堆叠柱状图',
+  title: '基础组件/StackedBarChart',
   component: StackedBarChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

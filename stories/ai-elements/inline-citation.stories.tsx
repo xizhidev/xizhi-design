@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-inline-citation",
-  title: "AI Element/行内引用",
+  title: "AI Element/InlineCitation",
   component: InlineCitation,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

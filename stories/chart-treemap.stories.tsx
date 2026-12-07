@@ -3,7 +3,7 @@ import { TreemapChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-treemap',
-  title: '基础组件/矩形树图',
+  title: '基础组件/TreemapChart',
   component: TreemapChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

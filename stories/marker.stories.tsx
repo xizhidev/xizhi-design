@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-marker',
-  title: '基础组件/消息标记',
+  title: '基础组件/Marker',
   component: Marker,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

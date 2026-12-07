@@ -3,7 +3,7 @@ import { Slider } from '../src/components/slider.js';
 
 const meta = {
   id: 'ui-slider',
-  title: '基础组件/滑块',
+  title: '基础组件/Slider',
   component: Slider,
   tags: ['autodocs', '!dev'],
   args: { ariaLabel: '粗细', defaultValue: 3, min: 1, max: 12 },

@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-job-progress",
-  title: "AI Element/任务进度",
+  title: "AI Element/JobProgress",
   component: JobProgress,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

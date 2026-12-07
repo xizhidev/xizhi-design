@@ -4,7 +4,7 @@ import { downloadFile } from './support-download.js';
 
 export default {
   id: 'ui-drawing-canvas',
-  title: '基础组件/画图',
+  title: '基础组件/DrawingCanvas',
   component: DrawingCanvas,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

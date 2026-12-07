@@ -17,7 +17,7 @@ function Example() {
 
 export default {
   id: 'ui-toggle',
-  title: '基础组件/切换按钮',
+  title: '基础组件/Toggle',
   component: Toggle,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

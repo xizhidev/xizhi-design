@@ -22,7 +22,7 @@ function Example() {
 
 export default {
   id: "ai-recommendation-card",
-  title: "AI Element/推荐卡片",
+  title: "AI Element/RecommendationCard",
   component: RecommendationCard,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

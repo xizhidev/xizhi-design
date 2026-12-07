@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { ScrollArea } from '../src/components/scroll-area.js';
 
 const meta = {
-  id: 'ui-scrollarea', title: '基础组件/滚动区域',
+  id: 'ui-scrollarea', title: '基础组件/ScrollArea',
   component: ScrollArea,
   tags: ['autodocs', '!dev'],
   parameters: {

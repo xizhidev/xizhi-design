@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-error-state",
-  title: "AI Element/错误状态",
+  title: "AI Element/ErrorState",
   component: ErrorState,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

@@ -16,7 +16,7 @@ function Example() {
 }
 export default {
   id: "ai-reasoning",
-  title: "AI Element/推理过程",
+  title: "AI Element/Reasoning",
   component: Reasoning,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

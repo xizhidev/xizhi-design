@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-chart",
-  title: "AI Element/图表",
+  title: "AI Element/Chart",
   component: Chart,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

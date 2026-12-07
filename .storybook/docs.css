@@ -1,0 +1,314 @@
+/* Allow prose and its table of contents to share the preview width. */
+.sbdocs.sbdocs-wrapper {
+  max-width: none;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 2rem);
+}
+
+.sbdocs.sbdocs-content {
+  min-width: 0;
+  max-width: 56rem;
+  overflow-wrap: anywhere;
+}
+
+.sbdocs.sbdocs-toc--custom {
+  flex: 0 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .sbdocs.sbdocs-wrapper > .sbdocs-toc--custom {
+    display: none;
+  }
+}
+
+.sbdocs-content table:not(:where(.docs-story *)) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sbdocs-content th:not(:where(.docs-story *)),
+.sbdocs-content td:not(:where(.docs-story *)) {
+  border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sbdocs-content th:not(:where(.docs-story *)) {
+  font-weight: 600;
+  background: color-mix(in oklch, currentColor 6%, transparent);
+}
+
+.sbdocs-content pre {
+  overflow-x: auto;
+}
+
+.component-guide > h2,
+.component-guide > section > h2 {
+  margin-block: 2rem 0.75rem;
+  border: 0;
+  font-size: 1.25rem;
+}
+
+.component-guide > section > h3 {
+  margin-block: 1.25rem 0.5rem;
+  font-size: 1rem;
+}
+
+.token-reference {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.token-reference h1 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.token-reference h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.token-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.token-examples section {
+  min-width: 0;
+}
+
+.token-example-preview,
+.token-examples pre,
+.token-reference details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.token-example-preview {
+  display: grid;
+  place-items: center;
+  min-height: 20rem;
+  padding: 1.25rem;
+  background: var(--muted);
+}
+
+.token-example-card {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 24rem;
+}
+
+.token-example-card header,
+.token-example-heading,
+.token-example-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.token-example-card header,
+.token-example-heading {
+  justify-content: space-between;
+}
+
+.token-example-card header span {
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+}
+
+.token-examples pre {
+  overflow: auto;
+  max-height: 23rem;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.token-reference details {
+  margin-bottom: 0.75rem;
+}
+
+.token-reference summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.token-reference summary span {
+  margin-inline-start: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+.token-specimen {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+}
+
+.token-specimen dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+}
+
+.token-swatch,
+.token-shape {
+  display: block;
+  height: 2rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.token-space {
+  display: block;
+  height: 0.625rem;
+  margin-bottom: 0.5rem;
+  background: var(--primary);
+}
+
+.component-guide .docs-story {
+  min-height: 12rem;
+}
+
+.component-api {
+  overflow-x: auto;
+}
+
+.component-api tbody th {
+  background: transparent;
+}
+
+.component-api td > code {
+  display: inline-block;
+  margin: 0.125rem 0.25rem 0.125rem 0;
+}
+
+.component-deprecation {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--status-warning);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+html[data-xizhi-theme="dark"] .docs-story {
+  color-scheme: dark;
+}
+
+.generative-case-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.generative-case-gallery a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.generative-case-gallery a:hover {
+  background: var(--muted);
+}
+
+.component-api .component-api-options {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.component-api-options > li {
+  margin: 0;
+}
+
+.chart-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+
+.chart-gallery .chart-gallery-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .625rem;
+  min-width: 0;
+  padding: .875rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.chart-gallery .chart-gallery-card h3 {
+  margin: 0 0 .25rem;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.chart-gallery-card header span {
+  color: var(--muted-foreground);
+  font-size: .8125rem;
+  overflow-wrap: anywhere;
+}
+
+.chart-gallery-card .yd-generative-chart {
+  padding: 0;
+  border: 0;
+}
+
+/* Keep the gallery and the container demo in separate layout sections. */
+.chart-container-guide {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding-inline: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.chart-container-guide > section {
+  min-width: 0;
+}
+
+.chart-container-guide > .component-guide-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .875rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.chart-container-guide > .component-guide-preview > #preview,
+.chart-container-guide > .component-guide-preview > .sbdocs-preview {
+  margin-block: 0;
+}

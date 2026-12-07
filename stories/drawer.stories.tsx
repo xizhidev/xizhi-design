@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-drawer',
-  title: '基础组件/抽屉',
+  title: '基础组件/Drawer',
   component: Drawer,
   argTypes: {
     swipeDirection: {

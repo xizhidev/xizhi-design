@@ -82,7 +82,7 @@ function CatalogCase({ id }: { id: keyof typeof generativeCases }) {
 
 export default {
   id: "ai-generative-ui",
-  title: "AI Element/生成式界面",
+  title: "AI Element/GenerativeUI",
   component: GenerativeUI,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

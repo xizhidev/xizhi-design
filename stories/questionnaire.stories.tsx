@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-questionnaire',
-  title: '基础组件/问卷',
+  title: '基础组件/Questionnaire',
   component: Questionnaire,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

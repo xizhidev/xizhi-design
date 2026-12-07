@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Badge } from '../src/components/badge.js';
 
 const meta = {
-  id: 'ui-badge', title: '基础组件/徽标',
+  id: 'ui-badge', title: '基础组件/Badge',
   component: Badge,
   tags: ['autodocs', '!dev'],
   parameters: {

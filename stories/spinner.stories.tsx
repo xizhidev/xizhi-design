@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-spinner',
-  title: '基础组件/加载指示',
+  title: '基础组件/Spinner',
   component: Spinner,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

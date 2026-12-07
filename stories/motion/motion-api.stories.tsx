@@ -9,7 +9,7 @@ import { apiCase } from './api-case';
 
 const tile = "justify-self-start rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground";
 
-export default { title: "动效/Motion/动画接口案例", id: "motion-react-api", tags: ["autodocs"] } satisfies Meta;
+export default { title: "动效/Motion/API 案例", id: "motion-react-api", tags: ["autodocs"] } satisfies Meta;
 
 function MotionExample() {
   const [active, setActive] = useState(false);

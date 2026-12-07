@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-score-breakdown",
-  title: "AI Element/评分明细",
+  title: "AI Element/ScoreBreakdown",
   component: ScoreBreakdown,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

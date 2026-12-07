@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-direction',
-  title: '基础组件/文本方向',
+  title: '基础组件/DirectionProvider',
   component: DirectionProvider,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

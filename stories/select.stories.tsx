@@ -17,7 +17,7 @@ function SettingsSelectDemo() {
 }
 
 const meta = {
-  id: 'ui-settingsselect', title: '基础组件/下拉多选',
+  id: 'ui-settingsselect', title: '基础组件/SettingsSelect',
   component: SettingsSelect,
   tags: ['autodocs', '!dev'],
   parameters: {

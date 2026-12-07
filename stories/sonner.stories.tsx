@@ -4,7 +4,7 @@ import { Toaster, toast } from '../src/index.js';
 import { showDismissibleLoadingToast } from './support-loading-toast.js';
 
 const meta = {
-  id: 'ui-sonner', title: '基础组件/轻提示',
+  id: 'ui-sonner', title: '基础组件/Toaster',
   component: Toaster,
   tags: ['autodocs', '!dev'],
   parameters: {

@@ -13,7 +13,7 @@ function SwitchDemo({ size }: { size?: 'sm' | 'default' }) {
 }
 
 const meta = {
-  id: 'ui-switch', title: '基础组件/开关',
+  id: 'ui-switch', title: '基础组件/Switch',
   component: Switch,
   tags: ['autodocs', '!dev'],
   parameters: {

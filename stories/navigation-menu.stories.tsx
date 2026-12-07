@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-navigation-menu',
-  title: '基础组件/导航菜单',
+  title: '基础组件/NavigationMenu',
   component: NavigationMenu,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

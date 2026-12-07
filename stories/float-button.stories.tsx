@@ -5,7 +5,7 @@ import { FloatButton } from '../src/index.js';
 
 const meta = {
   id: 'ui-float-button',
-  title: '基础组件/悬浮按钮',
+  title: '基础组件/FloatButton',
   component: FloatButton,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

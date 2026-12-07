@@ -14,7 +14,7 @@ function Example() {
 
 export default {
   id: 'ui-code-block',
-  title: '基础组件/代码块',
+  title: '基础组件/CodeBlock',
   component: CodeBlock,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

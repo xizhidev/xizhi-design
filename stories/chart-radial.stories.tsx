@@ -3,7 +3,7 @@ import { RadialChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-radial',
-  title: '基础组件/径向条形图',
+  title: '基础组件/RadialChart',
   component: RadialChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

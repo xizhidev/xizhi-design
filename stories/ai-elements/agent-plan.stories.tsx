@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-agent-plan",
-  title: "AI Element/智能体计划",
+  title: "AI Element/AgentPlan",
   component: AgentPlan,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

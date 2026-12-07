@@ -7,7 +7,7 @@ import { Input } from '../src/components/input.js';
 
 const meta = {
   id: 'ui-input',
-  title: '基础组件/输入框',
+  title: '基础组件/Input',
   component: Input,
   tags: ['autodocs', '!dev'],
   parameters: {

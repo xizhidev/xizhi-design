@@ -4,7 +4,7 @@ import { DaySeparator } from "../../src/ai-elements/index.js";
 
 const meta = {
   id: "ai-day-separator",
-  title: "AI Element/日期分隔",
+  title: "AI Element/DaySeparator",
   component: DaySeparator,
   tags: ["autodocs", "!dev"],
   args: { day: "今天", align: "center", showLine: true },

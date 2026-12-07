@@ -11,7 +11,7 @@ function Example() {
 }
 export default {
   id: "ai-mermaid-diagram",
-  title: "AI Element/流程图渲染",
+  title: "AI Element/MermaidDiagram",
   component: MermaidDiagram,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

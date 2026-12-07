@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-image-generation",
-  title: "AI Element/图片生成",
+  title: "AI Element/ImageGeneration",
   component: ImageGeneration,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

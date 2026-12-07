@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-label',
-  title: '基础组件/字段标签',
+  title: '基础组件/Label',
   component: Label,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

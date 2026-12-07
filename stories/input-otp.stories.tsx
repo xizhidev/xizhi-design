@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-input-otp',
-  title: '基础组件/验证码输入',
+  title: '基础组件/InputOTP',
   component: InputOTP,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

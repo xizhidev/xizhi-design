@@ -14,7 +14,7 @@ function Example() {
 }
 export default {
   id: "ai-connection-state",
-  title: "AI Element/连接状态",
+  title: "AI Element/ConnectionState",
   component: ConnectionState,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

@@ -3,7 +3,7 @@ import { AreaChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-area',
-  title: '基础组件/面积图',
+  title: '基础组件/AreaChart',
   component: AreaChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

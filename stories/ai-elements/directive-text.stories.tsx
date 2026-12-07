@@ -9,7 +9,7 @@ function Example() {
 }
 export default {
   id: "ai-directive-text",
-  title: "AI Element/指令文本",
+  title: "AI Element/DirectiveText",
   component: DirectiveText,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

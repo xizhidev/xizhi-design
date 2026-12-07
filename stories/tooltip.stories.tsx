@@ -8,7 +8,7 @@ import {
 } from '../src/index.js';
 
 const meta = {
-  id: 'ui-tooltip', title: '基础组件/工具提示',
+  id: 'ui-tooltip', title: '基础组件/Tooltip',
   component: Tooltip,
   tags: ['autodocs', '!dev'],
   parameters: {

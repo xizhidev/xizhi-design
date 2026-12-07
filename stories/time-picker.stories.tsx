@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { TimePicker } from '../src/index.js';
 
-export default { id: 'ui-timepicker', title: '基础组件/时间选择器', component: TimePicker, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '提供小时和分钟选择。由应用控制 `value`，格式为 HH:mm。' } } } } satisfies Meta<typeof TimePicker>;
+export default { id: 'ui-timepicker', title: '基础组件/TimePicker', component: TimePicker, tags: ['autodocs', '!dev'], parameters: { docs: { description: { component: '提供小时和分钟选择。由应用控制 `value`，格式为 HH:mm。' } } } } satisfies Meta<typeof TimePicker>;
 
 function TimePickerExample() {
   const [value, setValue] = useState('09:30');

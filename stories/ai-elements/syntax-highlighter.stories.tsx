@@ -12,7 +12,7 @@ function Example() {
 }
 export default {
   id: "ai-syntax-highlighter",
-  title: "AI Element/语法高亮",
+  title: "AI Element/SyntaxHighlighter",
   component: SyntaxHighlighter,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

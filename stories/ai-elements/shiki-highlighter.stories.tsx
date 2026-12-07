@@ -11,7 +11,7 @@ function Example() {
 }
 export default {
   id: "ai-shiki-highlighter",
-  title: "AI Element/代码高亮",
+  title: "AI Element/ShikiHighlighter",
   component: ShikiHighlighter,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

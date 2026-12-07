@@ -9,7 +9,7 @@ function Example() {
 }
 export default {
   id: "ai-math",
-  title: "AI Element/数学公式",
+  title: "AI Element/Math",
   component: Math,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

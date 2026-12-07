@@ -56,7 +56,7 @@ function WorkComposerExample() {
 
 export default {
   id: "ai-composer",
-  title: "AI Element/对话输入框",
+  title: "AI Element/Composer",
   component: Composer,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

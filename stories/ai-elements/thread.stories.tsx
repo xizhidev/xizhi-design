@@ -40,7 +40,7 @@ function Example({ work = false }: { work?: boolean } = {}) {
 
 export default {
   id: 'ai-thread',
-  title: 'AI Element/对话线程',
+  title: 'AI Element/Thread',
   component: Thread,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof Thread>;

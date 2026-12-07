@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: "ai-tool-error",
-  title: "AI Element/工具错误",
+  title: "AI Element/ToolError",
   component: ToolError,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

@@ -1,6 +1,6 @@
 import { AnimeSvgDraw } from '../../src/index.js';
 
-export default { title: '动效/SVG 路径绘制', component: AnimeSvgDraw };
+export default { id: 'motion-anime-svg-draw', title: '动效/Anime.js/AnimeSvgDraw', component: AnimeSvgDraw, tags: ['autodocs', '!dev'] };
 export const Preview = {
   name: '路径预览',
   render: () => (

@@ -55,7 +55,7 @@ function ViewExample() {
 
 export default {
   id: 'ui-context-menu',
-  title: '基础组件/上下文菜单',
+  title: '基础组件/ContextMenu',
   component: ContextMenu,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

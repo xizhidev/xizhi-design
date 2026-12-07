@@ -4,7 +4,7 @@ import { ColorPicker } from '../src/index.js';
 
 export default {
   id: 'ui-color-picker',
-  title: '基础组件/颜色选择器',
+  title: '基础组件/ColorPicker',
   component: ColorPicker,
   tags: ['autodocs', '!dev'],
 } satisfies Meta<typeof ColorPicker>;

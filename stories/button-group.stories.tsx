@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-button-group',
-  title: '基础组件/按钮组',
+  title: '基础组件/ButtonGroup',
   component: ButtonGroup,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

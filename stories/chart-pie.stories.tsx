@@ -3,7 +3,7 @@ import { PieChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-pie',
-  title: '基础组件/饼图',
+  title: '基础组件/PieChart',
   component: PieChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

@@ -22,7 +22,7 @@ function TabsDemo() {
 }
 
 const meta = {
-  id: 'ui-tabs', title: '基础组件/标签页',
+  id: 'ui-tabs', title: '基础组件/Tabs',
   component: Tabs,
   tags: ['autodocs', '!dev'],
   parameters: {

@@ -3,7 +3,7 @@ import { RadarChart } from '../src/index.js';
 
 const meta = {
   id: 'ui-chart-radar',
-  title: '基础组件/雷达图',
+  title: '基础组件/RadarChart',
   component: RadarChart,
   tags: ['autodocs', '!dev'],
   parameters: { layout: 'padded' },

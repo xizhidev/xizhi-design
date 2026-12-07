@@ -16,7 +16,7 @@ function Example() {
 }
 export default {
   id: "ai-tool-call",
-  title: "AI Element/工具调用",
+  title: "AI Element/ToolCall",
   component: ToolCall,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

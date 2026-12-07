@@ -28,7 +28,7 @@ function Example() {
 
 export default {
   id: "ai-markdown-text",
-  title: "AI Element/富文本渲染",
+  title: "AI Element/MarkdownText",
   component: MarkdownText,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;

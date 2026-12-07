@@ -28,7 +28,7 @@ import { McpManualDialogExample } from './mcp-manual-dialog-example.js';
 import mcpManualSource from './mcp-manual-dialog-example.tsx?raw';
 
 const meta = {
-  id: 'ui-dialog', title: '基础组件/对话框',
+  id: 'ui-dialog', title: '基础组件/Dialog',
   component: Dialog,
   tags: ['autodocs', '!dev'],
   parameters: {

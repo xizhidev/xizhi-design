@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-trace',
-  title: '基础组件/执行轨迹',
+  title: '基础组件/Trace',
   component: Trace,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

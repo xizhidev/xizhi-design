@@ -9,7 +9,7 @@ function Example() {
 
 export default {
   id: 'ui-input-group',
-  title: '基础组件/输入控件组',
+  title: '基础组件/InputGroup',
   component: InputGroup,
   tags: ['autodocs', '!dev'],
   parameters: {

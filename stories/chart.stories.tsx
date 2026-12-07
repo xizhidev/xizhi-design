@@ -10,7 +10,7 @@ function Example() {
 
 export default {
   id: 'ui-chart',
-  title: '基础组件/图表容器',
+  title: '基础组件/ChartContainer',
   component: ChartContainer,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

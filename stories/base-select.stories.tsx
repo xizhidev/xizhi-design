@@ -15,7 +15,7 @@ function Example() {
 
 export default {
   id: 'ui-select',
-  title: '基础组件/组合下拉选择',
+  title: '基础组件/Select',
   component: Select,
   tags: ['autodocs', '!dev'],
 } satisfies Meta;

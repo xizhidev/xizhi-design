@@ -4,7 +4,7 @@ import { Spinner } from '../src/components/spinner.js';
 import { Button } from '../src/components/button.js';
 
 const meta = {
-  id: 'ui-button', title: '基础组件/按钮',
+  id: 'ui-button', title: '基础组件/Button',
   component: Button,
   tags: ['autodocs', '!dev'],
   parameters: {

@@ -12,7 +12,7 @@ function Example() {
 }
 export default {
   id: "ai-slash-commands",
-  title: "AI Element/斜杠命令",
+  title: "AI Element/SlashCommands",
   component: SlashCommands,
   tags: ["autodocs", "!dev"],
 } satisfies Meta;
