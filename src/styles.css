@@ -1,0 +1,40 @@
+.xd-button, .xd-input {
+  box-sizing: border-box;
+  font: inherit;
+  border-radius: 8px;
+  min-height: 42px;
+}
+
+.xd-button {
+  padding: 0 16px;
+  border: 1px solid transparent;
+  background: var(--xd-action, #154d43);
+  color: var(--xd-action-text, #fff);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.xd-button[data-variant='secondary'], .xd-input {
+  border-color: var(--xd-border, #a9bbb6);
+  background: var(--xd-surface, #fff);
+  color: var(--xd-text, #152923);
+}
+
+.xd-button:hover:not(:disabled) { filter: brightness(.91); }
+.xd-button:disabled, .xd-input:disabled { opacity: .55; cursor: not-allowed; }
+
+.xd-button:focus-visible, .xd-input:focus-visible {
+  outline: 2px solid var(--xd-focus, #187c68);
+  outline-offset: 3px;
+}
+
+.xd-field {
+  display: grid;
+  gap: 7px;
+  color: var(--xd-text, #152923);
+  font: 500 14px/1.4 system-ui, sans-serif;
+}
+
+.xd-input { width: 100%; padding: 9px 12px; }
+.xd-input[aria-invalid='true'] { border-color: #b03638; }
+.xd-hint { font-size: 13px; color: var(--xd-muted, #52665e); }
