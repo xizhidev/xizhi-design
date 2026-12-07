@@ -4,9 +4,8 @@ import { Archive, Pin, Folder, House, Inbox, LayoutDashboard, Settings } from 'l
 import {
   Button, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
   SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton,
-  SidebarMenuBadge, SidebarMenuItem, SidebarProvider, TooltipProvider,
+  SidebarMenuBadge, SidebarMenuItem, SidebarProvider, TooltipProvider, OverflowTitle,
 } from '../src/index.js';
-import { OverflowTitle } from "../src/ai-elements/index.js";
 
 const sections = [
   { label: '工作台', Icon: LayoutDashboard, active: true },

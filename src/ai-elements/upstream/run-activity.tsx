@@ -8,7 +8,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "./collapsible-root.js";
-import { collapsePanel } from "../surfaces.js";
+import { collapsePanel, ShimmerLabel } from "../surfaces.js";
 
 export type RunActivityStatus =
   | "running"
@@ -68,7 +68,7 @@ export function RunActivity({
 
   const summary = (
     <span className="text-start tabular-nums">
-      {statusLabel}
+      <ShimmerLabel active={status === "running"}>{statusLabel}</ShimmerLabel>
       {durationLabel != null && <> {durationLabel}</>}
     </span>
   );
@@ -103,7 +103,7 @@ export function RunActivity({
           {!open && latestActivity && (
             // The panel stays mounted during its exit transition.
             <p className="text-muted-foreground ps-5 text-sm wrap-anywhere peer-[:not([hidden])]:hidden">
-              {latestActivity}
+              <ShimmerLabel>{latestActivity}</ShimmerLabel>
             </p>
           )}
         </Collapsible>

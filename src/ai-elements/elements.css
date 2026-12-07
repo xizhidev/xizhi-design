@@ -1,4 +1,24 @@
 /* Shared assistant element surfaces extracted from Work Web. */
+/* Restore the Mermaid renderer's theme variables without rendering its embedded stylesheet. */
+[data-slot="markdown-mermaid"] > svg {
+  --_text: var(--foreground);
+  --_text-sec: var(--muted-foreground);
+  --_text-muted: var(--muted-foreground);
+  --_text-faint: var(--muted-foreground);
+  --_line: var(--muted-foreground);
+  --_arrow: var(--foreground);
+  --_node-fill: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --_node-stroke: var(--muted-foreground);
+  --_group-fill: var(--background);
+  --_group-hdr: var(--_node-fill);
+  --_inner-stroke: var(--muted-foreground);
+  --_key-badge: var(--_node-fill);
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  font-family: var(--font-ui, system-ui, sans-serif);
+}
 .yw-aui-assistant-content .yw-thinking:not(.yw-reasoning-root) { margin:0 0 8px; border:0; border-radius:0; background:transparent; overflow:visible; color:var(--muted-foreground); }
 .yw-aui-assistant-content .yw-thinking:not(.yw-reasoning-root) summary { display:flex; align-items:center; min-height:36px; padding:8px 12px; cursor:pointer; list-style:none; font-size:12px; font-weight:600; color:var(--foreground); }
 .yw-aui-assistant-content .yw-thinking:not(.yw-reasoning-root) summary::-webkit-details-marker { display:none; }
@@ -106,11 +126,13 @@
 .yw-spin { animation:yd-element-spin 1s linear infinite; }
 @keyframes yd-element-spin { to { transform: rotate(360deg); } }
 @keyframes yd-element-shimmer { to { background-position: -200% 0; } }
-.yd-element-shimmer {
+.yd-element-shimmer,
+[data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
   color: var(--muted-foreground);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .yd-element-shimmer {
+  .yd-element-shimmer,
+  [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
     color: transparent;
     background: linear-gradient(90deg, var(--muted-foreground), var(--foreground), var(--muted-foreground)) 0 / 200% 100%;
     background-clip: text;
@@ -697,30 +719,4 @@
   border-radius: .5rem;
   background: var(--background);
   color: var(--foreground);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :is([data-slot='overflow-title'][data-overflow]:hover,
-      [data-slot='sidebar-menu-button']:is(:hover, :focus-visible) [data-slot='overflow-title'][data-overflow])
-    > [data-slot='overflow-title-text'] {
-    width: max-content;
-    animation: overflow-title-scroll var(--overflow-title-duration) 350ms ease-in-out infinite alternate;
-  }
-
-  [data-slot='overflow-title']:dir(rtl) > [data-slot='overflow-title-text'] {
-    --overflow-title-direction: 1;
-  }
-}
-
-@keyframes overflow-title-scroll {
-  0%, 15% { transform: translateX(0); }
-  85%, 100% { transform: translateX(calc(var(--overflow-title-distance) * var(--overflow-title-direction, -1))); }
-}
-
-[data-slot='overflow-title'][data-overflow-style='fade'][data-overflow] {
-  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
-}
-
-[data-slot='overflow-title'][data-overflow-style='fade'][data-overflow]:dir(rtl) {
-  mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
 }

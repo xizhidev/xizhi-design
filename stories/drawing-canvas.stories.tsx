@@ -11,7 +11,7 @@ export default {
 } satisfies Meta<typeof DrawingCanvas>;
 
 export const Preview: StoryObj = {
-  name: '手绘标注与导出',
+  name: '无限画布、文字选框与 PNG 导出',
   render: () => <DrawingCanvas className="mx-auto w-full max-w-3xl"
     onExport={(image) => downloadFile(image, 'drawing.png')} />,
 };

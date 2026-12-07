@@ -1,3 +1,5 @@
+import type { ComponentProps } from 'react';
+import exampleSources from 'virtual:xizhi-example-source';
 import { useDarkDocs } from './ThemeDocsContainer';
 import { Canvas, Controls, Description, Primary, Source, Stories, Title, useOf } from '@storybook/blocks';
 import { Tag } from "../src/components/tag.js";
@@ -72,17 +74,34 @@ function ComponentApi() {
   );
 }
 
+function sourceFor(id: string) {
+  const code = exampleSources[id];
+  return code ? { code, language: 'tsx' as const } : undefined;
+}
+
+function ExampleCanvas({ of, layout }: { of: ComponentProps<typeof Canvas>['of']; layout?: 'padded' }) {
+  const { story: example } = useOf(of, ['story']);
+  const authored = example.parameters.docs?.source?.code;
+  const source = typeof authored === 'string' && /\bexport\s/.test(authored)
+    ? { code: authored, language: 'tsx' as const }
+    : sourceFor(example.id);
+  return <Canvas of={of} source={source} sourceState={source ? 'hidden' : 'none'} layout={layout} />;
+}
+
+
 export function ComponentDocs() {
   const dark = useDarkDocs();
   const { story } = useOf('story', ['story']);
   const { csfFile } = useOf('meta', ['meta']);
   const doc = Object.values(components).find(({ id }) => id === story.componentId);
   const otherStories = Object.values(csfFile.stories).filter(({ id }) => id !== story.id);
-  const workExample = otherStories.find(({ id }) => id.endsWith('--work-example'));
+  const workExample = story.title.startsWith('AI Element/')
+    ? otherStories.find(({ id }) => id.endsWith('--work-example'))
+    : undefined;
   const caseStories = story.componentId === 'ai-generative-ui'
     ? otherStories.filter(({ id }) => id.startsWith('ai-generative-ui--case-'))
     : [];
-  const examples = otherStories.filter((example) => example !== workExample && !caseStories.includes(example));
+  const examples = otherStories.filter((example) => !example.id.endsWith('--work-example') && !caseStories.includes(example));
 
   if (!doc) return <><Title /><Description /><Primary /><Controls /><Stories /></>;
 
@@ -94,13 +113,13 @@ export function ComponentDocs() {
 
       <section className="component-guide-preview" aria-labelledby="preview">
         <h2 id="preview">交互预览</h2>
-        <Canvas of={story.moduleExport} sourceState={story.parameters.docs?.source?.code ? 'hidden' : 'none'} />
+        <ExampleCanvas of={story.moduleExport} />
       </section>
 
       {workExample && (
         <section>
           <h2 id={workExample.id}>助手对话示例</h2>
-          <Canvas of={workExample.moduleExport} sourceState="none" layout="padded" />
+          <ExampleCanvas of={workExample.moduleExport} layout="padded" />
         </section>
       )}
 
@@ -117,7 +136,7 @@ export function ComponentDocs() {
 
       <h2 id="basic-usage">基础用法</h2>
       <p>如果应用还没有加载组件样式，请先在入口导入 <code>@xizhi/design/styles.css</code>。</p>
-      <Source dark={dark} language="tsx" code={doc.code} />
+      <Source dark={dark} language="tsx" code={exampleSources[story.id] ?? doc.code} />
 
       {'composition' in doc && doc.composition && (
         <>
@@ -130,7 +149,7 @@ export function ComponentDocs() {
       {examples.map((example) => (
         <section key={example.id}>
           <h3 id={example.id}>{example.name}</h3>
-          <Canvas of={example.moduleExport} />
+          <ExampleCanvas of={example.moduleExport} />
         </section>
       ))}
 

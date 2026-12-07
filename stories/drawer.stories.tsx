@@ -32,3 +32,11 @@ export default {
 } satisfies Meta;
 
 export const Default: StoryObj = { name: '默认', render: Example };
+
+function SidePanelExample() {
+  return (
+    <Drawer.Side><Drawer.SideTrigger render={<Button />}>打开面板</Drawer.SideTrigger><Drawer.SideContent><Drawer.SideHeader><Drawer.SideTitle>项目设置</Drawer.SideTitle><Drawer.SideDescription>在这里管理项目选项。</Drawer.SideDescription></Drawer.SideHeader></Drawer.SideContent></Drawer.Side>
+  );
+}
+
+export const SidePanel: StoryObj = { name: '侧边面板', render: SidePanelExample };

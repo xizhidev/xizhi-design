@@ -1,4 +1,4 @@
-import { ArrowUp, Bot, ChevronDown, Plus } from "lucide-react";
+import { ArrowUp, ChevronDown, ChevronRight, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { workScenarios, type WorkScenarioName } from "./work-scenarios.js";
 import "./work-conversation-example.css";
@@ -10,7 +10,6 @@ const placement = {
   error: "用户消息下方",
   execution: "执行过程",
   navigation: "消息区侧边",
-  pair: "对话消息",
   queue: "输入框上方",
   reply: "回复正文",
   thread: "完整会话",
@@ -18,16 +17,6 @@ const placement = {
   toolbar: "输入框工具栏",
   user: "用户消息",
 };
-
-export function WorkAssistant({ status }: { status?: string }) {
-  return (
-    <div className="work-example-assistant">
-      <Bot size={28} aria-hidden="true" />
-      <span>助手</span>
-      {status && <span className="work-example-status">{status}</span>}
-    </div>
-  );
-}
 
 function ComposerContext({ tools, draft }: { tools?: ReactNode; draft?: string }) {
   return (
@@ -44,10 +33,12 @@ function ComposerContext({ tools, draft }: { tools?: ReactNode; draft?: string }
   );
 }
 
-export function WorkConversationExample({ scenario, children, userPrompt, composer }: {
+export function WorkConversationExample({ scenario, children, userPrompt, previousMessages, composer, executionDuration = "用时 1 分 34 秒" }: {
   scenario: WorkScenarioName;
   userPrompt?: string;
+  previousMessages?: ReactNode;
   composer?: ReactNode;
+  executionDuration?: string;
   children: ReactNode;
 }) {
   const { slot, prompt = "", description } = workScenarios[scenario];
@@ -67,36 +58,37 @@ export function WorkConversationExample({ scenario, children, userPrompt, compos
       ) : (
         <>
           <div className="work-example-messages">
+            {previousMessages}
             {(slot === "timeline" || slot === "error") && (
               <>
-                <WorkAssistant />
                 <div>{slot === "timeline" ? "昨天的项目记录已整理好。" : "可以继续查找之前的会议记录。"}</div>
               </>
             )}
             {slot === "timeline" && children}
             {displayedPrompt && (
               <div className="work-example-user">
-                {scenario === "attachment" && <div>{children}</div>}
                 <div className="work-example-bubble">{scenario === "directive-text" ? children : displayedPrompt}</div>
                 {slot === "error" && <div>{children}</div>}
               </div>
             )}
-            {slot !== "error" && slot !== "timeline" && <WorkAssistant status={slot === "queue" ? "正在整理资料" : undefined} />}
             {slot === "timeline" && (
               <>
-                <WorkAssistant />
                 <div>今天可以继续补充实施进度。</div>
               </>
             )}
             {slot === "execution" && (
-              <details className="work-example-execution" open>
-                <summary>查看执行过程</summary>
+              <details className="work-example-execution">
+                <summary>
+                  <span>{executionDuration}</span>
+                  <ChevronRight size={14} aria-hidden="true" />
+                  <span className="sr-only">查看执行过程</span>
+                </summary>
                 <div>{children}</div>
               </details>
             )}
-            {(slot === "reply" || slot === "pair") && <div className="work-example-result">{children}</div>}
+            {slot === "reply" && <div className="work-example-result">{children}</div>}
             {slot === "actions" && (
-              <div className="work-example-result">
+              <div className="work-example-result group/message">
                 <div>会议决定下周进行联调。请在周五前确认负责人并整理待办。</div>
                 {children}
               </div>

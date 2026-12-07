@@ -57,7 +57,7 @@ export { ScrollArea, ScrollBar } from './components/scroll-area.js';
 export * from './components/select.js';
 export { Separator } from './components/separator.js';
 export { Skeleton } from './components/skeleton.js';
-export { Progress, type ProgressProps } from './components/progress.js';
+export { Progress, CircularProgress, type ProgressProps } from './components/progress.js';
 export { Toaster } from './components/sonner.js';
 export { toast } from 'sonner';
 export { Switch } from './components/switch.js';
@@ -72,7 +72,6 @@ export * from './components/attachment.js';
 export { Upload, type UploadProps } from './components/upload.js';
 export { CodeEditor, type CodeEditorLanguage, type CodeEditorProps } from './components/code-editor.js';
 export * from './components/breadcrumb.js';
-export * from './components/bubble.js';
 export * from './components/button-group.js';
 export * from './components/carousel.js';
 export * from './components/chart.js';
@@ -92,7 +91,6 @@ export * from './components/input-group.js';
 export * from './components/input-otp.js';
 export * from './components/item.js';
 export * from './components/label.js';
-export * from './components/marker.js';
 export * from './components/menubar.js';
 export * from './components/native-select.js';
 export * from './components/navigation-menu.js';
@@ -100,11 +98,12 @@ export * from './components/radio-group.js';
 export * from './components/resizable.js';
 export * from './components/sheet.js';
 export * from './components/sidebar.js';
+export * from './components/overflow-title.js';
 export * from './components/spinner.js';
 export * from './components/table.js';
 export * from './components/toggle.js';
 export * from './components/toggle-group.js';
-export * from './components/trace.js';
+export * from './components/activity-log.js';
 export * from './components/kbd.js';
 export {
   Toast, ToastAction, ToastClose, ToastContent, ToastDescription, ToastPortal,
@@ -114,7 +113,7 @@ export {
 export { useHighlightedCode } from './hooks/use-highlighted-code.js';
 
 export * from './components/knowledge-graph.js';
-export * from './components/workflow-graph.js';
+export * from './components/flow.js';
 
 export * from './components/data-chart.js';
 

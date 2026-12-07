@@ -41,6 +41,13 @@ function component(
 }
 
 export const components = {
+  OverflowTitle: component(
+    'ui-overflow-title',
+    '溢出标题',
+    '为侧栏、列表和其他限宽容器展示单行标题，溢出时可悬停滚动。',
+    '传入标题字符串并限制外层宽度。overflowStyle 支持省略号和边缘渐隐。SidebarMenuButton 内支持整行悬停和键盘聚焦。减少动态效果时保持静止。',
+    { imports: ['OverflowTitle'], jsx: '<div style={{ width: 180 }}><OverflowTitle>整理项目更新与后续工作安排</OverflowTitle></div>' },
+  ),
   TerminalView: (() => {
     const doc = component(
       'ui-terminal-view',
@@ -144,7 +151,7 @@ export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
     { imports: ['CandlestickChart'], jsx: '<CandlestickChart title="K 线图" data={[{ label: "周一", open: 18, high: 23, low: 16, close: 21 }, { label: "周二", open: 21, high: 24, low: 18, close: 19 }, { label: "周三", open: 19, high: 26, low: 18, close: 24 }]} />' }),
   KnowledgeGraph: component(
     'knowledge-graph', '知识图谱', '用节点和有向边查看实体之间的关系。',
-    '通过 nodes 和 edges 提供数据，layout 支持 burst、ring、skeleton。可通过 selectedId、selectedEdgeId 和对应回调控制选中项。父容器需要指定高度。',
+    '通过 nodes 和 edges 提供数据，layout 支持 burst、ring、skeleton。可通过 selectedId、selectedEdgeId 和对应回调控制选中项。父容器需要指定高度。burst 使用带弹簧约束的力导向布局，计算收敛后显示节点。Neo4j 查询结果应先在应用侧映射为 nodes 和 edges。',
     {
       imports: ['KnowledgeGraph'],
       jsx: `    <div style={{ height: 360 }}>
@@ -156,13 +163,13 @@ export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
     </div>`,
     },
   ),
-  WorkflowGraph: component(
+  Flow: component(
     'workflow-graph', '流程图', '展示任务的执行顺序、分支和节点状态。',
-    '通过 nodes 和 edges 描述流程。marker 标记起止节点，status 提供执行状态。通过 selectedId 和 onSelect 在宿主管理选中项。父容器需要指定高度。',
+    '通过 nodes 和 edges 描述流程。marker 标记起止节点，status 提供执行状态。通过 selectedId 和 onSelect 在宿主管理选中项。父容器需要指定高度。burst 使用带弹簧约束的力导向布局，计算收敛后显示节点。Neo4j 查询结果应先在应用侧映射为 nodes 和 edges。',
     {
-      imports: ['WorkflowGraph'],
+      imports: ['Flow'],
       jsx: `    <div style={{ height: 360 }}>
-      <WorkflowGraph
+      <Flow
         nodes={[{ id: 'start', title: '开始', marker: true }, { id: 'review', title: '审核' }]}
         edges={[{ id: 'next', source: 'start', target: 'review' }]}
       />
@@ -179,16 +186,16 @@ export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
     'variant 为 dot 时显示圆点。count 接受数字或已格式化的文字，例如 99+。文本可用 subtle 显示底色，或用 outline 显示边框。默认 plain 适合行内文字。装饰性圆点请配合可读的状态文字。',
     { imports: ['Badge'], jsx: '<>\n  <span><Badge variant="dot" aria-hidden="true" /> 有新动态</span>\n  <Badge variant="count">3</Badge>\n  <Badge variant="subtle">仅团队可见</Badge>\n</>' }),
   Button: component('ui-button', '按钮', '触发提交、取消或删除等操作。',
-    'variant 默认 default，也可选 neutral、gradient、outline、secondary、ghost、destructive、destructiveSolid、link、cream 或 pill。size 默认 default，可选 xs、sm、lg、icon、icon-xs、icon-sm、icon-lg 或 pill。所有可用变体都有悬停反馈。可传入原生按钮的 disabled 和事件。neutral 是灰蓝实底。提交中可组合 Spinner、aria-busy 和 disabled。',
+    'variant 默认 default，也可选 neutral、gradient、outline、secondary、ghost、destructive、destructiveSolid、link、cream 或 pill。size 默认 default，可选 xs、sm、lg、icon、icon-xs、icon-sm、icon-lg 或 pill。所有可用变体都有悬停反馈。可传入原生按钮的 disabled 和事件。neutral 是灰蓝实底。深色主题中，实底危险为深红底浅字，胶囊为深灰底浅字。提交中可组合 Spinner、aria-busy 和 disabled，沿用深色主题的禁用配色。',
     { imports: ['Button'], jsx: '<Button type="button">继续</Button>' }),
   Calendar: component('ui-calendar', '日历', '展示日期网格，支持选中日期。',
-    'mode="single" 用于单日期，selected 和 onSelect 用于受控选择。',
+    'mode="single" 用于单日期，selected 和 onSelect 用于受控选择。悬停已选日期时保留选中背景和高对比文字。',
     { imports: ['Calendar'], setup: 'const [date, setDate] = useState<Date | undefined>(undefined);', jsx: '<Calendar mode="single" selected={date} onSelect={setDate} />' }),
   Card: component('ui-card', '卡片', '展示技能、资料入口或其他成组的内容。',
     'variant 可选 outline、surface 和 highlight。保留简写标题，也可以用卡片头部、正文、底部插槽组合。各插槽可接受原生属性。',
     { imports: ['Card', 'CardHeader', 'CardTitle', 'CardContent', 'CardDescription', 'CardFooter', 'Badge'], jsx: '<Card variant="highlight">\n  <CardHeader><CardTitle>地理分析技能</CardTitle></CardHeader>\n  <CardContent><CardDescription>用自然语言完成图层编辑和空间运算。</CardDescription></CardContent>\n  <CardFooter><Badge variant="subtle">空间分析</Badge></CardFooter>\n</Card>' }),
-  CodeEditor: component('ui-code-editor', '语法高亮编辑器', '输入或粘贴代码与配置，并按语言显示语法高亮。',
-    '通过 value 和 onValueChange 管理内容。language 支持 json、yaml、javascript、typescript、python、bash 和 text，默认 text。使用 label 或 aria-label 命名编辑区。rows 控制初始高度，支持 readOnly、disabled 和 aria-invalid。语法检查可由表单在提交时处理。',
+  CodeEditor: component('ui-code-editor', '语法高亮编辑器', '基于 Monaco 的代码编辑器，支持行号、语法高亮、折叠和查找。',
+    '通过 value 和 onValueChange 管理内容。language 支持 json、yaml、javascript、typescript、python、bash 和 text，默认 text。使用 aria-label 命名编辑区。rows 控制初始高度，支持 readOnly、disabled 和 aria-invalid。JSON、JavaScript 和 TypeScript 提供 Monaco 语言服务。其他内置语言支持语法高亮。',
     { imports: ['CodeEditor'], setup: 'const [value, setValue] = useState(\'{ "enabled": true }\');', jsx: '<CodeEditor\n  aria-label="JSON 配置"\n  language="json"\n  value={value}\n  onValueChange={setValue}\n/>' }),
   DatePicker: component('ui-datepicker', '日期选择器', '通过日历输入一个日期。',
     'value 使用 YYYY-MM-DD 格式，onValueChange 接收新值。可设置 placeholder、ariaLabel 和 disabled。',
@@ -209,8 +216,8 @@ export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
   Textarea: component('ui-textarea', '多行文本框', '编辑可换行的文本。',
     '接受原生 textarea 属性，例如 rows、value、onChange。',
     { imports: ['Textarea'], jsx: '<Textarea aria-label="描述" rows={4} />' }),
-  Slider: component('ui-slider', '滑块', '在连续数值范围内选择一个值。',
-    'ariaLabel 必填。min、max 和 step 控制选择范围及步长。',
+  Slider: component('ui-slider', '滑块', '选择一个数值或一个双滑块范围。',
+    'ariaLabel 可以传字符串或按滑块索引返回标签。传入数组 value 或 defaultValue 可使用多个滑块。min、max 和 step 控制范围及步长。variant="stepped" 显示离散刻度；Slider.Captcha 复用拼图验证码滑块。',
     { imports: ['Slider'], jsx: '<Slider ariaLabel="粗细" min={1} max={5} defaultValue={3} />' }),
   Pagination: component('ui-pagination', '分页', '为多页列表提供页码导航。',
     '将总条数除以每页条数并向上取整得到总页数。使用 PaginationLink 的 isActive 标记当前页，在首页和末页分别禁用上一页和下一页。切换每页条数时将页码重置为 1，由应用根据页码和每页条数加载数据。',
@@ -220,26 +227,23 @@ export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
       jsx: "<Pagination>\n  <PaginationContent>\n    <PaginationItem className=\"mr-1 whitespace-nowrap text-sm\">共 {total} 条</PaginationItem>\n    <PaginationItem>\n      <PaginationPrevious aria-label=\"上一页\" label=\"\" className=\"size-9 gap-0 p-0\" disabled={page === 1} onClick={() => setPage(page - 1)} />\n    </PaginationItem>\n    {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (\n      <PaginationItem key={number}>\n        <PaginationLink isActive={number === page} onClick={() => setPage(number)}>\n          {number}\n        </PaginationLink>\n      </PaginationItem>\n    ))}\n    <PaginationItem>\n      <PaginationNext aria-label=\"下一页\" label=\"\" className=\"size-9 gap-0 p-0\" disabled={page === pageCount} onClick={() => setPage(page + 1)} />\n    </PaginationItem>\n    <PaginationItem className=\"ml-1\">\n      <Select value={pageSize} items={pageSizeOptions} onValueChange={(value) => {\n        if (value === null) return;\n        setPageSize(value);\n        setPage(1);\n      }}>\n        <SelectTrigger aria-label=\"每页条数\"><SelectValue /></SelectTrigger>\n        <SelectContent>\n          {pageSizeOptions.map(({ value, label }) => (\n            <SelectItem key={value} value={value}>{label}</SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>",
     }),
   Popover: component('ui-popover', '气泡面板', '在触发元素附近显示补充内容，可用于点击操作或悬停预览。',
-    '通过 PopoverTrigger 关联触发器，在 PopoverContent 中放置内容。 悬停预览使用 Popover.Hover、Popover.HoverTrigger 和 Popover.HoverContent。',
+    '通过 PopoverTrigger 关联触发器，在 PopoverContent 中放置内容。 悬停预览使用 Popover.Hover 系列。简短说明使用 Popover.Tooltip、TooltipTrigger 和 TooltipContent，并在外层挂载 Popover.TooltipProvider。',
     { imports: ['Button', 'Popover', 'PopoverTrigger', 'PopoverContent'], jsx: '<Popover>\n  <PopoverTrigger render={<Button />}>查看详情</PopoverTrigger>\n  <PopoverContent>补充说明</PopoverContent>\n</Popover>' }),
   Progress: component('ui-progress', '进度条', '展示可量化的任务进度。',
-    'value 默认 0，max 默认 100。通过 aria-label 为进度条命名。',
+    'value 默认 0，max 默认 100。环形样式使用 Progress.Circular。通过 aria-label 为进度命名。',
     { imports: ['Progress'], jsx: '<Progress value={60} max={100} aria-label="上传进度" />' }),
   ScrollArea: component('ui-scrollarea', '滚动区域', '为超出边界的内容提供滚动。',
-    '用 className 设置容器高度或宽度。需要横向滚动条时可使用 ScrollBar。',
+    '用 className 设置容器高度或宽度。需要横向滚动条时可使用 ScrollBar。消息列表使用 ScrollArea.MessageProvider 搭配 Messages、MessageViewport、MessageContent、MessageItem 和 MessageButton。',
     { imports: ['ScrollArea'], jsx: '<ScrollArea className="h-32">\n  {Array.from({ length: 20 }, (_, index) => <p key={index}>记录 {index + 1}</p>)}\n</ScrollArea>' }),
-  SettingsMultiSelect: component('ui-settings-multi-select', '下拉多选', '从固定选项中选择多项。',
-    '通过 values 和 onValuesChange 管理选中项。options 提供值和标签，placeholder 用于空选状态。',
-    { imports: ['SettingsMultiSelect'], setup: 'const [values, setValues] = useState<string[]>([]);', jsx: '<SettingsMultiSelect values={values} onValuesChange={setValues} options={[{ value: "desktop", label: "桌面" }, { value: "web", label: "网页" }]} />' }),
   Separator: component('ui-separator', '分隔线', '在相关内容组之间建立视觉边界。',
     'orientation 默认 horizontal，也可设为 vertical。',
     { imports: ['Separator'], jsx: '<>\n  <p>上方内容</p>\n  <Separator />\n  <p>下方内容</p>\n</>' }),
   Skeleton: component('ui-skeleton', '骨架屏', '在加载期间预留内容空间。',
     '通过 className 指定尺寸。使用与最终内容相近的宽度和高度。',
     { imports: ['Skeleton'], jsx: '<Skeleton className="h-8 w-40" />' }),
-  Toaster: component('ui-sonner', '轻提示', '反馈短暂的操作结果。',
-    '在应用根部挂载一次 Toaster，使用 toast.success、toast.error 等发送消息。richColors 启用状态色。加载提示可通过 cancel 传入带 data-close-button 的按钮，点击时用 toast.dismiss(id) 关闭指定提示。',
-    { imports: ['Button', 'Toaster', 'toast'], jsx: '<>\n  <Toaster />\n  <Button onClick={() => toast.success("设置已保存")}>保存</Button>\n</>' }),
+  Toast: component('ui-toast', '轻提示', '反馈短暂的操作结果。',
+    '挂载 Toast.Host，使用 Toast.notify.success、Toast.notify.error 等发送通知。需要自定义容器时可组合 Toast.CustomHost 与 Toast.custom。',
+    { imports: ['Button', 'Toast'], jsx: '<><Toast.Host /><Button onClick={() => Toast.notify.success("设置已保存")}>保存</Button></>' }),
   Switch: component('ui-switch', '开关', '切换一个即时生效的布尔设置。',
     '支持 checked、onCheckedChange 和 disabled。variant="gradient" 仅在开启时使用渐变轨道。请通过标签或 aria-label 命名。',
     { imports: ['Switch'], jsx: '<Switch defaultChecked aria-label="启用通知" />' }),
@@ -249,8 +253,4 @@ export function PizzaToolResult({ presentation, output, sandboxUrl }: Props) {
   TimePicker: component('ui-timepicker', '时间选择器', '通过小时和分钟选择时间。',
     '使用 HH:mm 格式的 value，并通过 onValueChange 接收新值。',
     { imports: ['TimePicker'], setup: "const [value, setValue] = useState('09:30');", jsx: '<TimePicker value={value} onValueChange={setValue} ariaLabel="开始时间" />' }),
-  Tooltip: component('ui-tooltip', '工具提示', '在悬停或聚焦时提供简短说明。',
-    '应用需要 TooltipProvider。TooltipTrigger 通过 render 指定触发元素，TooltipContent 可设置 side。',
-    { imports: ['Button', 'TooltipProvider', 'Tooltip', 'TooltipTrigger', 'TooltipContent'], jsx: '<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger render={<Button />}>悬停或聚焦</TooltipTrigger>\n    <TooltipContent>快捷键 ⌘N</TooltipContent>\n  </Tooltip>\n</TooltipProvider>' },
-    'TooltipProvider\n└─ Tooltip\n   ├─ TooltipTrigger\n   └─ TooltipContent'),
 } satisfies Record<string, ComponentDoc>;

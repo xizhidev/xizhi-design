@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { CodeEditor, type CodeEditorLanguage } from '../src/index.js';
+import { CodeEditor, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, type CodeEditorLanguage } from '../src/index.js';
 
 const samples = {
   json: '{\n  "name": "city-guide",\n  "enabled": true,\n  "limit": 3\n}',
@@ -12,6 +12,8 @@ const samples = {
   bash: '#!/usr/bin/env bash\nprintf "你好，%s\\n" "上海"',
   text: '普通文本',
 } satisfies Record<CodeEditorLanguage, string>;
+
+const languages = Object.keys(samples) as CodeEditorLanguage[];
 
 const meta = {
   id: 'ui-code-editor',
@@ -27,21 +29,20 @@ function EditorPreview() {
   const [drafts, setDrafts] = useState(samples);
 
   return (
-    <div className="grid gap-2">
-      <label className="flex items-center gap-2 text-sm">
-        语言
-        <select
-          className="rounded-md border border-input bg-background px-2 py-1 text-foreground"
-          value={language}
-          onChange={(event) => setLanguage(event.currentTarget.value as CodeEditorLanguage)}
-        >
-          {Object.keys(samples).map((name) => <option key={name}>{name}</option>)}
-        </select>
-      </label>
+    <div className="grid w-[min(42rem,calc(100vw-5rem))] min-w-0 gap-2">
+      <div className="flex items-center gap-2 text-sm">
+        <span>语言</span>
+        <Select<CodeEditorLanguage> value={language} onValueChange={(next) => { if (next) setLanguage(next); }}>
+          <SelectTrigger aria-label="语言" className="min-w-28"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {languages.map((name) => <SelectItem key={name} value={name}>{name}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </div>
       <CodeEditor
         aria-label="代码"
         language={language}
-        rows={6}
+        rows={12}
         value={drafts[language]}
         onValueChange={(value) => setDrafts((current) => ({ ...current, [language]: value }))}
       />
@@ -50,6 +51,6 @@ function EditorPreview() {
 }
 
 export const Preview: StoryObj = {
-  name: '语法高亮与语言切换',
+  name: '代码编辑与语言切换',
   render: () => <EditorPreview />,
 };

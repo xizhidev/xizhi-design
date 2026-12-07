@@ -7,6 +7,8 @@ import {
   type ComponentProps,
   type KeyboardEvent,
 } from "react";
+import { Bookmark } from "lucide-react";
+import { Button } from "../../components/button.js";
 import { PreviewCard } from "@base-ui/react/preview-card";
 import { cn } from "../../lib/cn.js";
 import { floating } from "../surfaces.js";
@@ -24,6 +26,8 @@ export function ConversationMap({
   entries,
   activeId,
   visibleIds,
+  bookmarkedIds,
+  onBookmarkChange,
   onSelect,
   side = "right",
   className,
@@ -35,6 +39,8 @@ export function ConversationMap({
   visibleIds?: readonly string[] | undefined;
   onSelect?: ((id: string) => void) | undefined;
   side?: "left" | "right";
+  bookmarkedIds?: readonly string[];
+  onBookmarkChange?: (id: string, bookmarked: boolean) => void;
 }) {
   const railRef = useRef<HTMLElement>(null);
   const [handle] = useState(() =>
@@ -42,6 +48,7 @@ export function ConversationMap({
   );
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
 
+  const saved = new Set(bookmarkedIds);
   const inView = new Set(visibleIds);
   const activeIndex = entries.findIndex((entry) => entry.id === activeId);
   const tabbableIndex = clamp(
@@ -90,19 +97,27 @@ export function ConversationMap({
       {entries.map((entry, index) => {
         const current = index === activeIndex;
         const onScreen = current || inView.has(entry.id);
+        const bookmarked = saved.has(entry.id);
         return (
           <PreviewCard.Trigger
             key={entry.id}
             handle={handle}
             payload={entry}
-            delay={120}
-            closeDelay={80}
+            delay={55}
+            closeDelay={180}
             render={<button type="button" />}
             data-slot="conversation-map-tick"
             data-active={current ? "" : undefined}
             data-in-view={onScreen ? "" : undefined}
             aria-label={entry.title}
+            aria-description={bookmarked ? "已收藏" : undefined}
             aria-current={current ? "true" : undefined}
+            aria-keyshortcuts={onBookmarkChange ? "B" : undefined}
+            onKeyDown={onBookmarkChange ? (event) => {
+              if (event.key.toLowerCase() !== "b" || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+              event.preventDefault();
+              onBookmarkChange(entry.id, !bookmarked);
+            } : undefined}
             tabIndex={index === tabbableIndex ? 0 : -1}
             onFocus={() => setFocusedIndex(index)}
             onClick={onSelect ? () => onSelect(entry.id) : undefined}
@@ -115,7 +130,7 @@ export function ConversationMap({
                 so the rail says which turn the card belongs to. */}
             <span
               className={cn(
-                "w-3 rounded-full transition-[width,height,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                "w-3 shrink-0 rounded-full transition-[width,height,background-color] duration-150 ease-out motion-reduce:transition-none",
                 current
                   ? "bg-foreground/90 h-[3px] group-focus-within/rail:w-6 group-hover/rail:w-6"
                   : cn(
@@ -127,6 +142,13 @@ export function ConversationMap({
                     ),
               )}
             />
+            {bookmarked && (
+              <span
+                data-slot="conversation-map-bookmark-dot"
+                aria-hidden="true"
+                className="pointer-events-none ms-0.5 size-1 shrink-0 rounded-full bg-foreground/80 forced-colors:bg-[CanvasText]"
+              />
+            )}
           </PreviewCard.Trigger>
         );
       })}
@@ -134,19 +156,27 @@ export function ConversationMap({
       <PreviewCard.Root handle={handle}>
         {({ payload }) => (
           <PreviewCard.Portal>
-            <PreviewCard.Positioner side={side} sideOffset={10}>
+            <PreviewCard.Positioner side={side} sideOffset={7}>
               <PreviewCard.Popup
                 className={cn(
                   floating,
-                  "z-50 w-60 origin-(--transform-origin) rounded-2xl p-3.5 outline-none",
-                  "transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-                  "data-[starting-style]:scale-[0.97] data-[starting-style]:opacity-0",
-                  "data-[ending-style]:scale-[0.97] data-[ending-style]:opacity-0",
+                  "z-50 w-72 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-2xl p-3.5 outline-none",
+                  "transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                  "data-[starting-style]:translate-y-0.5 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0",
+                  "data-[ending-style]:translate-y-0.5 data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0",
                 )}
               >
-                <p className="line-clamp-2 text-[13px] leading-snug font-medium">
-                  {payload?.title}
-                </p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="line-clamp-2 text-[13px] leading-snug font-medium">{payload?.title}</p>
+                  {payload && onBookmarkChange && (
+                    <Button type="button" size="icon-xs" variant="ghost"
+                      aria-pressed={saved.has(payload.id)}
+                      aria-label={saved.has(payload.id) ? "取消收藏" : "收藏"}
+                      onClick={() => onBookmarkChange(payload.id, !saved.has(payload.id))}>
+                      <Bookmark aria-hidden="true" className={saved.has(payload.id) ? "fill-current" : undefined} />
+                    </Button>
+                  )}
+                </div>
                 {payload?.preview && (
                   <p className="text-muted-foreground mt-1 line-clamp-3 text-[13px] leading-relaxed">
                     {payload.preview}

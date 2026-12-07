@@ -17,6 +17,7 @@ export * from './embedded-app-card.js';
 export * from './error-state.js';
 export * from './generative-ui.js';
 export * from './image.js';
+export * from './microphone-dictation.js';
 export * from './markdown-text.js';
 export * from './mermaid-diagram.js';
 export { MermaidDiagram as MermaidDiagramPart } from './mermaid-diagram.aui.js';

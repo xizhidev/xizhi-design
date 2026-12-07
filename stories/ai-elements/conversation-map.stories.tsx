@@ -1,4 +1,4 @@
-import { WorkAssistant, WorkConversationExample } from "./support/work-conversation-example.js";
+import { WorkConversationExample } from "./support/work-conversation-example.js";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useEffect, useRef, useState } from "react";
 import { ConversationMap } from "../../src/ai-elements/index.js";
@@ -9,7 +9,8 @@ const turns = [
   { id: "follow-up", title: "把上面的结论整理成待办。", preview: "周三前确认接口清单，周四完成迁移演练，周五汇总验收结果。" },
 ];
 
-function Example() {
+function Example({ bookmarks = false }: { bookmarks?: boolean }) {
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => bookmarks ? [turns[1].id] : []);
   const viewport = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState(turns[0].id);
   const [visibleIds, setVisibleIds] = useState<string[]>([turns[0].id]);
@@ -34,20 +35,25 @@ function Example() {
     const target = Array.from(container?.querySelectorAll<HTMLElement>("[data-turn-id]") ?? [])
       .find((element) => element.dataset.turnId === id);
     if (!container || !target) return;
-    container.scrollTop += target.getBoundingClientRect().top - container.getBoundingClientRect().top - container.clientTop;
+    container.scrollTo({
+      top: container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - container.clientTop,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   }
 
   useEffect(updatePosition, []);
 
   return (
     <div className="grid w-full min-w-0 grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-3 rounded-xl border border-border p-3">
-      <ConversationMap entries={turns} activeId={activeId} visibleIds={visibleIds} onSelect={jumpToTurn} side="right" />
+      <ConversationMap entries={turns} activeId={activeId} visibleIds={visibleIds} onSelect={jumpToTurn} side="right"
+        bookmarkedIds={bookmarkedIds}
+        onBookmarkChange={bookmarks ? (id, saved) => setBookmarkedIds((current) =>
+          saved ? [...new Set([...current, id])] : current.filter((item) => item !== id)) : undefined} />
       <div ref={viewport} onScroll={updatePosition} tabIndex={0} role="region" aria-label="会话消息"
         className="h-64 min-w-0 overflow-y-auto">
         {turns.map(({ id, title, preview }) => (
           <section key={id} data-turn-id={id} aria-label={title} className="grid content-start gap-3 px-2 py-4 last:min-h-full">
             <div className="work-example-bubble justify-self-end">{title}</div>
-            <WorkAssistant />
             <div>{preview}</div>
           </section>
         ))}
@@ -68,7 +74,9 @@ export const WorkExample: StoryObj = {
   name: "Work 对话示例",
   render: () => (
     <WorkConversationExample scenario="conversation-map">
-      <Example />
+      <Example bookmarks />
     </WorkConversationExample>
   ),
 };
+
+export const Bookmarks: StoryObj = { name: "收藏会话轮次", render: () => <Example bookmarks /> };

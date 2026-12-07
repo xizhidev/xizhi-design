@@ -22,3 +22,15 @@ export const Hover: StoryObj = {
     </Popover.Hover>
   ),
 };
+
+export const Hint: StoryObj = {
+  name: '工具提示',
+  render: () => (
+    <Popover.TooltipProvider>
+      <Popover.Tooltip>
+        <Popover.TooltipTrigger render={<Button variant="outline" />}>新建项目</Popover.TooltipTrigger>
+        <Popover.TooltipContent>快捷键 ⌘N</Popover.TooltipContent>
+      </Popover.Tooltip>
+    </Popover.TooltipProvider>
+  ),
+};

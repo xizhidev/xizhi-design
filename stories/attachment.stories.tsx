@@ -1,5 +1,3 @@
-import { WorkConversationExample } from "./ai-elements/support/work-conversation-example.js";
-import { MessageAttachments } from "../src/ai-elements/message-attachment.js";
 import type { Meta, StoryObj } from '@storybook/react';
 import { FileText, ImageIcon } from 'lucide-react';
 import {
@@ -68,14 +66,5 @@ export const UploadStates: StoryObj = {
         </AttachmentContent>
       </Attachment>
     </AttachmentGroup>
-  ),
-};
-
-export const WorkExample: StoryObj = {
-  name: 'Work 对话示例',
-  render: () => (
-    <WorkConversationExample scenario="attachment">
-      <MessageAttachments attachments={[{ id: "notes", name: "会议纪要.pdf", size: "2.4 MB", kind: "document", pages: 2 }]} />
-    </WorkConversationExample>
   ),
 };

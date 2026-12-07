@@ -1,7 +1,7 @@
-import { WorkAssistant, WorkConversationExample } from "./support/work-conversation-example.js";
+import { WorkConversationExample } from "./support/work-conversation-example.js";
 import type { Meta, StoryObj } from '@storybook/react';
-import { AssistantRuntimeProvider, MessagePrimitive, useLocalRuntime } from '@assistant-ui/react';
-import { MarkdownText, Thread } from '../../src/ai-elements/index.js';
+import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from '@assistant-ui/react';
+import { Composer, MarkdownText, Thread } from '../../src/ai-elements/index.js';
 
 const adapter = {
   async *run({ abortSignal }: { abortSignal: AbortSignal }) {
@@ -18,22 +18,32 @@ const adapter = {
 function WorkResponse() {
   return (
     <MessagePrimitive.Root data-role="assistant">
-      <WorkAssistant />
       <MessagePrimitive.Parts components={{ Text: MarkdownText }} />
     </MessagePrimitive.Root>
   );
 }
 
-function Example({ work = false }: { work?: boolean } = {}) {
+function Example({ work = false, sidebar = false }: { work?: boolean; sidebar?: boolean } = {}) {
   const runtime = useLocalRuntime(adapter, {
-    initialMessages: [
+    initialMessages: sidebar ? [] : [
       { role: 'user', content: '请总结会议。' },
       { role: 'assistant', content: '**会议结论**\n\n- 下周进行联调。\n- 会前整理待办事项。' },
     ],
   });
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <Thread className={work ? "h-96 w-full" : "h-96 w-full max-w-lg"} assistantMessage={work ? WorkResponse : undefined} />
+      <Thread
+        className={sidebar ? "h-96 w-full max-w-sm rounded-xl border" : work ? "h-96 w-full" : "h-96 w-full max-w-lg"}
+        assistantMessage={work ? WorkResponse : undefined}
+        empty={sidebar ? <p className="py-6 text-center text-sm text-muted-foreground">输入问题，开始对话。</p> : undefined}
+        header={sidebar ? <header className="shrink-0 border-b border-border px-4 py-2 text-sm font-medium">项目助手</header> : undefined}
+        composer={sidebar ? <Composer placeholder="询问项目进度" showVoiceButton={false} /> : undefined}
+        viewportProps={sidebar || work ? { turnAnchor: 'bottom', tabIndex: 0, 'aria-label': '会话消息' } : undefined}
+        beforeComposer={work ? <ThreadPrimitive.If running>
+          <p role="status" className="mb-2 text-xs text-muted-foreground">正在生成回复</p>
+        </ThreadPrimitive.If> : undefined}
+        showScrollToBottom={sidebar || work}
+      />
     </AssistantRuntimeProvider>
   );
 }
@@ -46,6 +56,8 @@ export default {
 } satisfies Meta<typeof Thread>;
 
 export const Preview: StoryObj = { name: '会话预览', render: () => <Example /> };
+
+export const SidebarConversation: StoryObj = { name: '侧栏会话', render: () => <Example sidebar /> };
 
 export const WorkExample: StoryObj = {
   name: "Work 对话示例",

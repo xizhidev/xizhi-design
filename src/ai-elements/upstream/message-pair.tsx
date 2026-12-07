@@ -3,7 +3,7 @@
 import { useRef, type ComponentProps, type ReactNode } from "react";
 import { CopyIcon, RefreshCwIcon } from "lucide-react";
 import { cn } from "../../lib/cn.js";
-import { ghostButton, paper } from "../surfaces.js";
+import { ghostButton } from "../surfaces.js";
 import { take } from "../range.js";
 
 export interface MessagePairProps extends Omit<
@@ -48,7 +48,7 @@ export function MessagePair({
         className={cn(
           "max-w-[85%] self-end text-sm",
           variant === "bubble"
-            ? cn(paper, "rounded-2xl px-3.5 py-2")
+            ? "rounded-2xl bg-[var(--message-user-background)] px-3.5 py-2 text-[color:var(--message-user-foreground)]"
             : "text-foreground/90 text-end",
         )}
       >

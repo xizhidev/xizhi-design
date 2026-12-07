@@ -45,7 +45,7 @@ const preview: Preview = {
     options: {
       // @ts-expect-error Storybook evaluates the serialized comparator as plain JavaScript.
       storySort: (left, right) => {
-        const groups = ['开始使用', '设计指南', '设计基础', '基础组件', 'AI Element', '动效'];
+        const groups = ['开始使用', '设计指南', '设计基础', '基础组件', 'Chart', 'AI Element', '动效'];
         const [leftGroup, leftComponent] = left.title.split('/');
         const [rightGroup, rightComponent] = right.title.split('/');
         const leftRank = groups.indexOf(leftGroup);
@@ -68,7 +68,7 @@ const preview: Preview = {
           const order = ['Anime.js', 'GSAP', 'Motion'];
           return order.indexOf(leftComponent) - order.indexOf(rightComponent);
         }
-        if (leftGroup === '基础组件' || leftGroup === 'AI Element') {
+        if (leftGroup === '基础组件' || leftGroup === 'Chart' || leftGroup === 'AI Element') {
           return (leftComponent ?? '').localeCompare(rightComponent ?? '', 'en', { sensitivity: 'base', numeric: true });
         }
         return 0;

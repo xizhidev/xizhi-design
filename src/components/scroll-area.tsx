@@ -1,11 +1,15 @@
 "use client"
 
+import {
+  MessageScroller, MessageScrollerProvider, MessageScrollerViewport,
+  MessageScrollerContent, MessageScrollerItem, MessageScrollerButton,
+} from './message-scroller.js';
 import * as React from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 
 import { cn } from "../lib/cn.js"
 
-function ScrollArea({
+function ScrollAreaRoot({
   className,
   children,
   ...props
@@ -51,5 +55,10 @@ function ScrollBar({
     </ScrollAreaPrimitive.Scrollbar>
   )
 }
+
+const ScrollArea = Object.assign(ScrollAreaRoot, {
+  Messages: MessageScroller, MessageProvider: MessageScrollerProvider, MessageViewport: MessageScrollerViewport,
+  MessageContent: MessageScrollerContent, MessageItem: MessageScrollerItem, MessageButton: MessageScrollerButton,
+});
 
 export { ScrollArea, ScrollBar }

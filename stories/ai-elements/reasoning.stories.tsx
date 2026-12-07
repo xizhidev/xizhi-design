@@ -6,7 +6,7 @@ import { Reasoning, ReasoningTrigger, ReasoningContent, ReasoningText } from "..
 function Example() {
   const passages = ["先检查输入。", "再比较可用方案。", "最后汇总适用条件和取舍。"];
   return <StreamPreview steps={passages.length}>{(step) => (
-    <Reasoning defaultOpen>
+    <Reasoning variant="ghost" defaultOpen>
       <ReasoningTrigger label="查看推理" />
       <ReasoningContent>
         <ReasoningText>{passages.slice(0, step).join("")}</ReasoningText>

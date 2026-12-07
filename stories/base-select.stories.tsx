@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../src/index.js';
 
@@ -59,3 +60,12 @@ export const Borderless: StoryObj = {
     </Select>
   ),
 };
+
+const options = [{ value: 'desktop', label: '桌面' }, { value: 'web', label: '网页' }];
+
+function MultiSelectExample() {
+  const [values, setValues] = useState<string[]>([]);
+  return <Select.Multi values={values} onValuesChange={setValues} options={options} placeholder="选择平台" />;
+}
+
+export const MultiSelect: StoryObj = { name: '多选与已选数量', render: MultiSelectExample };

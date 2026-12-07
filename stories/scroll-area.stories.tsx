@@ -34,3 +34,24 @@ export const Vertical: Story = {
     </ScrollArea>
   ),
 };
+
+function MessagesExample() {
+  return (
+    <ScrollArea.MessageProvider defaultScrollPosition="start">
+      <ScrollArea.Messages className="h-56 w-full max-w-lg rounded-lg border bg-card">
+        <ScrollArea.MessageViewport aria-label="示例会话">
+          <ScrollArea.MessageContent className="gap-3 px-4 py-3">
+            {Array.from({ length: 16 }, (_, index) => (
+              <ScrollArea.MessageItem key={index} messageId={String(index)}>
+                <div className="w-fit rounded-md bg-muted px-3 py-2 text-sm">项目更新 · 第 {index + 1} 条</div>
+              </ScrollArea.MessageItem>
+            ))}
+          </ScrollArea.MessageContent>
+        </ScrollArea.MessageViewport>
+        <ScrollArea.MessageButton aria-label="滚动到最新消息" />
+      </ScrollArea.Messages>
+    </ScrollArea.MessageProvider>
+  );
+}
+
+export const Messages: StoryObj = { name: '消息滚动与回到底部', render: MessagesExample };

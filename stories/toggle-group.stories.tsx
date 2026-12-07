@@ -24,8 +24,8 @@ function Example() {
           <ToggleGroupItem key={value} value={value}>{label}</ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <p className={`rounded-md border border-border p-3 ${alignment.className}`}>
-        这段文字会跟随工具栏切换对齐方式。
+      <p className={`w-full rounded-md border border-border p-3 ${alignment.className}`}>
+        当前对齐方式：{alignment.label}
       </p>
     </div>
   );

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { SquarePen } from 'lucide-react';
 import {
   Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter,
-  DialogHeader, DialogTitle, DialogTrigger, Input, Label, Textarea, Upload,
+  DialogHeader, DialogTitle, DialogTrigger, Input, Label, Select, SelectContent,
+  SelectItem, SelectTrigger, SelectValue, Textarea, Upload,
 } from '../src/index.js';
 
 export function McpManualDialogExample() {
@@ -53,18 +54,21 @@ export function McpManualDialogExample() {
           <div className="min-h-0 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8">
             <div className="grid gap-x-8 gap-y-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
               <div className="grid content-start gap-4">
-                <Label className="grid gap-2">
-                  MCP 类型
-                  <select
+                <div className="grid gap-2">
+                  <span className="text-sm font-medium">MCP 类型</span>
+                  <Select<'stdio' | 'streamable-http'>
                     name="type"
+                    items={[{ value: 'stdio', label: 'STDIO' }, { value: 'streamable-http', label: 'Streamable HTTP' }]}
                     value={mode}
-                    onChange={(event) => setMode(event.currentTarget.value === 'streamable-http' ? 'streamable-http' : 'stdio')}
-                    className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    onValueChange={(next) => { if (next) setMode(next); }}
                   >
-                    <option value="stdio">STDIO</option>
-                    <option value="streamable-http">Streamable HTTP</option>
-                  </select>
-                </Label>
+                    <SelectTrigger aria-label="MCP 类型" className="w-full"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="stdio">STDIO</SelectItem>
+                      <SelectItem value="streamable-http">Streamable HTTP</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
                 <Label className="grid gap-2">MCP 名称<Input name="name" placeholder="my-mcp-server" required /></Label>
                 <Label className="grid gap-2">所有者<Input name="owner" placeholder="输入开发者名字" required /></Label>
               </div>

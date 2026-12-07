@@ -1,5 +1,7 @@
 "use client"
 
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from "./sheet.js"
+
 import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "../lib/cn.js"
@@ -23,7 +25,7 @@ function useDrawer() {
   return context
 }
 
-function Drawer({
+function DrawerRoot({
   modal = true,
   showSwipeHandle = false,
   snapPoints,
@@ -211,6 +213,11 @@ function DrawerDescription({
     />
   )
 }
+
+const Drawer = Object.assign(DrawerRoot, {
+  Side: Sheet, SideTrigger: SheetTrigger, SideContent: SheetContent, SideHeader: SheetHeader,
+  SideTitle: SheetTitle, SideDescription: SheetDescription, SideFooter: SheetFooter, SideClose: SheetClose,
+});
 
 export {
   Drawer,

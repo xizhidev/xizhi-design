@@ -1,5 +1,6 @@
 // Drawing commands and normalized geometry shared with the Work Desktop design.
-export type DrawingTool = 'pen' | 'text' | 'rectangle' | 'ellipse' | 'eraser'
+export type DrawingShape = 'line' | 'arrow' | 'rectangle' | 'ellipse' | 'triangle' | 'diamond' | 'star' | 'heart'
+export type DrawingTool = 'pen' | 'text' | 'eraser' | DrawingShape
 
 export interface DrawingPoint {
   x: number
@@ -16,7 +17,7 @@ export type DrawingCommand =
     }
   | {
       kind: 'shape'
-      shape: 'rectangle' | 'ellipse'
+      shape: DrawingShape
       color: string
       width: number
       start: DrawingPoint
@@ -32,77 +33,65 @@ export type DrawingCommand =
 
 export interface DrawingDocument {
   commands: DrawingCommand[]
-  redo: DrawingCommand[]
+  undo: DrawingCommand[][]
+  redo: DrawingCommand[][]
 }
 
 export interface DrawingViewport {
   width: number
   height: number
   background: string
+  camera?: DrawingCamera
+}
+
+export interface DrawingCamera extends DrawingPoint {
+  zoom: number
 }
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value))
 
-const normalizePoint = (point: DrawingPoint): DrawingPoint => ({
-  x: clamp(point.x, 0, 1),
-  y: clamp(point.y, 0, 1),
-})
-
-function normalizeCommand(command: DrawingCommand): DrawingCommand {
-  switch (command.kind) {
-    case 'stroke':
-      return {
-        ...command,
-        width: clamp(command.width, 1, command.tool === 'eraser' ? 64 : 32),
-        points: command.points.map(normalizePoint),
-      }
-    case 'shape':
-      return {
-        ...command,
-        width: clamp(command.width, 1, 32),
-        start: normalizePoint(command.start),
-        end: normalizePoint(command.end),
-      }
-    case 'text':
-      return {
-        ...command,
-        fontSize: clamp(command.fontSize, 12, 72),
-        point: normalizePoint(command.point),
-      }
-  }
-}
-
 export function createDrawingDocument(): DrawingDocument {
-  return { commands: [], redo: [] }
+  return { commands: [], undo: [], redo: [] }
 }
 
-export function commitDrawingCommand(
-  document: DrawingDocument,
-  command: DrawingCommand,
-): DrawingDocument {
-  return {
-    commands: [...document.commands, normalizeCommand(command)],
-    redo: [],
-  }
+function applyDrawingEdit(document: DrawingDocument, commands: DrawingCommand[]): DrawingDocument {
+  return { commands, undo: [...document.undo, document.commands], redo: [] }
+}
+
+export function commitDrawingCommand(document: DrawingDocument, command: DrawingCommand): DrawingDocument {
+  return applyDrawingEdit(document, [...document.commands, command])
+}
+
+export function replaceDrawingCommand(document: DrawingDocument, index: number, command: DrawingCommand): DrawingDocument {
+  return applyDrawingEdit(document, document.commands.map((current, position) => position === index ? command : current))
 }
 
 export function undoDrawing(document: DrawingDocument): DrawingDocument {
-  const command = document.commands.at(-1)
-  if (!command) return document
-  return {
-    commands: document.commands.slice(0, -1),
-    redo: [command, ...document.redo],
-  }
+  const commands = document.undo.at(-1)
+  if (!commands) return document
+  return { commands, undo: document.undo.slice(0, -1), redo: [document.commands, ...document.redo] }
 }
 
 export function redoDrawing(document: DrawingDocument): DrawingDocument {
-  const [command, ...redo] = document.redo
-  if (!command) return document
-  return {
-    commands: [...document.commands, command],
-    redo,
-  }
+  const [commands, ...redo] = document.redo
+  if (!commands) return document
+  return { commands, undo: [...document.undo, document.commands], redo }
+}
+
+export function zoomDrawingCamera(camera: DrawingCamera, anchor: DrawingPoint, factor: number): DrawingCamera {
+  const zoom = clamp(camera.zoom * factor, 0.25, 4)
+  const ratio = zoom / camera.zoom
+  return { zoom, x: anchor.x - (anchor.x - camera.x) * ratio, y: anchor.y - (anchor.y - camera.y) * ratio }
+}
+
+export function measureDrawingText(ctx: CanvasRenderingContext2D, text: string, fontSize: number) {
+  ctx.save()
+  ctx.font = `${fontSize}px sans-serif`
+  const lines = text.split('\n')
+  const width = Math.max(fontSize / 2, ...lines.map((line) => ctx.measureText(line).width))
+  ctx.restore()
+  return { width, height: lines.length * fontSize * 1.2 }
 }
 
 function viewportPoint(point: DrawingPoint, viewport: DrawingViewport): DrawingPoint {
@@ -154,7 +143,38 @@ function renderShape(
     return
   }
   ctx.beginPath()
-  ctx.ellipse(left + width / 2, top + height / 2, width / 2, height / 2, 0, 0, Math.PI * 2)
+  if (command.shape === 'ellipse') {
+    ctx.ellipse(left + width / 2, top + height / 2, width / 2, height / 2, 0, 0, Math.PI * 2)
+  } else if (command.shape === 'line' || command.shape === 'arrow') {
+    ctx.moveTo(start.x, start.y)
+    ctx.lineTo(end.x, end.y)
+    if (command.shape === 'arrow') {
+      const length = Math.min(16, Math.hypot(end.x - start.x, end.y - start.y) / 3)
+      const angle = Math.atan2(end.y - start.y, end.x - start.x)
+      for (const offset of [-Math.PI / 6, Math.PI / 6]) {
+        ctx.moveTo(end.x, end.y)
+        ctx.lineTo(end.x - length * Math.cos(angle + offset), end.y - length * Math.sin(angle + offset))
+      }
+    }
+  } else if (command.shape === 'heart') {
+    const center = left + width / 2
+    ctx.moveTo(center, top + height * 0.25)
+    ctx.bezierCurveTo(left, top - height * 0.45, left - width * 0.35, top + height * 0.55, center, top + height)
+    ctx.bezierCurveTo(left + width * 1.35, top + height * 0.55, left + width, top - height * 0.45, center, top + height * 0.25)
+  } else {
+    const vertices = command.shape === 'triangle' ? [[0.5, 0], [1, 1], [0, 1]]
+      : command.shape === 'diamond' ? [[0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5]]
+      : Array.from({ length: 10 }, (_, index) => {
+        const angle = -Math.PI / 2 + index * Math.PI / 5
+        const radius = index % 2 ? 0.22 : 0.5
+        return [0.5 + radius * Math.cos(angle), 0.5 + radius * Math.sin(angle)]
+      })
+    vertices.forEach(([x, y], index) => {
+      if (index === 0) ctx.moveTo(left + x * width, top + y * height)
+      else ctx.lineTo(left + x * width, top + y * height)
+    })
+    ctx.closePath()
+  }
   ctx.stroke()
 }
 
@@ -163,8 +183,15 @@ export function renderDrawing(
   document: DrawingDocument,
   viewport: DrawingViewport,
 ) {
+  ctx.save()
+  ctx.clearRect(0, 0, viewport.width, viewport.height)
   ctx.fillStyle = viewport.background
   ctx.fillRect(0, 0, viewport.width, viewport.height)
+  if (viewport.camera) {
+    const { x, y, zoom } = viewport.camera
+    ctx.translate(x, y)
+    ctx.scale(zoom, zoom)
+  }
   for (const command of document.commands) {
     if (command.kind === 'stroke') {
       renderStroke(ctx, command, viewport)
@@ -178,6 +205,9 @@ export function renderDrawing(
     ctx.fillStyle = command.color
     ctx.font = `${command.fontSize}px sans-serif`
     ctx.textBaseline = 'top'
-    ctx.fillText(command.text, point.x, point.y)
+    command.text.split('\n').forEach((line, index) => {
+      ctx.fillText(line, point.x, point.y + index * command.fontSize * 1.2)
+    })
   }
+  ctx.restore()
 }

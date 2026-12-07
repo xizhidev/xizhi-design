@@ -1,17 +1,6 @@
 import type { ComponentDoc } from "./components.js";
 
 export const aiElementDocs = {
-  AiOverflowTitle: {
-    id: "ai-overflow-title",
-    title: "溢出标题",
-    description: "用于空间有限的会话标题。默认单行截断，只有溢出时才在悬停后滚动，移开后恢复起点。",
-    api: "传入标题字符串，并由外层限定宽度。overflowStyle 可设为 fade，让超出的文字在边缘渐隐。在 SidebarMenuButton 内，悬停整行或键盘聚焦也会触发。开启减少动态效果时始终保持静止。",
-    code: `import { OverflowTitle } from "@xizhi/design/ai-elements";
-
-export function Example() {
-  return <div style={{ width: 180 }}><OverflowTitle>整理项目更新与后续工作安排</OverflowTitle></div>;
-}`,
-  },
   AiArtifactPreview: {
     id: "ai-artifact-preview",
     title: "会话产物预览",
@@ -42,18 +31,11 @@ export function Example() {
     "api": "通过示例中的属性传入展示数据。",
     "code": "import { ThinkingIndicator } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <ThinkingIndicator label=\"正在整理资料\" elapsed=\"2 秒\" />\n  );\n}"
   },
-  "AiMessagePair": {
-    "id": "ai-message-pair",
-    "title": "消息对",
-    "description": "并排呈现提问与逐步出现的回复。",
-    "api": "预览演示逐步更新数据或状态，点击「重新播放」可重新观察。实际应用由宿主传入增量结果。",
-    "code": "import { MessagePair } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <MessagePair userMessage=\"请总结会议。\" words={[\"已\", \"整理\", \"会议纪要。\"]} visibleWords={3} streaming={false} />\n  );\n}"
-  },
   "AiMessageQueue": {
     "id": "ai-message-queue",
     "title": "消息队列",
-    "description": "展示运行中和排队的消息。",
-    "api": "预览演示逐步更新数据或状态，点击「重新播放」可重新观察。实际应用由宿主传入增量结果。",
+    "description": "在 Composer 正上方展示当前处理的请求和待发送消息。",
+    "api": "在 Composer 上方显示可折叠队列，悬停或键盘聚焦时显示操作。宿主通过 running 和 queued 提供状态，onSendNow 请求立即发送，onPrioritize 调整下一条的顺序，onEdit 可切换到 Composer 编辑，onCancel 移除待发送项。回调收到消息 ID，发送与编辑策略由宿主处理。",
     "code": "import { MessageQueue } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <MessageQueue running=\"总结会议\" queued={[{ id: \"1\", text: \"整理后续计划\" }]} runningLabel=\"处理中\" queuedLabel=\"待发送\" sendsLabel=\"当前任务结束后发送\" />\n  );\n}"
   },
   "AiErrorState": {
@@ -291,8 +273,8 @@ export function Example() {
     "id": "ai-reasoning",
     "title": "推理过程",
     "description": "将推理文本放入可展开区域。",
-    "api": "通过示例中的属性传入展示数据。",
-    "code": "import { Reasoning, ReasoningTrigger, ReasoningContent, ReasoningText } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <Reasoning defaultOpen><ReasoningTrigger label=\"查看推理\" /><ReasoningContent><ReasoningText>先检查输入，再比较可用方案。</ReasoningText></ReasoningContent></Reasoning>\n  );\n}"
+    "api": "variant 设为 ghost 可使用透明、无边框的样式，defaultOpen 控制初始是否展开。触发器标题保持单行，宽度不足时显示省略号。",
+    "code": "import { Reasoning, ReasoningTrigger, ReasoningContent, ReasoningText } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <Reasoning variant=\"ghost\" defaultOpen><ReasoningTrigger label=\"查看推理\" /><ReasoningContent><ReasoningText>先检查输入，再比较可用方案。</ReasoningText></ReasoningContent></Reasoning>\n  );\n}"
   },
   "AiMermaidDiagram": {
     "id": "ai-mermaid-diagram",
@@ -304,23 +286,16 @@ export function Example() {
   "AiShikiHighlighter": {
     "id": "ai-shiki-highlighter",
     "title": "代码高亮",
-    "description": "使用主题为代码着色。",
-    "api": "通过示例中的属性传入展示数据。",
+    "description": "使用 Shiki 为代码着色，也是 MarkdownText 的默认代码高亮器。",
+    "api": "传入 code 和 language 即可独立展示代码。streaming 为 true 时显示纯文本，结束后再高亮。",
     "code": "import { ShikiHighlighter } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <ShikiHighlighter code={\"const title = '会议记录';\"} language=\"typescript\" />\n  );\n}"
-  },
-  "AiSyntaxHighlighter": {
-    "id": "ai-syntax-highlighter",
-    "title": "语法高亮",
-    "description": "为回复中的代码块提供语法格式。",
-    "api": "通过示例中的属性传入展示数据。",
-    "code": "import { SyntaxHighlighter } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <SyntaxHighlighter code={\"const title = '会议记录';\"} language=\"tsx\" components={{ Pre: ({ children }) => <pre>{children}</pre>, Code: ({ children }) => <code>{children}</code> }} />\n  );\n}"
   },
   "AiDirectiveText": {
     "id": "ai-directive-text",
     "title": "指令文本",
-    "description": "把消息中的提及与斜杠命令呈现为标签。",
-    "api": "通过示例中的属性传入展示数据。",
-    "code": "import { DirectiveText } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <DirectiveText text=\"请 @agent /summary 整理本次会议。\" />\n  );\n}"
+    "description": "将消息中的提及、命令和引用显示为可点击的内联文本。",
+    "api": "text 接收带指令语法的原文，界面用图标和名称展示指令。点击或用键盘激活可打开详情。renderPopover 接收指令的 id、type 和 label，可返回自定义详情，省略时显示指令类型。",
+    "code": "import { DirectiveText } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <DirectiveText text=\"请 @评审员 用 /总结 整理 #项目纪要。\" />\n  );\n}"
   },
   "AiGenerativeUI": {
     "id": "ai-generative-ui",
@@ -346,8 +321,8 @@ export function Example() {
   "AiMessageActions": {
     "id": "ai-message-actions",
     "title": "消息操作",
-    "description": "提供点赞、复制及重新生成等操作入口。",
-    "api": "通过示例中的属性传入展示数据。",
+    "description": "助手消息默认显示复制、点赞和点踩。用户消息默认只显示复制，可选编辑和时间。",
+    "api": "按钮悬停或键盘聚焦会显示 Tooltip。传入 timestamp 或 timestampLabel 后，悬停操作区或聚焦按钮时会在操作栏末尾显示时间，触屏下直接显示。设置 showTimestamp={false} 可关闭时间且不占位。外层消息加 group/message 后，悬停整条消息也能显示时间。onReadAloud 和 onShare 分别启用朗读和分享入口。提供 onBranch 时，更多菜单仅显示「在新对话中分支」。单独提供 onMore 时，可由宿主自行处理更多按钮。设置 variant 为 user 可将操作栏右对齐，按时间、复制、编辑的顺序排列。传入 onEdit 才显示编辑按钮，由宿主控制编辑和发送。",
     "code": "import { useState } from \"react\";\nimport { MessageActions } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  const [copied, setCopied] = useState(false);\n  const [reaction, setReaction] = useState<\"up\" | \"down\" | null>(null);\n  return (\n    <MessageActions copied={copied} onCopy={() => setCopied(true)} onReactionChange={setReaction} reaction={reaction} copyLabel=\"复制回复\" copiedLabel=\"已复制\" helpfulLabel=\"有帮助\" unhelpfulLabel=\"没有帮助\" />\n  );\n}"
   },
   "AiToolCall": {
@@ -368,7 +343,7 @@ export function Example() {
     "id": "ai-run-activity",
     "title": "运行活动",
     "description": "汇总回复生成时的说明和工具活动。",
-    "api": "组件可单独折叠，默认收起。defaultOpen 指定初始状态，open 和 onOpenChange 用于外部控制。durationLabel 可显示耗时。entries 的 content 可以嵌入独立折叠的 ToolGroup，收起外层后保留内层状态。",
+    "api": "组件可单独折叠，默认收起。defaultOpen 指定初始状态，open 和 onOpenChange 用于外部控制。durationLabel 可显示耗时。status 为 running 时，运行摘要及收起后的最新步骤会显示流光。entries 的 content 可以嵌入独立折叠的 ToolGroup，收起外层后保留内层状态。",
     "code": "import { useState } from \"react\";\nimport { RunActivity } from \"@xizhi/design/ai-elements\";\n\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <RunActivity status=\"complete\" statusLabel=\"已完成\" entries={[{ id: \"1\", kind: \"commentary\", label: \"查找资料\", content: \"已读取会议记录。\" }]} open={open} onOpenChange={setOpen} />\n  );\n}"
   },
   "AiToolTimeline": {
@@ -382,7 +357,7 @@ export function Example() {
     "id": "ai-conversation-map",
     "title": "会话地图",
     "description": "在长会话的侧边按轮次定位消息。每个标记对应一条用户消息及其回复，可以先预览摘要，再跳到消息所在位置。",
-    "api": "entries 使用消息 ID 关联锚点，activeId 和 visibleIds 由消息区的滚动状态提供，onSelect 负责滚动到对应消息。单轮回复里的工具步骤可用 ToolTimeline 展示。",
+    "api": "entries 使用消息 ID 关联锚点，activeId 和 visibleIds 由消息区的滚动状态提供，onSelect 负责滚动到对应消息，可用平滑滚动并遵循减少动态效果设置。传入 onBookmarkChange 显示收藏按钮，bookmarkedIds 控制已收藏项，收藏圆点始终显示在对应锚点旁。聚焦锚点后按 B 可切换收藏。单轮回复里的工具步骤可用 ToolTimeline 展示。",
     "code": "import { useRef, useState } from \"react\";\nimport { ConversationMap } from \"@xizhi/design/ai-elements\";\n\nconst turns = [\n  { id: \"agenda\", title: \"帮我列一份项目启动会议程。\", preview: \"确认目标、分工和里程碑。\" },\n  { id: \"risks\", title: \"这次上线有哪些风险？\", preview: \"关注联调、迁移和回滚。\" },\n];\n\nexport function Example() {\n  const anchors = useRef(new Map<string, HTMLElement>());\n  const [activeId, setActiveId] = useState(turns[0].id);\n\n  return (\n    <div style={{ display: \"flex\", gap: 12 }}>\n      <ConversationMap entries={turns} activeId={activeId} side=\"right\" onSelect={(id) => {\n        anchors.current.get(id)?.scrollIntoView({ block: \"nearest\" });\n        setActiveId(id);\n      }} />\n      <div style={{ flex: 1, maxHeight: 160, overflowY: \"auto\" }}>\n        {turns.map(({ id, title, preview }) => (\n          <section key={id} ref={(node) => {\n            if (node) anchors.current.set(id, node);\n            else anchors.current.delete(id);\n          }} style={{ minHeight: 160 }}>\n            <strong>{title}</strong>\n            <p>{preview}</p>\n          </section>\n        ))}\n      </div>\n    </div>\n  );\n}"
   },
   "AiModelSelector": {
@@ -410,21 +385,21 @@ export function Example() {
     "id": "ai-composer",
     "title": "对话输入框",
     "description": "输入并发送消息，宿主提供会话运行时。",
-    "api": "先用 AssistantRuntimeProvider 提供会话运行时。宿主应用接入自己的服务。",
+    "api": "用 AssistantRuntimeProvider 提供会话运行时。附件 adapter 或 addActions 启用加号菜单，听写 adapter 启用语音按钮。showAddButton 和 showVoiceButton 可分别设为 false 隐藏按钮。模型选择由 models、model 和 onModelChange 管理，位于语音和发送按钮左侧。MicrophoneDictationAdapter 使用麦克风录音，再点语音按钮会立即释放麦克风音轨，并调用宿主提供的 transcribe 生成草稿。Storybook 中文示例使用浏览器内的 Whisper，首次使用需要下载模型。宿主也可传入自己的听写 adapter。suggestions 提供 /、@、# 候选。",
     "code": "import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from \"@assistant-ui/react\";\nimport { Composer, MarkdownText } from \"@xizhi/design/ai-elements\";\n\nconst adapter = {\n  async run() {\n    return { content: [{ type: \"text\" as const, text: \"已收到消息。\\n\\n- 可以继续补充信息。\" }] };\n  },\n};\n\nfunction Response() {\n  return <MessagePrimitive.Parts components={{ Text: MarkdownText }} />;\n}\n\nexport function Example() {\n  const runtime = useLocalRuntime(adapter, {});\n  return (\n    <AssistantRuntimeProvider runtime={runtime}>\n      <div className=\"grid w-full max-w-md gap-3\">\n        <Composer placeholder=\"想问点什么？\" />\n      <ThreadPrimitive.Messages components={{ Message: Response }} />\n      </div>\n    </AssistantRuntimeProvider>\n  );\n}"
   },
   "AiMarkdownText": {
     "id": "ai-markdown-text",
     "title": "富文本渲染",
     "description": "在消息文本插槽中渲染列表、链接和代码。",
-    "api": "先用 AssistantRuntimeProvider 提供会话运行时。宿主应用接入自己的服务。",
+    "api": "默认从会话运行时读取内容和状态，也可直接传入 text 与 status。闭合块缓存解析结果，流式尾块使用宽松解析。代码高亮、Mermaid 和公式在闭合后加载。onHeightChange 上报高度，virtualize 可跳过已结束消息的屏外布局。HTML 预览与发布回调使用清洗后的内容。",
     "code": "import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from \"@assistant-ui/react\";\nimport { MarkdownText } from \"@xizhi/design/ai-elements\";\n\nconst adapter = {\n  async run() {\n    return { content: [{ type: \"text\" as const, text: \"已收到消息。\\n\\n- 可以继续补充信息。\" }] };\n  },\n};\n\nfunction Response() {\n  return <MessagePrimitive.Parts components={{ Text: MarkdownText }} />;\n}\n\nexport function Example() {\n  const runtime = useLocalRuntime(adapter, {\n    initialMessages: [{ role: \"assistant\", content: \"**已完成**\\n\\n- 整理会议纪要\\n- 提取待办事项\" }],\n  });\n  return (\n    <AssistantRuntimeProvider runtime={runtime}>\n      <div className=\"grid w-full max-w-md gap-3\">\n        <ThreadPrimitive.Messages components={{ Message: Response }} />\n      </div>\n    </AssistantRuntimeProvider>\n  );\n}"
   },
   "AiThread": {
     "id": "ai-thread",
     "title": "对话线程",
-    "description": "组合用户消息、助手回复、滚动区域和输入框。",
-    "api": "由宿主运行时管理会话内容。可通过 userMessage、assistantMessage、empty 和 composer 自定义各区域。",
+    "description": "为聊天页或嵌入式侧栏提供一块会话区域，包含消息列表、滚动区域和输入框。",
+    "api": "放在 AssistantRuntimeProvider 内，由宿主管理会话状态、消息发送和流式返回。支持替换 userMessage、assistantMessage、empty 和 composer。header 放标题栏，beforeMessages 和 afterMessages 放历史加载、提醒或审批，beforeComposer 放队列，footer 放输入框下方说明。viewportProps 可传滚动锚点和引用，contentClassName 控制内容宽度，showScrollToBottom 可启用回到底部按钮。",
     "code": "import { AssistantRuntimeProvider, useLocalRuntime } from '@assistant-ui/react';\nimport { Thread } from '@xizhi/design/ai-elements';\n\nconst adapter = {\n  async run() {\n    return { content: [{ type: 'text' as const, text: '我会继续整理待办事项。' }] };\n  },\n};\n\nexport function Example() {\n  const runtime = useLocalRuntime(adapter, {\n    initialMessages: [\n      { role: 'user', content: '请总结会议。' },\n      { role: 'assistant', content: '**会议结论**\\n\\n- 下周进行联调。\\n- 会前整理待办事项。' },\n    ],\n  });\n  return (\n    <AssistantRuntimeProvider runtime={runtime}>\n      <Thread className=\"h-96 w-full max-w-lg\" />\n    </AssistantRuntimeProvider>\n  );\n}"
 }
 } satisfies Record<string, ComponentDoc>;

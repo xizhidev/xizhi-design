@@ -1,7 +1,7 @@
 import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from "@assistant-ui/react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Composer, EmbeddedAppCard } from "../../src/ai-elements/index.js";
-import { WorkAssistant, WorkConversationExample } from "./support/work-conversation-example.js";
+import { WorkConversationExample } from "./support/work-conversation-example.js";
 import { StreamPreview } from "./support/stream-preview.js";
 import { Button } from "../../src/components/button.js";
 
@@ -62,7 +62,6 @@ function SentMessage() {
 function AssistantReply() {
   return (
     <MessagePrimitive.Root className="grid gap-2">
-      <WorkAssistant />
       <div role="status"><MessagePrimitive.Parts /></div>
     </MessagePrimitive.Root>
   );

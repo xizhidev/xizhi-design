@@ -308,6 +308,7 @@ function SelectScrollDownButton({
 }
 
 const Select = Object.assign(SelectRoot, {
+  Multi: SettingsMultiSelect,
   Native: NativeSelect,
   Option: NativeSelectOption,
   OptGroup: NativeSelectOptGroup,

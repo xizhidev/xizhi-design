@@ -3,24 +3,34 @@
 
 import {
   type CodeHeaderProps,
-  MarkdownTextPrimitive,
   type MarkdownTextPrimitiveProps,
   memoizeMarkdownComponents,
-  useIsMarkdownCodeBlock,
 } from '@assistant-ui/react-markdown';
 import { useAuiState, type TextMessagePartProps } from '@assistant-ui/react';
 import { Check, Copy, Eye, Maximize2, Upload, X } from 'lucide-react';
-import { type FC, memo, useEffect, useMemo, useState, createContext, useContext } from 'react';
+import {
+  Component, Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useId, useMemo, useRef, useState,
+  type ComponentPropsWithoutRef, type FC, type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
-import remend from 'remend';
-import remarkGfm from 'remark-gfm';
+import DOMPurify from 'dompurify';
+import type { Element } from 'hast';
+import { toJsxRuntime, type Components } from 'hast-util-to-jsx-runtime';
+import { jsx, jsxs } from 'react/jsx-runtime';
+import { readMarkdownAst, type MarkdownAstCache } from './markdown-ast.js';
+import { scanMarkdownBlocks, type MarkdownBlock } from './markdown-blocks.js';
+import { MarkdownDiagram, MarkdownMath } from './markdown-enhancements.js';
 import { cn } from './cn.js';
 import { InlineCitation, LinkPreview } from './content-elements.js';
 
-type MarkdownTextProps = Partial<TextMessagePartProps> & {
+export type MarkdownTextProps = Partial<TextMessagePartProps> & {
   components?: Parameters<typeof memoizeMarkdownComponents>[0];
   componentsByLanguage?: MarkdownTextPrimitiveProps["componentsByLanguage"];
   onPublishHtml?: (code: string) => void;
+  /** Reports layout size without controlling the conversation viewport. */
+  onHeightChange?: (height: number) => void;
+  /** Skips offscreen layout for settled blocks and remembers their measured size. */
+  virtualize?: boolean;
 };
 
 const HtmlPublishContext = createContext<((code: string) => void) | null>(null);
@@ -45,31 +55,205 @@ const useShallowStable = <T extends Record<string, unknown> | undefined>(
   return stable;
 };
 
+const Shiki = lazy(() => import('./shiki-highlighter.js').then((module) => ({ default: module.SyntaxHighlighter })));
+
+type BlockRenderOptions = {
+  components: MarkdownComponents;
+  languages: MarkdownTextProps['componentsByLanguage'];
+  cancelled: boolean;
+  idPrefix: string;
+};
+
+function PlainSource({ raw }: { raw: string }) {
+  return <pre className="whitespace-pre-wrap break-words">{raw}</pre>;
+}
+
+class BlockBoundary extends Component<{ raw: string; children: ReactNode }, { raw: string; failed: boolean }> {
+  state = { raw: this.props.raw, failed: false };
+
+  static getDerivedStateFromProps({ raw }: { raw: string }, state: { raw: string }) {
+    return raw === state.raw ? null : { raw, failed: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? <PlainSource raw={this.props.raw} /> : this.props.children;
+  }
+}
+
+function nodeText(node: Element) {
+  return node.children.map((child) => child.type === 'text' ? child.value : '').join('');
+}
+
+function hasClosingFence(node: Element, raw: string) {
+  const position = node.position;
+  if (!position || position.start.offset === undefined) return true;
+  const original = raw.slice(position.start.offset, position.end.offset);
+  const marker = /^ *(\x60{3,}|~{3,}|\${2,})/.exec(original)?.[1];
+  if (!marker) return true;
+  const lines = original.trimEnd().split(/\r?\n|\r/);
+  // The last line can be in a quote or list container.
+  const last = lines.at(-1)?.replace(/^[\s>]+/, '').trimEnd();
+  return lines.length > 1 && !!last?.startsWith(marker) && [...last].every((character) => character === marker[0]);
+}
+
+function BlockContent({ block, cache, options }: {
+  block: MarkdownBlock;
+  cache?: MarkdownAstCache;
+  options: BlockRenderOptions;
+}) {
+  const tree = readMarkdownAst(block, cache, options.idPrefix);
+  const {
+    SyntaxHighlighter,
+    CodeHeader: HeaderOverride,
+    pre: PreOverride,
+    code: CodeOverride,
+    ...elements
+  } = options.components;
+  const DefaultPre = PreOverride ?? defaultComponents.pre;
+  const DefaultCode = CodeOverride ?? defaultComponents.code;
+  const DefaultHeader = HeaderOverride ?? CodeHeader;
+  const canEnhance = block.closed && !options.cancelled;
+  const components: Partial<Components> = {
+    ...elements as Partial<Components>,
+    code({ node, className, children, ...props }: ComponentPropsWithoutRef<'code'> & { node?: Element }) {
+      const math = className?.split(/\s+/).includes('math-inline');
+      if (math && node) {
+        const source = nodeText(node);
+        return canEnhance ? <MarkdownMath source={source} /> : <code>{'$' + source + '$'}</code>;
+      }
+      return <DefaultCode {...props} className={className}>{children}</DefaultCode>;
+    },
+    pre({ node, children, ...props }: ComponentPropsWithoutRef<'pre'> & { node?: Element }) {
+      const codeNode = node?.children.find((child): child is Element =>
+        child.type === 'element' && child.tagName === 'code');
+      if (!node || !codeNode) return <DefaultPre {...props}>{children}</DefaultPre>;
+
+      const classes = Array.isArray(codeNode.properties.className) ? codeNode.properties.className.map(String) : [];
+      const language = classes.find((name) => name.startsWith('language-'))?.slice(9) ?? '';
+      const source = nodeText(codeNode);
+      const closed = canEnhance && hasClosingFence(node, block.raw);
+      if (classes.includes('math-display')) {
+        return closed ? <MarkdownMath source={source.trimEnd()} display /> : <PlainSource raw={source} />;
+      }
+
+      const plain = <DefaultPre {...props}><DefaultCode className={classes.join(' ')}>{source}</DefaultCode></DefaultPre>;
+      if (!closed) return plain;
+      const languageComponents = Object.hasOwn(options.languages ?? {}, language) ? options.languages?.[language] : undefined;
+      const Header = languageComponents?.CodeHeader ?? DefaultHeader;
+      const CustomHighlight = languageComponents?.SyntaxHighlighter ?? SyntaxHighlighter;
+      let content = plain;
+      if (CustomHighlight) {
+        content = <CustomHighlight language={language} code={source} node={codeNode} components={{ Pre: DefaultPre, Code: DefaultCode }} />;
+      } else if (language.toLowerCase() === 'mermaid') {
+        content = <MarkdownDiagram source={source} />;
+      } else if (language && !/^html?$/i.test(language) && language.toLowerCase() !== 'text') {
+        content = <Suspense fallback={plain}><Shiki language={language} code={source} /></Suspense>;
+      }
+      return <><Header language={language} code={source} node={codeNode} />{content}</>;
+    },
+  };
+  return tree.children.map((node, index) => {
+    if (node.type === 'text') return node.value;
+    const start = node.position?.start.offset;
+    const end = node.position?.end.offset;
+    const source = start === undefined || end === undefined ? block.raw : block.raw.slice(start, end);
+    return (
+      <BlockBoundary key={index} raw={source}>
+        <RenderMarkdownNode node={node} components={components} />
+      </BlockBoundary>
+    );
+  });
+}
+
+function RenderMarkdownNode({ node, components }: { node: import('hast').RootContent; components: Partial<Components> }) {
+  return toJsxRuntime({ type: 'root', children: [node] }, {
+    Fragment, jsx, jsxs, components, passNode: true, passKeys: true,
+  });
+}
+
+type MarkdownBlockViewProps = { block: MarkdownBlock; options: BlockRenderOptions; cache?: MarkdownAstCache; virtual?: boolean };
+
+function BlockView({ block, options, cache, virtual }: MarkdownBlockViewProps) {
+  return (
+    <div data-slot="markdown-block" data-closed={block.closed} data-virtual={virtual || undefined}
+      className={virtual ? '[content-visibility:auto] [contain-intrinsic-block-size:auto_3rem]' : undefined}>
+      <BlockBoundary raw={block.raw}>
+        <BlockContent block={block} options={options} cache={cache} />
+      </BlockBoundary>
+    </div>
+  );
+}
+
+const StaticBlock = memo(BlockView, (previous, next) =>
+  previous.block.hash === next.block.hash && previous.block.raw === next.block.raw &&
+  previous.options === next.options && previous.virtual === next.virtual && previous.cache === next.cache);
+
 const MarkdownTextImpl: FC<MarkdownTextProps> = ({
+  text: suppliedText,
+  status: suppliedStatus,
   components,
   componentsByLanguage,
   onPublishHtml,
+  onHeightChange,
+  virtualize = false,
 }) => {
+  const part = useAuiState(state => state.optional.part);
+  const messageId = useAuiState(state => state.optional.message?.id);
+  const messageStatus = useAuiState(state => state.optional.message?.status);
+  const text = suppliedText ?? (part?.type === 'text' || part?.type === 'reasoning' ? part.text : '');
+  const status = suppliedStatus ?? part?.status ?? messageStatus;
+  const streaming = status?.type === 'running';
+  const cancelled = (status?.type === 'incomplete' && status.reason === 'cancelled') ||
+    (messageStatus?.type === 'incomplete' && messageStatus.reason === 'cancelled');
+  const cache = useMemo<MarkdownAstCache | undefined>(() => cancelled ? undefined : new Map(), [cancelled, messageId]);
   const stableComponents = useShallowStable(components);
-  const stableComponentsByLanguage = useShallowStable(componentsByLanguage);
-  const markdownComponents = useMemo(() => {
-    if (!stableComponents) return defaultComponents;
-    return {
-      ...defaultComponents,
-      ...memoizeMarkdownComponents(stableComponents),
+  const stableLanguages = useShallowStable(componentsByLanguage);
+  const idPrefix = useId() + '-';
+  const options = useMemo(() => ({
+    components: stableComponents ? { ...defaultComponents, ...memoizeMarkdownComponents(stableComponents) } : defaultComponents,
+    languages: stableLanguages,
+    cancelled,
+    idPrefix,
+  }), [stableComponents, stableLanguages, cancelled, idPrefix]);
+  const blocks = useMemo(() => scanMarkdownBlocks(text, !streaming && !cancelled), [text, streaming, cancelled]);
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!cache) return;
+    const current = new Set(blocks.filter((block) => block.closed).map((block) => block.hash));
+    for (const hash of cache.keys()) if (!current.has(hash)) cache.delete(hash);
+  }, [blocks, cache]);
+
+  useEffect(() => {
+    const element = root.current;
+    if (!element || !onHeightChange) return;
+    let lastHeight: number | undefined;
+    const report = () => {
+      const height = element.getBoundingClientRect().height;
+      if (height === lastHeight) return;
+      lastHeight = height;
+      onHeightChange(height);
     };
-  }, [stableComponents]);
+    report();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(report);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [onHeightChange]);
 
   return (
     <HtmlPublishContext.Provider value={onPublishHtml ?? null}>
-      <MarkdownTextPrimitive
-        remarkPlugins={[remarkGfm]}
-        className="aui-md"
-        components={markdownComponents}
-        componentsByLanguage={stableComponentsByLanguage}
-        preprocess={completeMarkdown}
-        smooth={false}
-      />
+      <div ref={root} data-status={status?.type ?? 'complete'} className="aui-md space-y-3">
+        {blocks.map((block) => {
+          const Block = block.closed ? StaticBlock : BlockView;
+          return <Block key={block.start} block={block} options={options} cache={cache}
+            virtual={virtualize && !streaming && block.closed} />;
+        })}
+      </div>
     </HtmlPublishContext.Provider>
   );
 };
@@ -88,24 +272,25 @@ function useCopyToClipboard() {
   return { isCopied, copyToClipboard };
 }
 
-function completeMarkdown(text: string) {
-  const completed = remend(text);
-  const fences = completed.match(/```/g)?.length ?? 0;
-  return fences % 2 === 1 ? `${completed}\n\`\`\`` : completed;
+function sanitizePreviewHtml(code: string) {
+  return DOMPurify.sanitize(code, {
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ['iframe', 'form', 'script'],
+  });
 }
 
 function HtmlPreviewFrame({ code, title }: { code: string; title: string }) {
-  return <iframe className="aui-html-preview" title={title} sandbox="allow-scripts" referrerPolicy="no-referrer" srcDoc={code} />;
+  const safeHtml = useMemo(() => sanitizePreviewHtml(code), [code]);
+  return <iframe className="aui-html-preview" title={title} sandbox="" referrerPolicy="no-referrer" srcDoc={safeHtml} />;
 }
 
 const CodeHeader: FC<CodeHeaderProps> = ({ language, code }) => {
   const { isCopied, copyToClipboard } = useCopyToClipboard();
-  const streaming = useAuiState(state => state.optional.part?.status?.type === 'running' || state.optional.message?.status?.type === 'running');
   const publishHtml = useContext(HtmlPublishContext);
   const [preview, setPreview] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const isHtml = language?.toLowerCase() === 'html' || language?.toLowerCase() === 'htm';
-  const canPreview = isHtml && !streaming && code.trim().length > 0;
+  const canPreview = isHtml && code.trim().length > 0;
   const onCopy = () => {
     if (!code || isCopied) return;
     copyToClipboard(code);
@@ -137,7 +322,7 @@ const CodeHeader: FC<CodeHeaderProps> = ({ language, code }) => {
           <button type="button" aria-label="全屏" onClick={() => setFullscreen(true)} className="flex size-6 items-center justify-center rounded-md">
             <Maximize2 className="size-3.5" />
           </button>
-          {publishHtml && <button type="button" aria-label="发布" onClick={() => publishHtml(code)} className="flex size-6 items-center justify-center rounded-md">
+          {publishHtml && <button type="button" aria-label="发布" onClick={() => publishHtml(sanitizePreviewHtml(code))} className="flex size-6 items-center justify-center rounded-md">
             <Upload className="size-3.5" />
           </button>}
         </>}
@@ -168,6 +353,7 @@ const CodeHeader: FC<CodeHeaderProps> = ({ language, code }) => {
   );
 };
 
+type MarkdownComponents = NonNullable<Parameters<typeof memoizeMarkdownComponents>[0]>;
 const defaultComponents = memoizeMarkdownComponents({
   h1: ({ className, ...props }) => (
     <h1
@@ -236,7 +422,9 @@ const defaultComponents = memoizeMarkdownComponents({
     const label = typeof children === 'string' ? children : Array.isArray(children) && children.every(child => typeof child === 'string') ? children.join('') : '';
     if (href && label === href) return <LinkPreview url={href} title={href} />;
     const marker = label.replace(/^\[|\]$/g, '');
-    if (href && /^\d+$/.test(marker)) return <InlineCitation index={Number(marker)} href={href} title={label} />;
+    if (href && /^\d+$/.test(marker) && !Object.hasOwn(props, 'data-footnote-ref')) {
+      return <InlineCitation index={Number(marker)} href={href} title={label} />;
+    }
     return (
       <a
         className={cn(
@@ -346,11 +534,10 @@ const defaultComponents = memoizeMarkdownComponents({
     />
   ),
   code: function Code({ className, ...props }) {
-    const isCodeBlock = useIsMarkdownCodeBlock();
     return (
       <code
         className={cn(
-          !isCodeBlock &&
+          !className?.includes("language-") &&
             "aui-md-inline-code bg-muted rounded-md px-1.5 py-0.5 font-mono text-[0.85em]",
           className,
         )}
@@ -359,4 +546,4 @@ const defaultComponents = memoizeMarkdownComponents({
     );
   },
   CodeHeader,
-});
+}) as unknown as MarkdownComponents & Required<Pick<MarkdownComponents, 'pre' | 'code'>>;

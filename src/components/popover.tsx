@@ -1,5 +1,7 @@
 "use client"
 
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "./tooltip.js"
+
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "./hover-card.js"
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
@@ -47,6 +49,7 @@ function PopoverContent({
 }
 
 const Popover = Object.assign(PopoverRoot, {
+  Tooltip, TooltipProvider, TooltipTrigger, TooltipContent,
   Hover: HoverCard,
   HoverTrigger: HoverCardTrigger,
   HoverContent: HoverCardContent,

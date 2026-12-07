@@ -39,10 +39,6 @@
       "types": "./dist/components/message-scroller.d.ts",
       "import": "./dist/components/message-scroller.js"
     },
-    "./questionnaire": {
-      "types": "./dist/components/questionnaire.d.ts",
-      "import": "./dist/components/questionnaire.js"
-    },
     "./ai-elements": {
       "types": "./dist/ai-elements/index.d.ts",
       "import": "./dist/ai-elements/index.js"
@@ -74,18 +70,18 @@
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
-    "@shadcn/react": "^0.3.1",
     "@assistant-ui/react": "^0.15.36"
   },
   "devDependencies": {
     "@assistant-ui/react": "0.15.36",
+    "@huggingface/transformers": "3.7.2",
     "@happy-dom/global-registrator": "^20.13.2",
-    "@shadcn/react": "^0.3.1",
     "@storybook/addon-docs": "^8.6.14",
     "@storybook/react": "^8.6.14",
     "@storybook/react-vite": "^8.6.14",
     "@tailwindcss/vite": "^4.3.0",
     "@testing-library/react": "^16.3.3",
+    "@types/hast": "3.0.5",
     "@types/bun": "^1.2.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.7",
@@ -105,6 +101,7 @@
   },
   "dependencies": {
     "@assistant-ui/generative-ui": "0.0.11",
+    "@shadcn/react": "^0.3.1",
     "@assistant-ui/react-markdown": "0.14.26",
     "@assistant-ui/react-syntax-highlighter": "0.14.7",
     "@base-ui/react": "^1.5.0",
@@ -123,11 +120,20 @@
     "input-otp": "^1.5.0",
     "lucide-react": "^0.468.0",
     "motion": "^14.14.0",
+    "monaco-editor": "0.52.2",
     "react-day-picker": "^9.11.1",
     "react-resizable-panels": "^4.24.3",
     "react-shiki": "0.11.2",
     "react-syntax-highlighter": "16.1.2",
     "recharts": "3.8.0",
+    "dompurify": "3.4.11",
+    "hast-util-to-jsx-runtime": "2.3.7",
+    "katex": "0.16.47",
+    "rehype-sanitize": "6.0.0",
+    "remark-math": "6.0.0",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "unified": "11.0.5",
     "remark-gfm": "^4.0.1",
     "remend": "1.4.0",
     "shiki": "^4.6.0",
@@ -138,9 +144,6 @@
     "@xterm/xterm": "5.5.0"
   },
   "peerDependenciesMeta": {
-    "@shadcn/react": {
-      "optional": true
-    },
     "@assistant-ui/react": {
       "optional": true
     }

@@ -1,5 +1,7 @@
 "use client"
 
+import { toast as notify } from 'sonner';
+import { Toaster as SonnerHost } from './sonner.js';
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 import * as React from "react"
@@ -31,7 +33,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   )
 }
 
-function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
+function ToastRoot({ className, ...props }: ToastPrimitive.Root.Props) {
   return (
     <ToastPrimitive.Root
       data-slot="toast"
@@ -228,6 +230,13 @@ function Toaster({
     </ToastProvider>
   )
 }
+
+const Toast: typeof ToastRoot & {
+  Host: typeof SonnerHost;
+  notify: typeof notify;
+  CustomHost: typeof Toaster;
+  custom: typeof toast;
+} = Object.assign(ToastRoot, { Host: SonnerHost, notify, CustomHost: Toaster, custom: toast });
 
 const createToastManager = ToastPrimitive.createToastManager
 const useToastManager = ToastPrimitive.useToastManager

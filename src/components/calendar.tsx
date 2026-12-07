@@ -25,9 +25,9 @@ function Calendar({ className, classNames, showOutsideDays = true, components, .
         day: "size-9 p-0 text-center align-middle text-sm",
         day_button: cn(
           buttonVariants({ variant: "ghost", size: "icon-sm" }),
-          "size-9 rounded-md p-0 align-middle font-normal",
+          "size-9 rounded-md p-0 align-middle font-normal enabled:hover:bg-[color:var(--control-hover)]",
         ),
-        selected: "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button:hover]:bg-primary",
+        selected: "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button:enabled:hover]:bg-primary [&>button:enabled:hover]:text-primary-foreground",
         today: "[&:not([data-selected])>button]:bg-accent [&:not([data-selected])>button]:text-accent-foreground",
         outside: "text-muted-foreground opacity-50",
         disabled: "opacity-40",

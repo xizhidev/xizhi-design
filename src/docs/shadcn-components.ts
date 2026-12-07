@@ -82,8 +82,8 @@ export function Example() {
   DrawingCanvas: {
     "id": "ui-drawing-canvas",
     "title": "画图",
-    "description": "提供画笔、橡皮、图形和文字工具。",
-    "api": "画笔与橡皮各自记忆大小。onExport 接收 PNG Blob，可由宿主下载、上传或添加为附件。",
+    "description": "在支持浅深主题的画布上手绘标注、绘制图形或添加文字。",
+    "api": "选择工具可拖动空白处平移，也可选中文字后拖动位置或用右下角把手调整大小。画布上滚轮以指针为中心缩放，点击缩放百分比重置视图。文字工具支持点击画布直接输入，Enter 或点击外部确认，Shift+Enter 换行，Esc 取消。结束输入后自动回到选择与平移。图形菜单包含直线、箭头、矩形、椭圆、三角形、菱形、星形和心形。画布内容可延伸至视口之外，PNG 导出当前视口，尺寸为 800×450。色板支持预设和自定义颜色，画笔与橡皮各自记忆大小。background 可指定画布背景，省略时跟随主题。onExport 接收 PNG Blob。",
     "code": "import { DrawingCanvas } from \"@xizhi/design\";\n\nexport function Example({ handleExport }: { handleExport: (image: Blob) => void }) {\n  return <DrawingCanvas onExport={handleExport} />;\n}"
   },
   VideoPlayer: {
@@ -156,13 +156,6 @@ export function Example() {
     api: "通过 BreadcrumbLink 提供链接，并用 BreadcrumbPage 标识当前页。",
     code: "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href=\"/\">首页</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>项目</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>\n  );\n}",
   },
-  Bubble: {
-    id: "ui-bubble",
-    title: "消息气泡",
-    description: "在会话中呈现一段文本。",
-    api: "使用 align 指定起始或结束侧，BubbleContent 承载内容。",
-    code: "import { Bubble, BubbleContent } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Bubble align=\"end\"><BubbleContent>请整理这份会议纪要。</BubbleContent></Bubble>\n  );\n}",
-  },
   ButtonGroup: {
     id: "ui-button-group",
     title: "按钮组",
@@ -223,7 +216,7 @@ export function Example() {
     id: "ui-drawer",
     title: "抽屉",
     description: "从页面边缘滑入补充内容。",
-    api: "组合 DrawerTrigger、DrawerContent、DrawerTitle 和 DrawerClose。",
+    api: "组合 DrawerTrigger、DrawerContent、DrawerTitle 和 DrawerClose。使用 Drawer.Side 及 SideTrigger、SideContent 等子组件显示侧边面板。",
     code: "import { Drawer, DrawerTrigger, Button, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerClose } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Drawer><DrawerTrigger render={<Button />}>打开抽屉</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>项目详情</DrawerTitle><DrawerDescription>在这里查看补充信息。</DrawerDescription></DrawerHeader><DrawerFooter><DrawerClose render={<Button variant=\"outline\" />}>关闭</DrawerClose></DrawerFooter></DrawerContent></Drawer>\n  );\n}",
   },
   Empty: {
@@ -282,33 +275,12 @@ export function Example() {
     api: "用 htmlFor 关联控件的 id。",
     code: "import { Label, Input } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <div className=\"grid gap-2\"><Label htmlFor=\"label-example\">邮箱</Label><Input id=\"label-example\" type=\"email\" /></div>\n  );\n}",
   },
-  Marker: {
-    id: "ui-marker",
-    title: "消息标记",
-    description: "在消息流里插入状态或分隔提示。",
-    api: "MarkerContent 承载文字，MarkerIcon 可提供辅助视觉提示。",
-    code: "import { Marker, MarkerContent } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Marker><MarkerContent>已连接工作区</MarkerContent></Marker>\n  );\n}",
-  },
-  MessageScroller: {
-    id: "ui-message-scroller",
-    title: "消息滚动区",
-    description: "在会话中维护消息位置和滚动。",
-    api: "在 MessageScrollerProvider 内组合 Viewport、Content 和 Item。",
-    code: "import {\n  MessageScroller, MessageScrollerButton, MessageScrollerContent,\n  MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport,\n} from \"@xizhi/design/message-scroller\";\n\nexport function Example() {\n  return (\n    <MessageScrollerProvider defaultScrollPosition=\"start\">\n      <MessageScroller className=\"h-56 w-full max-w-lg rounded-lg border bg-card\">\n        <MessageScrollerViewport aria-label=\"示例会话\">\n          <MessageScrollerContent className=\"gap-3 px-4 py-3\">\n            {Array.from({ length: 16 }, (_, index) => (\n              <MessageScrollerItem key={index} messageId={String(index)}>\n                <div className=\"w-fit rounded-md bg-muted px-3 py-2 text-sm\">项目更新 · 第 {index + 1} 条</div>\n              </MessageScrollerItem>\n            ))}\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton aria-label=\"滚动到最新消息\" />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  );\n}",
-  },
-  NavigationMenu: {
+  Menu: {
     id: "ui-navigation-menu",
     title: "导航菜单",
     description: "为站点提供导航链接和分组。",
-    api: "组合 NavigationMenuList、NavigationMenuItem 和 NavigationMenuLink。",
-    code: "import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <NavigationMenu><NavigationMenuList><NavigationMenuItem><NavigationMenuLink href=\"/\">首页</NavigationMenuLink></NavigationMenuItem></NavigationMenuList></NavigationMenu>\n  );\n}",
-  },
-  Questionnaire: {
-    id: "ui-questionnaire",
-    title: "问卷",
-    description: "收集结构化的用户反馈。",
-    api: "在 QuestionnaireItem 中放入问题标题、说明和对应控件。",
-    code: "import { Questionnaire, QuestionnaireItem, QuestionnaireTitle, QuestionnaireInput } from \"@xizhi/design/questionnaire\";\n\nexport function Example() {\n  return (\n    <Questionnaire><QuestionnaireItem name=\"feedback\"><QuestionnaireTitle>你希望改进什么？</QuestionnaireTitle><QuestionnaireInput placeholder=\"填写建议\" /></QuestionnaireItem></Questionnaire>\n  );\n}",
+    api: "使用 MenuLink 渲染直达链接，并通过 active 标记当前页。使用 MenuTrigger 和 MenuContent 展开分组链接。",
+    code: "import { Menu, MenuList, MenuItem, MenuLink } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Menu><MenuList><MenuItem><MenuLink href=\"/\">首页</MenuLink></MenuItem></MenuList></Menu>\n  );\n}",
   },
   RadioGroup: {
     id: "ui-radio-group",
@@ -323,13 +295,6 @@ export function Example() {
     description: "通过拖动或键盘调整相邻区域比例。",
     api: "使用 ResizablePanel 包装内容，在相邻区域之间内置 ResizableHandle。",
     code: "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <ResizablePanelGroup className=\"h-44 w-full max-w-xl overflow-hidden rounded-lg border bg-card\"><ResizablePanel><div className=\"h-full bg-muted p-5\"><strong>项目列表</strong><p className=\"mt-2 text-sm text-muted-foreground\">拖动中间分隔线调整宽度。</p></div></ResizablePanel><ResizableHandle withHandle /><ResizablePanel><div className=\"p-5\"><strong>项目详情</strong><p className=\"mt-2 text-sm text-muted-foreground\">也可以聚焦分隔线并使用方向键。</p></div></ResizablePanel></ResizablePanelGroup>\n  );\n}",
-  },
-  Sheet: {
-    id: "ui-sheet",
-    title: "侧边浮层",
-    description: "从侧边展开任务或设置详情。",
-    api: "通过 SheetContent 的 side 设置出现方向，使用 SheetTitle 命名。",
-    code: "import { Sheet, SheetTrigger, Button, SheetContent, SheetHeader, SheetTitle, SheetDescription } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Sheet><SheetTrigger render={<Button />}>打开面板</SheetTrigger><SheetContent><SheetHeader><SheetTitle>项目设置</SheetTitle><SheetDescription>在这里管理项目选项。</SheetDescription></SheetHeader></SheetContent></Sheet>\n  );\n}",
   },
   Sidebar: {
     id: "ui-sidebar",
@@ -352,13 +317,6 @@ export function Example() {
     api: "variant 可选 bordered 或 borderless，默认无外边框，两种样式均保留行分隔线。用 TableHead 声明列标题。",
     code: "import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Table variant=\"bordered\"><TableHeader><TableRow><TableHead>项目</TableHead><TableHead>状态</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>设计规范</TableCell><TableCell>已完成</TableCell></TableRow></TableBody></Table>\n  );\n}",
   },
-  Toast: {
-    id: "ui-toast",
-    title: "通知浮层",
-    description: "以浮层显示短暂的操作反馈。",
-    api: "挂载 BaseToaster，调用 baseToast.add 创建通知。",
-    code: "import { BaseToaster, Button, baseToast } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <><BaseToaster /><Button onClick={() => baseToast.add({ title: \"已保存\", description: \"项目设置已更新。\" })}>显示通知</Button></>\n  );\n}",
-  },
   Toggle: {
     id: "ui-toggle",
     title: "切换按钮",
@@ -373,18 +331,18 @@ export function Example() {
     api: "使用 value 和 onValueChange 管理按下项。默认单选；开启 multiple 后可同时选择多项。方向键用于在按钮间移动焦点。",
     code: "import { useState } from 'react';\nimport { ToggleGroup, ToggleGroupItem } from \"@xizhi/design\";\n\nconst alignments = [\n  { value: 'left', label: '左对齐', className: 'text-left' },\n  { value: 'center', label: '居中', className: 'text-center' },\n  { value: 'right', label: '右对齐', className: 'text-right' },\n];\n\nexport function Example() {\n  const [value, setValue] = useState<string[]>(['left']);\n  const alignment = alignments.find((option) => option.value === value[0]) ?? alignments[0];\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3\">\n      <ToggleGroup\n        variant=\"outline\"\n        aria-label=\"文字对齐\"\n        value={value}\n        onValueChange={(next) => { if (next.length > 0) setValue(next); }}\n      >\n        {alignments.map(({ value, label }) => (\n          <ToggleGroupItem key={value} value={value}>{label}</ToggleGroupItem>\n        ))}\n      </ToggleGroup>\n      <p className={`rounded-md border border-border p-3 ${alignment.className}`}>\n        这段文字会跟随工具栏切换对齐方式。\n      </p>\n    </div>\n  );\n}",
   },
-  Trace: {
+  ActivityLog: {
     id: "ui-trace",
     title: "执行轨迹",
     description: "展示任务的步骤和运行状态。",
-    api: "TraceLine 支持 running、error、pending 状态，TraceTitle 描述步骤。",
-    code: "import { Trace, TraceLine, TraceTitle } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <Trace className=\"w-64\"><TraceLine><TraceTitle>已读取项目文档</TraceTitle></TraceLine><TraceLine status=\"running\"><TraceTitle>正在生成摘要</TraceTitle></TraceLine></Trace>\n  );\n}",
+    api: "ActivityLogLine 支持 running、error、pending 状态，ActivityLogTitle 描述步骤。",
+    code: "import { ActivityLog, ActivityLogLine, ActivityLogTitle } from \"@xizhi/design\";\n\nexport function Example() {\n  return (\n    <ActivityLog className=\"w-64\"><ActivityLogLine><ActivityLogTitle>已读取项目文档</ActivityLogTitle></ActivityLogLine><ActivityLogLine status=\"running\"><ActivityLogTitle>正在生成摘要</ActivityLogTitle></ActivityLogLine></ActivityLog>\n  );\n}",
   },
   Select: {
     id: 'ui-select',
     title: '组合下拉选择',
     description: "提供下拉选择、原生选择和可输入搜索的选项。",
-    api: "默认入口用于普通下拉选择。使用 Select.Native 和 Select.Option 保留系统原生交互；使用 Select.Search 和搜索子组件筛选选项。选择框可通过 SelectTrigger 的 variant 选择有边框或无边框。",
+    api: "默认入口用于普通下拉选择。使用 Select.Native 和 Select.Option 保留系统原生交互；使用 Select.Search 和搜索子组件筛选选项，使用 Select.Multi 配合 values 和 onValuesChange 管理多选。选择框可通过 SelectTrigger 的 variant 选择有边框或无边框。",
     code: "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xizhi/design';\n\nexport function Example() {\n  return (\n    <Select defaultValue=\"zh\" items={[{ value: 'zh', label: '中文' }, { value: 'en', label: '英语' }]}>\n      <SelectTrigger aria-label=\"语言\"><SelectValue /></SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"zh\">中文</SelectItem>\n        <SelectItem value=\"en\">英语</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}",
   },
 };

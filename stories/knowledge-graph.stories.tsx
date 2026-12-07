@@ -50,3 +50,27 @@ export const Default: StoryObj<typeof meta> = {
     );
   },
 };
+
+export const Neo4jMapping: StoryObj = {
+  name: 'Neo4j 数据映射与力导向布局',
+  render: () => {
+    const driverNodes = [
+      { elementId: 'node:1', labels: ['项目'], properties: { name: '编辑器' } },
+      { elementId: 'node:2', labels: ['组件'], properties: { name: '工具栏' } },
+      { elementId: 'node:3', labels: ['组件'], properties: { name: '命令面板' } },
+    ];
+    const relationships = [
+      { elementId: 'rel:1', startNodeElementId: 'node:1', endNodeElementId: 'node:2', type: '包含' },
+      { elementId: 'rel:2', startNodeElementId: 'node:1', endNodeElementId: 'node:3', type: '包含' },
+    ];
+    return (
+      <div style={{ height: 360 }}>
+        <KnowledgeGraph layout="burst"
+          nodes={driverNodes.map(({ elementId, labels, properties }) => ({ id: elementId, label: properties.name, core: labels.includes('项目') }))}
+          edges={relationships.map(({ elementId, startNodeElementId, endNodeElementId, type }) => (
+            { id: elementId, source: startNodeElementId, target: endNodeElementId, label: type }
+          ))} />
+      </div>
+    );
+  },
+};
