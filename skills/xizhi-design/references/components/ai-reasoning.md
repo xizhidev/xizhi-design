@@ -8,10 +8,10 @@
 
 **关键 API**　variant 设为 ghost 可使用透明、无边框的样式，defaultOpen 控制初始是否展开。触发器标题保持单行，宽度不足时显示省略号。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Reasoning, ReasoningTrigger, ReasoningContent, ReasoningText } from "@xizhi/design/ai-elements";
+import { Reasoning, ReasoningTrigger, ReasoningContent, ReasoningText } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   return (

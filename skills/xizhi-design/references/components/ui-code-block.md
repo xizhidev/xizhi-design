@@ -8,10 +8,10 @@
 
 **关键 API**　通过 useHighlightedCode 选择语言和生成高亮内容，CodeBlockCopyButton 可复制原始文本。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { CodeBlock, CodeBlockContent, CodeBlockLine, useHighlightedCode } from "@xizhi/design";
+import { CodeBlock, CodeBlockContent, CodeBlockLine, useHighlightedCode } from "@xizhidev/design";
 
 export function Example() {
   const lines = useHighlightedCode("const status = 'ready';", 'typescript');

@@ -8,11 +8,11 @@
 
 **关键 API**　CommandInput 用于筛选，通过 CommandItem 的 onSelect 执行操作。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from '@xizhi/design';
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from '@xizhidev/design';
 
 export function Example() {
   const [action, setAction] = useState('');

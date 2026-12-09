@@ -8,10 +8,10 @@
 
 **关键 API**　config 定义系列标签和颜色，图表元素从 recharts 导入。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { ChartContainer } from "@xizhi/design";
+import { ChartContainer } from "@xizhidev/design";
 import { Bar, BarChart } from "recharts";
 
 export function Example() {

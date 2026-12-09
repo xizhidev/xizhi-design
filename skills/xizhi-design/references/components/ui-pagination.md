@@ -8,11 +8,11 @@
 
 **关键 API**　将总条数除以每页条数并向上取整得到总页数。使用 PaginationLink 的 isActive 标记当前页，在首页和末页分别禁用上一页和下一页。切换每页条数时将页码重置为 1，由应用根据页码和每页条数加载数据。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xizhi/design';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xizhidev/design';
 
 export function Example() {
   const total = 15;

@@ -8,11 +8,11 @@
 
 **关键 API**　ease 接受已注册的名称或缓动函数。注册名称是全局的，建议使用应用专属前缀。distance 以像素为单位，duration 以秒为单位。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { gsap } from "gsap";
-import { GsapEaseMotion } from "@xizhi/design";
+import { GsapEaseMotion } from "@xizhidev/design";
 
 gsap.registerEase("my-app.linear", (progress) => progress);
 

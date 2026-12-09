@@ -8,11 +8,11 @@
 
 **关键 API**　segments 提供片段，count 控制已显示的词数，streaming 控制光标与高亮。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useEffect, useState } from "react";
-import { StreamingText, countStreamingTokens } from "@xizhi/design/ai-elements";
+import { StreamingText, countStreamingTokens } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   const segments = [{ text: "正在汇总项目更新，" }, { text: "本周设计已完成，" }, { text: "下一步是联调与验收。" }];

@@ -8,10 +8,10 @@
 
 **关键 API**　用 FieldLabel 的 htmlFor 关联输入控件。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Field, FieldLabel, Input, FieldDescription } from "@xizhi/design";
+import { Field, FieldLabel, Input, FieldDescription } from "@xizhidev/design";
 
 export function Example() {
   return (

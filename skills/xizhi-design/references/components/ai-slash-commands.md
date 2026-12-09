@@ -8,12 +8,12 @@
 
 **关键 API**　通过示例中的属性传入展示数据。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from "react";
 import { FileText } from "lucide-react";
-import { SlashCommands } from "@xizhi/design/ai-elements";
+import { SlashCommands } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   const [active, setActive] = useState("");

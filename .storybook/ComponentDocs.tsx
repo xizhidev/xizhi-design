@@ -135,7 +135,7 @@ export function ComponentDocs() {
       )}
 
       <h2 id="basic-usage">基础用法</h2>
-      <p>如果应用还没有加载组件样式，请先在入口导入 <code>@xizhi/design/styles.css</code>。</p>
+      <p>如果应用还没有加载组件样式，请先在入口导入 <code>@xizhidev/design/styles.css</code>。</p>
       <Source dark={dark} language="tsx" code={exampleSources[story.id] ?? doc.code} />
 
       {'composition' in doc && doc.composition && (

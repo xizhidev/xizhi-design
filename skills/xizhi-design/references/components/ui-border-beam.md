@@ -8,10 +8,10 @@
 
 **关键 API**　通过 color、duration、size 和 borderWidth 调整颜色、周期、流光长度百分比和线宽。trigger 可选 always 或 hover，悬停模式也支持键盘焦点。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { BorderBeam } from "@xizhi/design";
+import { BorderBeam } from "@xizhidev/design";
 
 export function Example() {
   return <BorderBeam trigger="hover" className="rounded-xl border p-4">项目摘要</BorderBeam>;

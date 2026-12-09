@@ -8,10 +8,10 @@
 
 **关键 API**　默认入口用于普通下拉选择。使用 Select.Native 和 Select.Option 保留系统原生交互；使用 Select.Search 和搜索子组件筛选选项，使用 Select.Multi 配合 values 和 onValuesChange 管理多选。选择框可通过 SelectTrigger 的 variant 选择有边框或无边框。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xizhi/design';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xizhidev/design';
 
 export function Example() {
   return (

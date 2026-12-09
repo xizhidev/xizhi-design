@@ -51,7 +51,7 @@ export const Gradient: Story = {
       <Switch variant="gradient" defaultChecked />
     </label>
   ),
-  parameters: { docs: { source: { code: `import { Switch } from '@xizhi/design';
+  parameters: { docs: { source: { code: `import { Switch } from '@xizhidev/design';
 
 <Switch variant="gradient" defaultChecked aria-label="启用 Skill" />` } } },
 };

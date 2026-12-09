@@ -8,11 +8,11 @@
 
 **关键 API**　entries 使用消息 ID 关联锚点，activeId 和 visibleIds 由消息区的滚动状态提供，onSelect 负责滚动到对应消息，可用平滑滚动并遵循减少动态效果设置。传入 onBookmarkChange 显示收藏按钮，bookmarkedIds 控制已收藏项，收藏圆点始终显示在对应锚点旁。聚焦锚点后按 B 可切换收藏。单轮回复里的工具步骤可用 ToolTimeline 展示。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useRef, useState } from "react";
-import { ConversationMap } from "@xizhi/design/ai-elements";
+import { ConversationMap } from "@xizhidev/design/ai-elements";
 
 const turns = [
   { id: "agenda", title: "帮我列一份项目启动会议程。", preview: "确认目标、分工和里程碑。" },

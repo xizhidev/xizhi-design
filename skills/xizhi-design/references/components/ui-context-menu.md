@@ -8,7 +8,7 @@
 
 **关键 API**　通过 ContextMenuTrigger 标记目标区域，ContextMenuItem 定义操作。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
@@ -16,7 +16,7 @@ import {
   ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem,
   ContextMenuCheckboxItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuGroup,
   ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuShortcut,
-} from '@xizhi/design';
+} from '@xizhidev/design';
 
 export function Example() {
   const [action, setAction] = useState('尚未选择操作');

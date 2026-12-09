@@ -104,7 +104,7 @@ addons.register('xizhi/version', () => {
     title: '组件库版本',
     match: ({ viewMode }) => viewMode === 'story' || viewMode === 'docs',
     render: () => (
-      <span title={`@xizhi/design v${version}`} style={{ paddingInline: 8, whiteSpace: 'nowrap' }}>
+      <span title={`@xizhidev/design v${version}`} style={{ paddingInline: 8, whiteSpace: 'nowrap' }}>
         v{version}
       </span>
     ),

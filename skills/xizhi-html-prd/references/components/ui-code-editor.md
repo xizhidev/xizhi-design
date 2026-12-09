@@ -8,11 +8,11 @@
 
 **关键 API**　通过 value 和 onValueChange 管理内容。language 支持 json、yaml、javascript、typescript、python、bash 和 text，默认 text。使用 aria-label 命名编辑区。rows 控制初始高度，支持 readOnly、disabled 和 aria-invalid。JSON、JavaScript 和 TypeScript 提供 Monaco 语言服务。其他内置语言支持语法高亮。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { CodeEditor } from '@xizhi/design';
+import { CodeEditor } from '@xizhidev/design';
 
 export function Example() {
   const [value, setValue] = useState('{ "enabled": true }');

@@ -8,11 +8,11 @@
 
 **关键 API**　由父组件管理当前项，为 TabsTrigger 传入 active 和 onClick。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { Tabs, TabsTrigger } from '@xizhi/design';
+import { Tabs, TabsTrigger } from '@xizhidev/design';
 
 export function Example() {
   const [tab, setTab] = useState('general');

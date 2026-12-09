@@ -8,11 +8,11 @@
 
 **关键 API**　使用 value 和 onValueChange 管理按下项。默认单选；开启 multiple 后可同时选择多项。方向键用于在按钮间移动焦点。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { ToggleGroup, ToggleGroupItem } from "@xizhi/design";
+import { ToggleGroup, ToggleGroupItem } from "@xizhidev/design";
 
 const alignments = [
   { value: 'left', label: '左对齐', className: 'text-left' },

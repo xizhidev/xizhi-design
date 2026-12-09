@@ -8,10 +8,10 @@
 
 **关键 API**　svg 可直接传入已有的内联 SVG 元素。frames 中每项用空格分隔归一化起点和终点，duration 和 staggerMs 以毫秒为单位，loop 控制循环。target 仅在当前画布内查找图形。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { AnimeSvgDraw } from "@xizhi/design";
+import { AnimeSvgDraw } from "@xizhidev/design";
 
 export function Example() {
   return (

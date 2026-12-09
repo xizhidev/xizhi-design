@@ -8,10 +8,10 @@
 
 **关键 API**　ActivityLogLine 支持 running、error、pending 状态，ActivityLogTitle 描述步骤。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { ActivityLog, ActivityLogLine, ActivityLogTitle } from "@xizhi/design";
+import { ActivityLog, ActivityLogLine, ActivityLogTitle } from "@xizhidev/design";
 
 export function Example() {
   return (

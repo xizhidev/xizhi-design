@@ -8,10 +8,10 @@
 
 **关键 API**　value 和 onValueChange 用于受控模式，defaultValue 设置初始颜色。屏幕取色需要浏览器支持，色板和输入仍可使用。可用 showEyeDropper={false} 隐藏独立的屏幕取色按钮。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { ColorPicker } from "@xizhi/design";
+import { ColorPicker } from "@xizhidev/design";
 
 export function Example() {
   return <ColorPicker label="品牌色" defaultValue="#2563eb" />;

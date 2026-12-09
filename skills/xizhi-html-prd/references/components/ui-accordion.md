@@ -8,10 +8,10 @@
 
 **关键 API**　多块内容使用 AccordionItem。单块内容使用 Accordion.Single、Accordion.SingleTrigger 和 Accordion.SingleContent。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@xizhi/design";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@xizhidev/design";
 
 export function Example() {
   return (

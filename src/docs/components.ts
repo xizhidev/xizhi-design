@@ -22,7 +22,7 @@ function component(
   title: string,
   description: string,
   api: string,
-  { imports, jsx, setup, packageName = '@xizhi/design' }: Example,
+  { imports, jsx, setup, packageName = '@xizhidev/design' }: Example,
   composition?: string,
 ): ComponentDoc {
   const react = setup ? "import { useState } from 'react';\n" : '';
@@ -56,18 +56,18 @@ export const components = {
       'initialOutput 在挂载时回放，切换会话时使用新的 React key。subscribeOutput 注册输出监听并返回清理函数，建议保持回调引用稳定。onData 接收原始输入，onResize 接收 cols 和 rows。容器需要明确高度，active 为 false 时暂停交互和尺寸同步。可传 theme 覆盖终端主题令牌。',
       {
         imports: ['TerminalView'],
-        packageName: '@xizhi/design/terminal',
+        packageName: '@xizhidev/design/terminal',
         jsx: '<div style={{ height: 240 }}><TerminalView aria-label="终端" initialOutput="Ready" /></div>',
       },
     );
-    return { ...doc, code: "import '@xizhi/design/terminal.css';\n" + doc.code };
+    return { ...doc, code: "import '@xizhidev/design/terminal.css';\n" + doc.code };
   })(),
 
   BlockNote: (() => {
-    const doc = component('ui-blocknote', '块编辑器', '以块结构编辑和预览文档，提供分组编辑工具栏、文档查找、大纲、缩放与全屏。入口加载组件库样式和 @xizhi/design/blocknote.css。',
+    const doc = component('ui-blocknote', '块编辑器', '以块结构编辑和预览文档，提供分组编辑工具栏、文档查找、大纲、缩放与全屏。入口加载组件库样式和 @xizhidev/design/blocknote.css。',
       '在客户端渲染。initialContent 用于初始化，切换文档时用不同的 React key。onChange 返回完整的 BlockNote 文档块；存储与权限由应用处理。readOnly 默认关闭；theme 可选 light 或 dark，省略时跟随根元素深色模式。通过 uploadFile 接收本地图片、视频、音频和文件，并返回可访问的地址。交互预览使用临时本地地址，刷新后不会保留文件。窄容器里的工具栏操作会收进「菜单」。查找逐处高亮命中文字，并区分当前匹配。全屏时正文和大纲可独立滚动。通过 menuItems 添加菜单操作，onSelect 接收当前文档块和编辑器实例，宽屏、窄屏和只读模式均可使用。交互预览的「导出 Markdown」演示了调用 editor.blocksToMarkdownLossy 后下载文件。拖动块左侧的手柄可调整顺序，块操作按钮可打开删除和颜色等选项。',
-      { imports: ['BlockNote'], packageName: '@xizhi/design/blocknote', jsx: '<BlockNote initialContent={[{ type: "paragraph", content: "开始编辑" }]} onChange={(blocks) => console.log(blocks)} />' })
-    return { ...doc, code: "import '@xizhi/design/blocknote.css';\n" + doc.code };
+      { imports: ['BlockNote'], packageName: '@xizhidev/design/blocknote', jsx: '<BlockNote initialContent={[{ type: "paragraph", content: "开始编辑" }]} onChange={(blocks) => console.log(blocks)} />' })
+    return { ...doc, code: "import '@xizhidev/design/blocknote.css';\n" + doc.code };
   })(),
 
   AiEmbeddedAppCard: component(
@@ -77,7 +77,7 @@ export const components = {
     'children 接收宿主渲染的内容。loading 显示加载状态，error 显示失败原因，fallback 提供原始工具结果。fullscreen 默认开启。MCP 资源加载、沙箱通信和会话草稿由宿主处理。',
     {
       imports: ['EmbeddedAppCard'],
-      packageName: '@xizhi/design/ai-elements',
+      packageName: '@xizhidev/design/ai-elements',
       jsx: '<EmbeddedAppCard heading="交互预览"><button type="button">确认选择</button></EmbeddedAppCard>',
     },
   ),

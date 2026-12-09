@@ -147,7 +147,7 @@ export const PackageUpload: Story = {
   parameters: {
     docs: {
       source: {
-        code: agentPackageUploadSource.replace('../src/index.js', '@xizhi/design'),
+        code: agentPackageUploadSource.replace('../src/index.js', '@xizhidev/design'),
       },
     },
   },
@@ -158,7 +158,7 @@ export const McpJson: Story = {
   render: () => <McpJsonDialogExample />,
   parameters: {
     docs: {
-      source: { code: mcpJsonSource.replace('../src/index.js', '@xizhi/design') },
+      source: { code: mcpJsonSource.replace('../src/index.js', '@xizhidev/design') },
     },
   },
 };
@@ -168,7 +168,7 @@ export const SkillDetail: Story = {
   render: () => <SkillDetailDialogExample />,
   parameters: {
     docs: {
-      source: { code: skillDetailSource.replace('../src/index.js', '@xizhi/design') },
+      source: { code: skillDetailSource.replace('../src/index.js', '@xizhidev/design') },
     },
   },
 };
@@ -178,7 +178,7 @@ export const McpTools: Story = {
   render: () => <McpToolsDialogExample />,
   parameters: {
     docs: {
-      source: { code: mcpToolsSource.replace('../src/index.js', '@xizhi/design') },
+      source: { code: mcpToolsSource.replace('../src/index.js', '@xizhidev/design') },
     },
   },
 };
@@ -188,7 +188,7 @@ export const McpManual: Story = {
   render: () => <McpManualDialogExample />,
   parameters: {
     docs: {
-      source: { code: mcpManualSource.replace('../src/index.js', '@xizhi/design') },
+      source: { code: mcpManualSource.replace('../src/index.js', '@xizhidev/design') },
     },
   },
 };

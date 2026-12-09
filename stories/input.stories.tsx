@@ -36,7 +36,7 @@ export const GradientSearch: Story = {
   name: '带图标的渐变搜索框',
   render: () => <GradientSearchExample />,
   parameters: { docs: {
-    source: { language: 'tsx', code: gradientSearchSource.replace('../src/components/input-group.js', '@xizhi/design') },
+    source: { language: 'tsx', code: gradientSearchSource.replace('../src/components/input-group.js', '@xizhidev/design') },
     description: { story: '默认主题下，默认显示浅灰底和灰色图标；悬停、按下或用键盘聚焦后显示青紫描边。输入内容后可清空，清空后焦点回到搜索框。' },
   } },
 };

@@ -8,10 +8,10 @@
 
 **关键 API**　使用 InputGroupInput 或 InputGroupTextarea 作为主控件。variant 可选 default 或 gradient，渐变适用于带图标的搜索框；悬停、按下、聚焦和错误状态通过外层边框反馈。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { InputGroup, InputGroupInput, InputGroupAddon } from "@xizhi/design";
+import { InputGroup, InputGroupInput, InputGroupAddon } from "@xizhidev/design";
 
 export function Example() {
   return (

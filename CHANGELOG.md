@@ -2,6 +2,8 @@
 
 ## 本次变更
 
+- chore: npm 发布包名统一为 `@xizhidev/design`，Storybook 使用 Vercel 静态构建。
+
 - chore: 补充仓库 AGENTS.md、组件实现与 HTML 原型 Skill、逐组件参考生成脚本和安装入口。
 
 - chore: Storybook 新增 Agent 接入和组件性能测试两页，提供公开组件入口、接入示例、本地复测流程及历史实测。

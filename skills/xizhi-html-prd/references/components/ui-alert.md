@@ -8,10 +8,10 @@
 
 **关键 API**　variant 可选 default（普通提示）、success（成功）、warning（警告）、info（信息）和 destructive（错误）。AlertTitle 和 AlertDescription 提供标题和正文。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Alert, AlertTitle, AlertDescription } from '@xizhi/design';
+import { Alert, AlertTitle, AlertDescription } from '@xizhidev/design';
 
 export function Example() {
   return (

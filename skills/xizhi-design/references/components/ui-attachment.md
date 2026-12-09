@@ -8,13 +8,13 @@
 
 **关键 API**　由应用设置 state 和上传百分比。用 AttachmentMedia 显示文件图标或缩略图，用 AttachmentProgress 显示进度。可预览的附件用 AttachmentTrigger 和 DialogTrigger 组合，点击卡片任意位置即可打开预览。已有会话代码可通过 MessageAttachments 将已发送文件映射为同一套附件组件。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import {
   Attachment, AttachmentContent, AttachmentDescription, AttachmentTitle,
   AttachmentTrigger, Dialog, DialogContent, DialogTitle, DialogTrigger,
-} from "@xizhi/design";
+} from "@xizhidev/design";
 
 export function Example({ imageUrl }: { imageUrl: string }) {
   return (

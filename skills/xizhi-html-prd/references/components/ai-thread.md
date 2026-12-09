@@ -8,11 +8,11 @@
 
 **关键 API**　放在 AssistantRuntimeProvider 内，由宿主管理会话状态、消息发送和流式返回。支持替换 userMessage、assistantMessage、empty 和 composer。header 放标题栏，beforeMessages 和 afterMessages 放历史加载、提醒或审批，beforeComposer 放队列，footer 放输入框下方说明。viewportProps 可传滚动锚点和引用，contentClassName 控制内容宽度，showScrollToBottom 可启用回到底部按钮。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { AssistantRuntimeProvider, useLocalRuntime } from '@assistant-ui/react';
-import { Thread } from '@xizhi/design/ai-elements';
+import { Thread } from '@xizhidev/design/ai-elements';
 
 const adapter = {
   async run() {
