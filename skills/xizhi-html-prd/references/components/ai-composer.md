@@ -8,11 +8,11 @@
 
 **关键 API**　用 AssistantRuntimeProvider 提供会话运行时。附件 adapter 或 addActions 启用加号菜单，听写 adapter 启用语音按钮。showAddButton 和 showVoiceButton 可分别设为 false 隐藏按钮。模型选择由 models、model 和 onModelChange 管理，位于语音和发送按钮左侧。MicrophoneDictationAdapter 使用麦克风录音，再点语音按钮会立即释放麦克风音轨，并调用宿主提供的 transcribe 生成草稿。Storybook 中文示例使用浏览器内的 Whisper，首次使用需要下载模型。宿主也可传入自己的听写 adapter。suggestions 提供 /、@、# 候选。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from "@assistant-ui/react";
-import { Composer, MarkdownText } from "@xizhi/design/ai-elements";
+import { Composer, MarkdownText } from "@xizhidev/design/ai-elements";
 
 const adapter = {
   async run() {

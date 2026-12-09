@@ -8,11 +8,11 @@
 
 **关键 API**　组件可单独折叠，默认收起。defaultOpen 指定初始状态，open 和 onOpenChange 用于外部控制。presentation 默认 card，也可用 inline 将工具组嵌入运行记录。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from "react";
-import { ToolGroup } from "@xizhi/design/ai-elements";
+import { ToolGroup } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   const [open, setOpen] = useState(true);

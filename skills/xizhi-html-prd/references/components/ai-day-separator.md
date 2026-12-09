@@ -8,10 +8,10 @@
 
 **关键 API**　day 设置日期标签，messages 可按日期分组展示消息。align 支持 left、center、right，默认 center。showLine 控制分割线，默认 true。两种渲染方式均支持这些布局参数。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { DaySeparator } from "@xizhi/design/ai-elements";
+import { DaySeparator } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   return (

@@ -8,11 +8,11 @@
 
 **关键 API**　value 使用 YYYY-MM-DD 格式，onValueChange 接收新值。可设置 placeholder、ariaLabel 和 disabled。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { DatePicker } from '@xizhi/design';
+import { DatePicker } from '@xizhidev/design';
 
 export function Example() {
   const [value, setValue] = useState('');

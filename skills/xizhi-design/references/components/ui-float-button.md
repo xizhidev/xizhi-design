@@ -8,11 +8,11 @@
 
 **关键 API**　默认固定在视口右下方。设置 draggable 可用鼠标或触摸拖动，拖动结束不会触发点击。position 设为 absolute 时，按钮定位在最近的定位容器内。只有图标时请传入 aria-label。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { MessageCircle } from "lucide-react";
-import { FloatButton } from "@xizhi/design";
+import { FloatButton } from "@xizhidev/design";
 
 export function Example({ openHelp }: { openHelp: () => void }) {
   return (

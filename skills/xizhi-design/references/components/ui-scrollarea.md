@@ -8,10 +8,10 @@
 
 **关键 API**　用 className 设置容器高度或宽度。需要横向滚动条时可使用 ScrollBar。消息列表使用 ScrollArea.MessageProvider 搭配 Messages、MessageViewport、MessageContent、MessageItem 和 MessageButton。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { ScrollArea } from '@xizhi/design';
+import { ScrollArea } from '@xizhidev/design';
 
 export function Example() {
   return (

@@ -8,11 +8,11 @@
 
 **关键 API**　使用原生表单事件或 onFormSubmit 处理提交，带 name 的输入可被收集。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useId, useState } from 'react';
-import { Form, Field, FieldLabel, FieldDescription, Input, Textarea, Button } from '@xizhi/design';
+import { Form, Field, FieldLabel, FieldDescription, Input, Textarea, Button } from '@xizhidev/design';
 
 export function Example() {
   const nameId = useId();

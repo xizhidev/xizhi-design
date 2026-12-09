@@ -8,10 +8,10 @@ import { Meta } from '@storybook/blocks';
 
 ## 准备组件库
 
-在业务项目根目录确认是否已安装 `@xizhi/design`。
+在业务项目根目录确认是否已安装 `@xizhidev/design`。
 
 ```sh
-npm ls @xizhi/design
+npm ls @xizhidev/design
 ```
 
 需要试用尚未发布的改动时，在组件库仓库内构建并生成本地包。
@@ -37,14 +37,14 @@ npm install /path/to/xizhi-design-0.1.0.tgz
 | [Button](./?path=/docs/ui-button--docs) 与 [Select](./?path=/docs/ui-select--docs) | 核对基础控件的用法、交互示例和参数。 |
 | [Thread](./?path=/docs/ai-thread--docs) 与 [Composer](./?path=/docs/ai-composer--docs) | 核对对话布局、输入框与宿主会话运行时的接入方式。 |
 
-应用入口加载一次 `@xizhi/design/styles.css`。基础组件从 `@xizhi/design` 导入。AI Element 从 `@xizhi/design/ai-elements` 导入。接入 Thread 或 Composer 时，使用应用已有的 `AssistantRuntimeProvider` 或按示例接入，消息状态和发送逻辑由应用提供。
+应用入口加载一次 `@xizhidev/design/styles.css`。基础组件从 `@xizhidev/design` 导入。AI Element 从 `@xizhidev/design/ai-elements` 导入。接入 Thread 或 Composer 时，使用应用已有的 `AssistantRuntimeProvider` 或按示例接入，消息状态和发送逻辑由应用提供。
 
 ## 项目使用约定
 
 可以把这段合并到业务项目的 `AGENTS.md`，并补充项目自己的主题、文档地址和验证命令。
 
 ```text
-优先复用 @xizhi/design 的公开组件和语义令牌。
+优先复用 @xizhidev/design 的公开组件和语义令牌。
 使用前核对对应 Storybook 页的导入、参数和交互示例。
 按项目现有主题检查正常、禁用、加载和错误状态，核对键盘焦点和操作。
 提交前运行项目已有的类型检查，并验证任务涉及的交互。
@@ -53,7 +53,7 @@ npm install /path/to/xizhi-design-0.1.0.tgz
 ## Prompt 示例
 
 ```text
-用 @xizhi/design 实现项目筛选面板。先查 Select 和 Button 的 Storybook
+用 @xizhidev/design 实现项目筛选面板。先查 Select 和 Button 的 Storybook
 示例，沿用项目当前主题。实现筛选、重置和键盘操作。完成后列出
 实际使用的组件、导入路径和已经验证的场景。
 ```
@@ -64,8 +64,8 @@ npm install /path/to/xizhi-design-0.1.0.tgz
 
 ```sh
 mkdir -p .agents/skills
-cp -R node_modules/@xizhi/design/skills/xizhi-design .agents/skills/
-cp -R node_modules/@xizhi/design/skills/xizhi-html-prd .agents/skills/
+cp -R node_modules/@xizhidev/design/skills/xizhi-design .agents/skills/
+cp -R node_modules/@xizhidev/design/skills/xizhi-html-prd .agents/skills/
 ```
 
 | Skill | 用途 | 文档 |

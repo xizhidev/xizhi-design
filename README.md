@@ -14,9 +14,9 @@ bun run storybook
 ## 使用
 
 ```tsx
-import { Button } from '@xizhi/design';
-import { StreamingText } from '@xizhi/design/ai-elements';
-import '@xizhi/design/styles.css';
+import { Button } from '@xizhidev/design';
+import { StreamingText } from '@xizhidev/design/ai-elements';
+import '@xizhidev/design/styles.css';
 ```
 
 可在应用根节点覆盖 `--background`、`--foreground`、`--primary` 等语义变量。

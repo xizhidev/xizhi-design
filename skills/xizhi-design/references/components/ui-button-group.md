@@ -8,10 +8,10 @@
 
 **关键 API**　通过 orientation 选择横向或纵向排列。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { ButtonGroup, Button } from "@xizhi/design";
+import { ButtonGroup, Button } from "@xizhidev/design";
 
 export function Example() {
   return (

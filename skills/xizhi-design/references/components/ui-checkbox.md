@@ -8,10 +8,10 @@
 
 **关键 API**　支持 checked、defaultChecked 和 onCheckedChange。请提供标签。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Checkbox } from "@xizhi/design";
+import { Checkbox } from "@xizhidev/design";
 
 export function Example() {
   return (

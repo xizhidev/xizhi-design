@@ -8,11 +8,11 @@
 
 **关键 API**　accept 接受逗号分隔的扩展名或 MIME 类型，multiple 开启多选，disabled 禁用。files 由调用方管理，onFilesChange 在选择或移除时返回新的文件列表。组件会在选入时检查文件类型，服务端上传与内容校验由应用处理。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from 'react';
-import { Upload } from '@xizhi/design';
+import { Upload } from '@xizhidev/design';
 
 export function Example() {
   const [files, setFiles] = useState<File[]>([]);

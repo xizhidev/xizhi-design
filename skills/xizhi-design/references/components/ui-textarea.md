@@ -8,10 +8,10 @@
 
 **关键 API**　接受原生 textarea 属性，例如 rows、value、onChange。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Textarea } from '@xizhi/design';
+import { Textarea } from '@xizhidev/design';
 
 export function Example() {
   return <Textarea aria-label="描述" rows={4} />;

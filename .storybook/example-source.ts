@@ -5,7 +5,7 @@ import ts from 'typescript';
 import type { Plugin } from 'vite';
 
 const moduleId = 'virtual:xizhi-example-source';
-const styles = '@xizhi/design/styles.css';
+const styles = '@xizhidev/design/styles.css';
 const printer = ts.createPrinter();
 
 function unwrap(node: ts.Expression | undefined): ts.Expression | undefined {
@@ -25,12 +25,12 @@ function property(node: ts.Expression | undefined, name: string) {
 function packagePath(path: string) {
   const source = path.match(/(?:^|\/)src\/(.+?)(?:\.js)?$/)?.[1];
   if (!path.startsWith('.') || !source) return path;
-  if (source === 'ai-elements/index') return '@xizhi/design/ai-elements';
-  if (source === 'components/terminal-view') return '@xizhi/design/terminal';
-  if (source === 'components/message-scroller') return '@xizhi/design/message-scroller';
-  if (source === 'components/questionnaire') return '@xizhi/design/questionnaire';
-  if (source.endsWith('.css')) return '@xizhi/design/' + source;
-  return '@xizhi/design';
+  if (source === 'ai-elements/index') return '@xizhidev/design/ai-elements';
+  if (source === 'components/terminal-view') return '@xizhidev/design/terminal';
+  if (source === 'components/message-scroller') return '@xizhidev/design/message-scroller';
+  if (source === 'components/questionnaire') return '@xizhidev/design/questionnaire';
+  if (source.endsWith('.css')) return '@xizhidev/design/' + source;
+  return '@xizhidev/design';
 }
 
 function collectDependencies(checker: ts.TypeChecker, roots: ts.Node[], watch: (file: string) => void) {

@@ -8,7 +8,7 @@
 
 **关键 API**　将 Sidebar 放在 SidebarProvider 内，SidebarTrigger 用于切换。在 SidebarMenuItem 内把 SidebarMenuBadge 放在按钮旁，variant 可设为 dot、count 或 loading，图标折叠态也会显示。loading 可用于标记正在生成的会话。通过按钮的 aria-label 提供新动态或未读数量。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { Folder, LayoutDashboard, Settings } from 'lucide-react';
@@ -16,7 +16,7 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
   SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarProvider,
-} from "@xizhi/design";
+} from "@xizhidev/design";
 
 const sections = [
   { label: '工作台', Icon: LayoutDashboard, active: true },

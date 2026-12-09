@@ -8,10 +8,10 @@
 
 **关键 API**　使用 MenuLink 渲染直达链接，并通过 active 标记当前页。使用 MenuTrigger 和 MenuContent 展开分组链接。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Menu, MenuList, MenuItem, MenuLink } from "@xizhi/design";
+import { Menu, MenuList, MenuItem, MenuLink } from "@xizhidev/design";
 
 export function Example() {
   return (

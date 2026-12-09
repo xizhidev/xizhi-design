@@ -8,10 +8,10 @@
 
 **关键 API**　在 Composer 上方显示可折叠队列，悬停或键盘聚焦时显示操作。宿主通过 running 和 queued 提供状态，onSendNow 请求立即发送，onPrioritize 调整下一条的顺序，onEdit 可切换到 Composer 编辑，onCancel 移除待发送项。回调收到消息 ID，发送与编辑策略由宿主处理。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { MessageQueue } from "@xizhi/design/ai-elements";
+import { MessageQueue } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   return (

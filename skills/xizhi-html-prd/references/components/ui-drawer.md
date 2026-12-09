@@ -8,10 +8,10 @@
 
 **关键 API**　组合 DrawerTrigger、DrawerContent、DrawerTitle 和 DrawerClose。使用 Drawer.Side 及 SideTrigger、SideContent 等子组件显示侧边面板。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Drawer, DrawerTrigger, Button, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerClose } from "@xizhi/design";
+import { Drawer, DrawerTrigger, Button, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerClose } from "@xizhidev/design";
 
 export function Example() {
   return (

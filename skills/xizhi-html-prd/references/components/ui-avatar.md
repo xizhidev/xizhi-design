@@ -8,10 +8,10 @@
 
 **关键 API**　AvatarImage 接受 src 和 alt。AvatarFallback 在图片不可用时展示，AvatarGroup 可组合多个头像。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Avatar, AvatarFallback } from '@xizhi/design';
+import { Avatar, AvatarFallback } from '@xizhidev/design';
 
 export function Example() {
   return <Avatar><AvatarFallback>李</AvatarFallback></Avatar>;

@@ -8,10 +8,10 @@
 
 **关键 API**　通过 PopoverTrigger 关联触发器，在 PopoverContent 中放置内容。 悬停预览使用 Popover.Hover 系列。简短说明使用 Popover.Tooltip、TooltipTrigger 和 TooltipContent，并在外层挂载 Popover.TooltipProvider。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Button, Popover, PopoverTrigger, PopoverContent } from '@xizhi/design';
+import { Button, Popover, PopoverTrigger, PopoverContent } from '@xizhidev/design';
 
 export function Example() {
   return (

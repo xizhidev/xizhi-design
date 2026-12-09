@@ -8,11 +8,11 @@
 
 **关键 API**　value 和 onValueChange 用于受控选择，也可通过 defaultValue 设置初始模型。模型可通过 provider 分组，通过 efforts 提供推理强度。icon 可传入图标组件或品牌标识。variant 支持 outline、ghost、muted，输入栏示例使用 ghost。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
 import { useState } from "react";
-import { ModelSelector } from "@xizhi/design/ai-elements";
+import { ModelSelector } from "@xizhidev/design/ai-elements";
 
 const models = [
   { id: "quick", name: "快速模式", icon: <img src="https://www.local-model.cn/images/ririxinlogo.png" alt="" /> },

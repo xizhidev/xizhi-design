@@ -8,10 +8,10 @@
 
 **关键 API**　支持 checked、onCheckedChange 和 disabled。variant="gradient" 仅在开启时使用渐变轨道。请通过标签或 aria-label 命名。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { Switch } from '@xizhi/design';
+import { Switch } from '@xizhidev/design';
 
 export function Example() {
   return <Switch defaultChecked aria-label="启用通知" />;

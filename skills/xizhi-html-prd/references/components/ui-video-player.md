@@ -8,10 +8,10 @@
 
 **关键 API**　可传入 src、poster 或通过 source 提供多格式资源。可使用 track 提供字幕。
 
-先在宿主加载 `@xizhi/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
+先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
 ```tsx
-import { VideoPlayer } from "@xizhi/design";
+import { VideoPlayer } from "@xizhidev/design";
 
 export function Example() {
   return <VideoPlayer src="/demo.mp4" aria-label="产品演示" />;

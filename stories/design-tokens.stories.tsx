@@ -159,7 +159,7 @@ function CustomBrandTheme() {
     const selector = theme === 'dark' ? `.dark[data-xizhi-brand="${brand}"]` : `[data-xizhi-brand="${brand}"]:not(.dark)`;
     return [`${selector} {\n${entries.map(([key, value]) => `  ${key}: ${value};`).join('\n')}\n}\n`];
   }).join('\n');
-  const markdown = `# ${brand}\n\n先导入 @xizhi/design/styles.css，再导入 ${brand}.css。给根元素设置 data-xizhi-brand="${brand}"，深色模式同时添加 dark 类。\n\n\`\`\`css\n${css}\`\`\`\n`;
+  const markdown = `# ${brand}\n\n先导入 @xizhidev/design/styles.css，再导入 ${brand}.css。给根元素设置 data-xizhi-brand="${brand}"，深色模式同时添加 dark 类。\n\n\`\`\`css\n${css}\`\`\`\n`;
   const canExport = validBrand && !hasInvalid && css.length > 0;
 
   function editToken(name: string, value: string) {
