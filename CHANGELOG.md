@@ -1,6 +1,10 @@
 # 更新日志
 
-## 本次变更
+## 未发布
+
+- 文档：补充 npm 安装、样式导入、Storybook 入口和版本记录约定。
+
+## 0.1.0
 
 - chore: npm 发布包名统一为 `@xizhidev/design`，Storybook 使用 Vercel 静态构建。
 
