@@ -6,11 +6,26 @@ import { Meta } from '@storybook/blocks';
 
 React 基础组件、AI Element 和动效组件库。左侧可查看各组件的交互预览、基础用法和 API。
 
+## 安装
+
+在 React 18 或 19 项目的根目录运行：
+
+```bash
+npm install @xizhidev/design
+```
+
+## 导入样式
+
+在应用入口文件（例如 Vite 的 `src/main.tsx`）导入一次全局样式：
+
+```tsx
+import '@xizhidev/design/styles.css';
+```
+
 ## 使用组件
 
 ```tsx
 import { Button } from '@xizhidev/design';
-import '@xizhidev/design/styles.css';
 
 export function SaveButton() {
   return <Button>保存</Button>;
