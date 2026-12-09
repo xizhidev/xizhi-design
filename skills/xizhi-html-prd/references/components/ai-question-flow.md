@@ -4,9 +4,9 @@
 
 [返回组件索引](../components.md)
 
-分步收集用户的选项。
+分步收集预设选项和自由文本。
 
-**关键 API**　预览演示逐步更新数据或状态，点击「重新播放」可重新观察。实际应用由宿主传入增量结果。
+**关键 API**　对需要自由文本的题设置 customOption。onComplete(answers, customAnswers) 的两个对象都按题目 ID 索引。返回上一步会恢复已确认的文本。使用 defaultCustomAnswers 初始化，使用 choiceCustomAnswers 恢复已提交回执。
 
 先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
@@ -15,7 +15,10 @@ import { QuestionFlow } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   return (
-    <QuestionFlow questions={[{ id: "format", prompt: "你希望如何查看结果？", options: [{ id: "short", label: "摘要" }, { id: "full", label: "完整报告" }] }]} />
+    <QuestionFlow
+      steps={[{ id: "format", question: "如何查看结果？", options: [{ id: "summary", label: "摘要" }], customOption: {} }]}
+      onComplete={(answers, customAnswers) => console.log({ answers, customAnswers })}
+    />
   );
 }
 ```

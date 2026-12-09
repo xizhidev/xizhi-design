@@ -1,9 +1,10 @@
 import { transcribeChinese } from "./support/whisper-dictation.js";
+import { WorkComposerExample } from "./support/work-composer-example.js";
 import { WorkConversationExample } from "./support/work-conversation-example.js";
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { AssistantRuntimeProvider, MessagePrimitive, SimpleTextAttachmentAdapter, ThreadPrimitive, useLocalRuntime, type DictationAdapter } from "@assistant-ui/react";
-import { Composer, MicrophoneDictationAdapter, MarkdownText, Thread, type ComposerProps } from "../../src/ai-elements/index.js";
+import { Composer, MicrophoneDictationAdapter, MarkdownText, type ComposerProps } from "../../src/ai-elements/index.js";
 
 const adapter = {
   async *run({ abortSignal }: { abortSignal: AbortSignal }) {
@@ -52,27 +53,6 @@ function Example() {
         <ModelComposer placeholder="输入消息，试试 /、@、#" />
       <ThreadPrimitive.Messages components={{ Message: Response }} />
       </div>
-    </AssistantRuntimeProvider>
-  );
-}
-
-function WorkResponse() {
-  return (
-    <MessagePrimitive.Root data-role="assistant">
-      <Response />
-    </MessagePrimitive.Root>
-  );
-}
-
-function WorkComposerExample() {
-  const runtime = useLocalRuntime(adapter, { adapters });
-  return (
-    <AssistantRuntimeProvider runtime={runtime}>
-      <Thread
-        className="h-80"
-        assistantMessage={WorkResponse}
-        composer={<ModelComposer placeholder="描述你的任务，或输入 /、@、#" />}
-      />
     </AssistantRuntimeProvider>
   );
 }

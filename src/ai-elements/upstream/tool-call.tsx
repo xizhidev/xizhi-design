@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, ChevronRightIcon, XIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, LoaderCircleIcon, XIcon } from "lucide-react";
 import { cn } from "../../lib/cn.js";
 import {
   CollapsibleRoot as Collapsible,
@@ -22,6 +22,8 @@ export interface ToolCallProps {
   request: string;
   result: string;
   running: boolean;
+  /** Formatted time supplied by the caller while the tool runs. */
+  elapsedLabel?: string | undefined;
   failed?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -35,6 +37,7 @@ export function ToolCall({
   request,
   result,
   running,
+  elapsedLabel,
   failed = false,
   open,
   onOpenChange,
@@ -69,17 +72,24 @@ export function ToolCall({
         >
           {query}
         </span>
-        <span className="ms-auto flex w-4 shrink-0 items-center justify-end">
-          {running ? null : failed ? (
-            <XIcon
-              role="img"
-              aria-label="Failed"
-              className="fade-in zoom-in-90 animate-in size-3.5 text-red-500 duration-200"
-            />
-          ) : (
-            <CheckIcon className="fade-in zoom-in-90 animate-in size-3.5 text-[color:var(--ai-element-success-foreground)] duration-200" />
-          )}
-        </span>
+        {running && elapsedLabel !== undefined ? (
+          <span className={cn(mono, "ms-auto flex shrink-0 items-center gap-1.5 tabular-nums")}>
+            <LoaderCircleIcon aria-hidden data-slot="tool-running-spinner" className="size-3.5 animate-spin motion-reduce:animate-none" />
+            {elapsedLabel}
+          </span>
+        ) : (
+          <span className="ms-auto flex w-4 shrink-0 items-center justify-end">
+            {running ? null : failed ? (
+              <XIcon
+                role="img"
+                aria-label="Failed"
+                className="fade-in zoom-in-90 animate-in size-3.5 text-red-500 duration-200"
+              />
+            ) : (
+              <CheckIcon className="fade-in zoom-in-90 animate-in size-3.5 text-[color:var(--ai-element-success-foreground)] duration-200" />
+            )}
+          </span>
+        )}
       </CollapsibleTrigger>
       <CollapsibleContent className={cn(collapsePanel, "outline-none")}>
         <div className={cn(field, "mt-2 overflow-hidden rounded-2xl text-xs")}>

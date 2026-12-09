@@ -1,7 +1,8 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import { useEffect, useRef, type ComponentProps } from "react";
 import type { LucideIcon } from "lucide-react";
+import { Popover } from "@base-ui/react/popover";
 import { cn } from "../lib/cn.js";
 
 // assistant-ui Elements, MIT. See adjacent LICENSE.
@@ -24,6 +25,7 @@ function ComposerMenuItem({
       type="button"
       data-slot="composer-menu-item"
       data-active={active || undefined}
+      aria-current={active || undefined}
       className={cn(
         "flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] transition-colors",
         active ? field : "hover:bg-foreground/[0.04]",
@@ -58,20 +60,66 @@ export function ComposerCommandItem({
   );
 }
 
-export function SlashCommands({
-  commands, activeName, onSelect,
-}: {
+export interface SlashCommandsProps {
   commands: readonly ComposerCommand[];
   activeName?: string;
   onSelect: (name: string) => void;
-}) {
+  popover?: {
+    anchor: NonNullable<Popover.Positioner.Props["anchor"]>;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    collisionBoundary?: Popover.Positioner.Props["collisionBoundary"];
+  };
+}
+
+export function SlashCommands({ commands, activeName, onSelect, popover }: SlashCommandsProps) {
+  const popupRef = useRef<HTMLDivElement>(null);
+  const popupOpen = popover?.open;
+  useEffect(() => {
+    const popup = popupRef.current;
+    const active = popup?.querySelector('[data-active="true"]');
+    if (!popupOpen || !popup || !active) return;
+    const viewport = popup.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.top < viewport.top) popup.scrollTop -= viewport.top - item.top;
+    else if (item.bottom > viewport.bottom) popup.scrollTop += item.bottom - viewport.bottom;
+  }, [activeName, popupOpen]);
+
   if (!commands.length) return null;
 
-  return (
+  const list = (
     <div role="group" aria-label="斜杠命令" className="grid gap-1 rounded-xl border border-border bg-popover p-2">
       {commands.map((command) => (
-        <ComposerCommandItem key={command.name} command={command} active={command.name === activeName} onClick={() => onSelect(command.name)} />
+        <ComposerCommandItem key={command.name} command={command} active={command.name === activeName} onPointerDown={popover ? (event) => event.preventDefault() : undefined} onClick={() => onSelect(command.name)} />
       ))}
     </div>
+  );
+  if (!popover) return list;
+
+  return (
+    <Popover.Root open={popover.open} onOpenChange={popover.onOpenChange}>
+      <Popover.Portal>
+        <Popover.Positioner
+          anchor={popover.anchor}
+          collisionBoundary={popover.collisionBoundary}
+          side="top"
+          align="start"
+          sideOffset={8}
+          collisionPadding={8}
+          collisionAvoidance={{ side: "flip", align: "shift", fallbackAxisSide: "none" }}
+          className="isolate z-50"
+        >
+          <Popover.Popup
+            ref={popupRef}
+            aria-label="技能命令"
+            initialFocus={false}
+            finalFocus={false}
+            className="max-h-[min(15rem,var(--available-height))] w-(--anchor-width) max-w-(--available-width) overflow-auto overscroll-contain rounded-xl shadow-md"
+          >
+            {list}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

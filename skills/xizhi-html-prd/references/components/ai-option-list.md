@@ -4,9 +4,9 @@
 
 [返回组件索引](../components.md)
 
-在对话中展示可选操作。
+在对话中展示可选操作，也可收集自由文本回答。
 
-**关键 API**　预览演示逐步更新数据或状态，点击「重新播放」可重新观察。实际应用由宿主传入增量结果。
+**关键 API**　传入 customOption 启用自由文本。onConfirm(ids, customText) 分别返回选项 ID 和去掉首尾空白的文本。多选中，非空文本占一个名额。通过 defaultCustomText 初始化输入，通过 choice 和 choiceCustomText 渲染已提交回执。
 
 先在宿主加载 `@xizhidev/design/styles.css` 和所选主题。用已安装版本的导出与类型确认示例，并按业务接入数据、回调和运行时。
 
@@ -15,7 +15,11 @@ import { OptionList } from "@xizhidev/design/ai-elements";
 
 export function Example() {
   return (
-    <OptionList title="输出格式" options={[{ id: "summary", label: "摘要" }, { id: "report", label: "完整报告" }]} />
+    <OptionList
+      options={[{ id: "report", label: "报告" }]}
+      customOption={{ placeholder: "例如 CSV 文件" }}
+      onConfirm={(ids, customText) => console.log({ ids, customText })}
+    />
   );
 }
 ```

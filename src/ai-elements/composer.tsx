@@ -6,6 +6,7 @@ import { useId, useRef, useState, type ReactNode } from 'react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../components/dropdown-menu.js';
 import { Button } from '../components/button.js';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/select.js';
+import { SlashCommands, type SlashCommandsProps } from './composer-command-item.js';
 import { ComposerBar, ComposerSend, ComposerToolbar, ComposerVoiceButton } from './upstream/composer.js';
 
 export type ComposerTrigger = '/' | '@' | '#';
@@ -32,6 +33,11 @@ export interface ComposerProps {
   onModelChange?: (value: string) => void;
   suggestions?: Partial<Record<ComposerTrigger, readonly ComposerSuggestion[]>>;
   onSuggestionSelect?: (trigger: ComposerTrigger, suggestion: ComposerSuggestion) => void;
+  slashCommands?: {
+    commands: SlashCommandsProps['commands'];
+    collisionBoundary?: NonNullable<SlashCommandsProps['popover']>['collisionBoundary'];
+    onSelect?: (name: string) => void;
+  };
 }
 
 function dictationErrorMessage(code?: string) {
@@ -63,7 +69,7 @@ function AttachmentChip() {
 /** 由宿主的会话运行时管理草稿、附件、听写和消息发送。 */
 export function Composer({
   placeholder = '输入消息', disabled, running, tools, addActions, showAddButton = true, showVoiceButton = true,
-  className, models, model, onModelChange, suggestions, onSuggestionSelect,
+  className, models, model, onModelChange, suggestions, onSuggestionSelect, slashCommands,
 }: ComposerProps) {
   const aui = useAui();
   const isRunning = useAuiState((state) => state.thread.isRunning);
@@ -87,8 +93,12 @@ export function Composer({
   const match = /(?:^|\s)([\/@#])([^\s/@#]*)$/.exec(text.slice(0, cursor));
   const trigger = match?.[1] as ComposerTrigger | undefined;
   const query = match?.[2]?.toLocaleLowerCase() ?? '';
-  const matches = trigger ? (suggestions?.[trigger] ?? []).filter(({ label }) => label.toLocaleLowerCase().includes(query)) : [];
-  const showMatches = focused && !disabled && !dismissed && matches.length > 0;
+  const slash = trigger === '/' ? slashCommands : undefined;
+  const commands = slash?.commands.filter(({ name }) => name.toLocaleLowerCase().startsWith(query)) ?? [];
+  const matches: readonly ComposerSuggestion[] = slash
+    ? commands.map(({ name }) => ({ id: name, label: name }))
+    : trigger ? (suggestions?.[trigger] ?? []).filter(({ label }) => label.toLocaleLowerCase().includes(query)) : [];
+  const showMatches = (slash || focused) && !disabled && !dismissed && matches.length > 0;
   const active = Math.min(highlight, matches.length - 1);
   const stopping = !!dictation && stopRequested;
   const voiceLabel = stopping ? '正在停止语音输入' : dictation ? '停止语音输入' : '语音输入';
@@ -124,7 +134,8 @@ export function Composer({
       input.current?.focus();
       input.current?.setSelectionRange(start + replacement.length, start + replacement.length);
     });
-    onSuggestionSelect?.(trigger, option);
+    if (slash) slash.onSelect?.(option.id);
+    else onSuggestionSelect?.(trigger, option);
   }
 
   return (
@@ -139,8 +150,11 @@ export function Composer({
           <ComposerPrimitive.Input ref={input} data-slot="composer-input" aria-label={placeholder}
             placeholder={placeholder} disabled={disabled}
             aria-autocomplete={suggestions ? 'list' : undefined}
-            aria-controls={showMatches ? listId : undefined}
-            aria-activedescendant={showMatches ? `${listId}-${active}` : undefined}
+            aria-haspopup={slash ? 'dialog' : undefined}
+            aria-expanded={slash ? showMatches : undefined}
+            cancelOnEscape={!showMatches}
+            aria-controls={showMatches && !slash ? listId : undefined}
+            aria-activedescendant={showMatches && !slash ? `${listId}-${active}` : undefined}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             onSelect={(event) => setCursor(event.currentTarget.selectionStart)}
@@ -150,7 +164,7 @@ export function Composer({
               setDismissed(false);
             }}
             onKeyDownCapture={(event) => {
-              if (!showMatches || event.nativeEvent.isComposing) return;
+              if (!showMatches || event.nativeEvent.isComposing || event.keyCode === 229) return;
               if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 event.preventDefault();
                 setHighlight((active + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length);
@@ -165,7 +179,20 @@ export function Composer({
               }
             }}
             className="max-h-40 min-h-10 w-full resize-none border-0 bg-transparent px-2 py-1 text-sm shadow-none outline-none" />
-          {showMatches && (
+          {showMatches && slash && (
+            <SlashCommands
+              commands={commands}
+              activeName={matches[active].id}
+              onSelect={(name) => insert({ id: name, label: name })}
+              popover={{
+                anchor: input,
+                open: true,
+                onOpenChange: (open) => { if (!open) setDismissed(true); },
+                collisionBoundary: slash.collisionBoundary,
+              }}
+            />
+          )}
+          {showMatches && !slash && (
             <div id={listId} role="listbox" aria-label="输入建议"
               className="absolute inset-x-0 bottom-full z-20 mb-2 grid max-h-52 gap-px overflow-auto rounded-lg border border-border bg-popover p-1 shadow-md">
               {matches.map((option, index) => (
