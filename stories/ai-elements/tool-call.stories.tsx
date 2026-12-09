@@ -1,3 +1,4 @@
+import { within } from "@testing-library/react";
 import { WorkConversationExample } from "./support/work-conversation-example.js";
 import { StreamPreview } from "./support/stream-preview.js";
 import type { Meta, StoryObj } from "@storybook/react";
@@ -23,11 +24,43 @@ export default {
 
 export const Preview: StoryObj = { name: "交互预览", render: Example };
 
+function RunningTool() {
+  const [seconds, setSeconds] = useState(1);
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="grid justify-items-start gap-2">
+      <ToolCall label="读取完成" activeLabel="正在读取" query="会议记录" elapsedLabel={`已运行 ${seconds} 秒`} request="读取会议记录" result="" running open={open} onOpenChange={setOpen} />
+      <button type="button" className="rounded-md border border-border px-2 py-1 text-sm" onClick={() => setSeconds((value) => value + 1)}>推进一秒</button>
+    </div>
+  );
+}
+
 export const WorkExample: StoryObj = {
   name: "Work 对话示例",
   render: () => (
-    <WorkConversationExample scenario="tool-call">
-      <Example />
+    <WorkConversationExample scenario="tool-call" executionOpen>
+      <RunningTool />
     </WorkConversationExample>
   ),
+};
+
+export const RunningUpdate: StoryObj = {
+  name: "回归：运行数据更新时动画连续",
+  tags: ["!dev", "test-only"],
+  render: RunningTool,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const spinner = canvasElement.querySelector('[data-slot="tool-running-spinner"]');
+    if (!spinner) throw new Error("应显示运行圆环");
+    const [animation] = spinner.getAnimations();
+    if (!animation && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      throw new Error("运行圆环应有动画");
+    }
+    canvas.getByRole("button", { name: "推进一秒" }).click();
+    await canvas.findByText("已运行 2 秒");
+    if (canvasElement.querySelector('[data-slot="tool-running-spinner"]') !== spinner ||
+        spinner.getAnimations()[0] !== animation) {
+      throw new Error("更新运行时长应保留运行圆环及其动画实例");
+    }
+  },
 };

@@ -101,7 +101,7 @@ export function ComponentDocs() {
   const caseStories = story.componentId === 'ai-generative-ui'
     ? otherStories.filter(({ id }) => id.startsWith('ai-generative-ui--case-'))
     : [];
-  const examples = otherStories.filter((example) => !example.id.endsWith('--work-example') && !caseStories.includes(example));
+  const examples = otherStories.filter((example) => !example.id.endsWith('--work-example') && !caseStories.includes(example) && !example.moduleExport.tags?.includes('test-only'));
 
   if (!doc) return <><Title /><Description /><Primary /><Controls /><Stories /></>;
 

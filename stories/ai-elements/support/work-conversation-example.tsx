@@ -5,7 +5,6 @@ import "./work-conversation-example.css";
 
 const placement = {
   actions: "回复下方",
-  commands: "输入框上方",
   composer: "会话底部",
   error: "用户消息下方",
   execution: "执行过程",
@@ -18,10 +17,10 @@ const placement = {
   user: "用户消息",
 };
 
-function ComposerContext({ tools, draft }: { tools?: ReactNode; draft?: string }) {
+function ComposerContext({ tools }: { tools?: ReactNode }) {
   return (
     <div className="work-example-composer">
-      <div className={draft ? undefined : "work-example-placeholder"}>{draft ?? "描述你的任务。"}</div>
+      <div className="work-example-placeholder">描述你的任务。</div>
       <div className="work-example-toolbar">
         <span className="work-example-add" aria-hidden="true"><Plus size={17} /></span>
         <div className="work-example-model">
@@ -33,12 +32,13 @@ function ComposerContext({ tools, draft }: { tools?: ReactNode; draft?: string }
   );
 }
 
-export function WorkConversationExample({ scenario, children, userPrompt, previousMessages, composer, executionDuration = "用时 1 分 34 秒" }: {
+export function WorkConversationExample({ scenario, children, userPrompt, previousMessages, composer, executionDuration = "用时 1 分 34 秒", executionOpen }: {
   scenario: WorkScenarioName;
   userPrompt?: string;
   previousMessages?: ReactNode;
   composer?: ReactNode;
   executionDuration?: string;
+  executionOpen?: boolean;
   children: ReactNode;
 }) {
   const { slot, prompt = "", description } = workScenarios[scenario];
@@ -77,7 +77,7 @@ export function WorkConversationExample({ scenario, children, userPrompt, previo
               </>
             )}
             {slot === "execution" && (
-              <details className="work-example-execution">
+              <details className="work-example-execution" open={executionOpen}>
                 <summary>
                   <span>{executionDuration}</span>
                   <ChevronRight size={14} aria-hidden="true" />
@@ -93,11 +93,11 @@ export function WorkConversationExample({ scenario, children, userPrompt, previo
                 {children}
               </div>
             )}
-            {(slot === "toolbar" || slot === "commands") && <div>准备好后，可以在下方继续提问。</div>}
+            {slot === "toolbar" && <div>准备好后，可以在下方继续提问。</div>}
           </div>
           <div className="work-example-footer">
-            {(slot === "queue" || slot === "commands") && <div>{children}</div>}
-            {composer ?? <ComposerContext tools={slot === "toolbar" ? children : undefined} draft={slot === "commands" ? "/" : undefined} />}
+            {slot === "queue" && <div>{children}</div>}
+            {composer ?? <ComposerContext tools={slot === "toolbar" ? children : undefined} />}
           </div>
         </>
       )}

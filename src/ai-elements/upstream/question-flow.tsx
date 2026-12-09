@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect.js";
 import { cn } from "../../lib/cn.js";
-import { OptionList, type OptionListOption } from "./option-list.js";
+import { OptionList, type OptionListCustomOption, type OptionListOption } from "./option-list.js";
 import { ghostButton, mono } from "../surfaces.js";
 import { useReceiptFocus } from "./receipt-focus.js";
 
@@ -21,6 +21,7 @@ export interface QuestionFlowStep {
   selectionMode?: "single" | "multiple" | undefined;
   minSelections?: number | undefined;
   maxSelections?: number | undefined;
+  customOption?: OptionListCustomOption | undefined;
 }
 
 export interface QuestionFlowProps extends Omit<
@@ -29,9 +30,11 @@ export interface QuestionFlowProps extends Omit<
 > {
   steps: readonly QuestionFlowStep[];
   defaultValue?: Readonly<Record<string, readonly string[]>> | undefined;
-  onStepAnswer?: (id: string, choices: readonly string[]) => void;
+  defaultCustomAnswers?: Readonly<Record<string, string>> | undefined;
+  choiceCustomAnswers?: Readonly<Record<string, string>> | undefined;
+  onStepAnswer?: (id: string, choices: readonly string[], customText?: string) => void;
   onComplete?:
-    | ((answers: Record<string, string[]>) => void | Promise<void>)
+    | ((answers: Record<string, string[]>, customAnswers: Record<string, string>) => void | Promise<void>)
     | undefined;
   completeLabel?: string | undefined;
   choice?: Readonly<Record<string, readonly string[]>> | undefined;
@@ -40,6 +43,8 @@ export interface QuestionFlowProps extends Omit<
 export function QuestionFlow({
   steps,
   defaultValue,
+  defaultCustomAnswers,
+  choiceCustomAnswers,
   onComplete,
   onStepAnswer,
   completeLabel = "提交",
@@ -58,6 +63,8 @@ export function QuestionFlow({
   const [confirmedAnswers, setConfirmedAnswers] = useState<
     Record<string, string[]> | undefined
   >();
+  const [customAnswers, setCustomAnswers] = useState(() => ({ ...defaultCustomAnswers }));
+  const [confirmedCustomAnswers, setConfirmedCustomAnswers] = useState<Record<string, string>>();
   const [isCompleting, setIsCompleting] = useState(false);
   const questionPrefix = useId();
   const optionListRef = useRef<HTMLDivElement>(null);
@@ -93,7 +100,9 @@ export function QuestionFlow({
     className,
   );
 
-  const completedChoice = choice ?? confirmedAnswers;
+  const controlledReceipt = choice !== undefined || choiceCustomAnswers !== undefined;
+  const completedChoice = controlledReceipt ? choice ?? {} : confirmedAnswers;
+  const completedText = controlledReceipt ? choiceCustomAnswers : confirmedCustomAnswers;
 
   if (completedChoice !== undefined) {
     return (
@@ -108,9 +117,10 @@ export function QuestionFlow({
       >
         {steps.flatMap((step) => {
           const selected = completedChoice[step.id];
-          if (!selected?.length) return [];
+          const text = completedText?.[step.id];
+          if (!selected?.length && !text) return [];
           const labels = step.options
-            .filter((option) => selected.includes(option.id))
+            .filter((option) => selected?.includes(option.id))
             .map((option) => option.label)
             .join(", ");
           return (
@@ -118,9 +128,8 @@ export function QuestionFlow({
               <span className="text-muted-foreground text-xs leading-4">
                 {step.question}
               </span>
-              <span className="text-foreground/80 text-[13.5px] leading-5 break-words">
-                {labels}
-              </span>
+              {labels ? <span className="text-foreground/80 text-[13.5px] leading-5 break-words">{labels}</span> : null}
+              {text ? <span className="text-foreground/80 text-[13.5px] leading-5 whitespace-pre-wrap break-words">{text}</span> : null}
             </div>
           );
         })}
@@ -182,11 +191,15 @@ export function QuestionFlow({
   const currentAnswer = answers[currentStep.id];
   const finalStep = currentIndex === steps.length - 1;
 
-  const confirm = (ids: string[]) => {
-    onStepAnswer?.(currentStep.id, ids);
+  const confirm = (ids: string[], customText?: string) => {
+    if (customText) onStepAnswer?.(currentStep.id, ids, customText);
+    else onStepAnswer?.(currentStep.id, ids);
+    const nextCustomAnswers = { ...customAnswers, [currentStep.id]: customText ?? "" };
+    if (!customText) delete nextCustomAnswers[currentStep.id];
     const nextAnswers = { ...answers, [currentStep.id]: ids };
     if (!finalStep) {
       setAnswers(nextAnswers);
+      setCustomAnswers(nextCustomAnswers);
       setStepIndex(currentIndex + 1);
       return;
     }
@@ -194,12 +207,16 @@ export function QuestionFlow({
     const completedAnswers = Object.fromEntries(
       Object.entries(nextAnswers).filter(([id]) => stepIds.has(id)),
     );
+    const completedCustomAnswers = Object.fromEntries(
+      Object.entries(nextCustomAnswers).filter(([id]) => stepIds.has(id)),
+    );
     setIsCompleting(true);
     try {
-      return Promise.resolve(onComplete(completedAnswers)).then(
+      return Promise.resolve(onComplete(completedAnswers, completedCustomAnswers)).then(
         () => {
           setAnswers(nextAnswers);
           setConfirmedAnswers(completedAnswers);
+          setConfirmedCustomAnswers(completedCustomAnswers);
         },
         (error) => {
           setIsCompleting(false);
@@ -269,6 +286,8 @@ export function QuestionFlow({
           options={currentStep.options}
           selectionMode={currentStep.selectionMode}
           defaultValue={currentAnswer}
+          customOption={currentStep.customOption}
+          defaultCustomText={customAnswers[currentStep.id]}
           minSelections={currentStep.minSelections}
           maxSelections={currentStep.maxSelections}
           onConfirm={confirm}

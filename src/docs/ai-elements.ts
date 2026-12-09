@@ -230,16 +230,16 @@ export function Example() {
   "AiOptionList": {
     "id": "ai-option-list",
     "title": "选项列表",
-    "description": "在对话中展示可选操作。",
-    "api": "预览演示逐步更新数据或状态，点击「重新播放」可重新观察。实际应用由宿主传入增量结果。",
-    "code": "import { OptionList } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <OptionList title=\"输出格式\" options={[{ id: \"summary\", label: \"摘要\" }, { id: \"report\", label: \"完整报告\" }]} />\n  );\n}"
+    "description": "在对话中展示可选操作，也可收集自由文本回答。",
+    "api": "传入 customOption 启用自由文本。onConfirm(ids, customText) 分别返回选项 ID 和去掉首尾空白的文本。多选中，非空文本占一个名额。通过 defaultCustomText 初始化输入，通过 choice 和 choiceCustomText 渲染已提交回执。",
+    "code": "import { OptionList } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <OptionList\n      options={[{ id: \"report\", label: \"报告\" }]}\n      customOption={{ placeholder: \"例如 CSV 文件\" }}\n      onConfirm={(ids, customText) => console.log({ ids, customText })}\n    />\n  );\n}"
   },
   "AiQuestionFlow": {
     "id": "ai-question-flow",
     "title": "问答流程",
-    "description": "分步收集用户的选项。",
-    "api": "预览演示逐步更新数据或状态，点击「重新播放」可重新观察。实际应用由宿主传入增量结果。",
-    "code": "import { QuestionFlow } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <QuestionFlow questions={[{ id: \"format\", prompt: \"你希望如何查看结果？\", options: [{ id: \"short\", label: \"摘要\" }, { id: \"full\", label: \"完整报告\" }] }]} />\n  );\n}"
+    "description": "分步收集预设选项和自由文本。",
+    "api": "对需要自由文本的题设置 customOption。onComplete(answers, customAnswers) 的两个对象都按题目 ID 索引。返回上一步会恢复已确认的文本。使用 defaultCustomAnswers 初始化，使用 choiceCustomAnswers 恢复已提交回执。",
+    "code": "import { QuestionFlow } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  return (\n    <QuestionFlow\n      steps={[{ id: \"format\", question: \"如何查看结果？\", options: [{ id: \"summary\", label: \"摘要\" }], customOption: {} }]}\n      onComplete={(answers, customAnswers) => console.log({ answers, customAnswers })}\n    />\n  );\n}"
   },
   "AiRecommendationCard": {
     "id": "ai-recommendation-card",
@@ -328,9 +328,9 @@ export function Example() {
   "AiToolCall": {
     "id": "ai-tool-call",
     "title": "工具调用",
-    "description": "展开查看工具的请求与结果。",
-    "api": "通过示例中的属性传入展示数据。",
-    "code": "import { useState } from \"react\";\nimport { ToolCall } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <ToolCall label=\"读取资料\" activeLabel=\"正在读取\" query=\"会议纪要\" request=\"查找项目会议记录\" result=\"找到一份会议纪要。\" running={false} open={open} onOpenChange={setOpen} />\n  );\n}"
+    "description": "展开查看工具请求和结果，并展示运行状态。",
+    "api": "运行中可用 elapsedLabel 传入格式化后的耗时。保持同一次调用的 React key 稳定，更新耗时会保留同一个运行圆环。",
+    "code": "import { useState } from \"react\";\nimport { ToolCall } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <ToolCall label=\"读取资料\" activeLabel=\"正在读取\" query=\"会议纪要\" request=\"查找项目会议记录\" result=\"找到一份会议纪要。\" running elapsedLabel=\"已运行 8 秒\" open={open} onOpenChange={setOpen} />\n  );\n}"
   },
   "AiToolGroup": {
     "id": "ai-tool-group",
@@ -370,8 +370,8 @@ export function Example() {
   "AiSlashCommands": {
     "id": "ai-slash-commands",
     "title": "斜杠命令",
-    "description": "展示可从输入栏调用的命令。",
-    "api": "通过示例中的属性传入展示数据。",
+    "description": "展示可从输入栏调用的命令，支持贴靠输入栏的浮层。",
+    "api": "会话输入框可直接配置 Composer 的 slashCommands。独立使用时，传入 popover 的 anchor、open 和 onOpenChange 使用浮层。菜单默认向上，空间不足时自动翻转并限高。collisionBoundary 可指定工作区边界。宿主通过输入触发、维护 activeName，并在 onSelect 中处理选中项。",
     "code": "import { useState } from \"react\";\nimport { FileText } from \"lucide-react\";\nimport { SlashCommands } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  const [active, setActive] = useState(\"\");\n  return (\n    <SlashCommands commands={[{ name: \"summary\", description: \"整理当前会话\", icon: FileText }]} activeName={active} onSelect={setActive} />\n  );\n}"
   },
   "AiImage": {
@@ -385,8 +385,8 @@ export function Example() {
     "id": "ai-composer",
     "title": "对话输入框",
     "description": "输入并发送消息，宿主提供会话运行时。",
-    "api": "用 AssistantRuntimeProvider 提供会话运行时。附件 adapter 或 addActions 启用加号菜单，听写 adapter 启用语音按钮。showAddButton 和 showVoiceButton 可分别设为 false 隐藏按钮。模型选择由 models、model 和 onModelChange 管理，位于语音和发送按钮左侧。MicrophoneDictationAdapter 使用麦克风录音，再点语音按钮会立即释放麦克风音轨，并调用宿主提供的 transcribe 生成草稿。Storybook 中文示例使用浏览器内的 Whisper，首次使用需要下载模型。宿主也可传入自己的听写 adapter。suggestions 提供 /、@、# 候选。",
-    "code": "import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from \"@assistant-ui/react\";\nimport { Composer, MarkdownText } from \"@xizhidev/design/ai-elements\";\n\nconst adapter = {\n  async run() {\n    return { content: [{ type: \"text\" as const, text: \"已收到消息。\\n\\n- 可以继续补充信息。\" }] };\n  },\n};\n\nfunction Response() {\n  return <MessagePrimitive.Parts components={{ Text: MarkdownText }} />;\n}\n\nexport function Example() {\n  const runtime = useLocalRuntime(adapter, {});\n  return (\n    <AssistantRuntimeProvider runtime={runtime}>\n      <div className=\"grid w-full max-w-md gap-3\">\n        <Composer placeholder=\"想问点什么？\" />\n      <ThreadPrimitive.Messages components={{ Message: Response }} />\n      </div>\n    </AssistantRuntimeProvider>\n  );\n}"
+    "api": "用 AssistantRuntimeProvider 提供会话运行时。附件 adapter 或 addActions 启用加号菜单，听写 adapter 启用语音按钮。showAddButton 和 showVoiceButton 可分别设为 false 隐藏按钮。模型选择由 models、model 和 onModelChange 管理，位于语音和发送按钮左侧。MicrophoneDictationAdapter 使用麦克风录音，再点语音按钮会立即释放麦克风音轨，并调用宿主提供的 transcribe 生成草稿。Storybook 中文示例使用浏览器内的 Whisper，首次使用需要下载模型。宿主也可传入自己的听写 adapter。suggestions 提供 /、@、# 候选。 设置 slashCommands.commands 后，在输入框起始位置键入 / 可搜索技能。方向键切换，回车或点击将命令填入草稿，Esc 关闭菜单。onSelect 可接收选中的命令名，collisionBoundary 可限制浮层范围。",
+    "code": "import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from \"@assistant-ui/react\";\nimport { FileText } from \"lucide-react\";\nimport { Composer, MarkdownText } from \"@xizhidev/design/ai-elements\";\n\nconst adapter = {\n  async run() {\n    return { content: [{ type: \"text\" as const, text: \"已收到消息。\\n\\n- 可以继续补充信息。\" }] };\n  },\n};\n\nfunction Response() {\n  return <MessagePrimitive.Parts components={{ Text: MarkdownText }} />;\n}\n\nexport function Example() {\n  const runtime = useLocalRuntime(adapter, {});\n  return (\n    <AssistantRuntimeProvider runtime={runtime}>\n      <div className=\"grid w-full max-w-md gap-3\">\n        <Composer placeholder=\"输入 / 查看技能\" slashCommands={{ commands: [{ name: \"summary\", description: \"整理会议纪要\", icon: FileText }] }} />\n      <ThreadPrimitive.Messages components={{ Message: Response }} />\n      </div>\n    </AssistantRuntimeProvider>\n  );\n}"
   },
   "AiMarkdownText": {
     "id": "ai-markdown-text",
