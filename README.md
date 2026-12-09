@@ -53,7 +53,9 @@ bun run storybook
 
 ## 贡献与发版
 
-组件或公开接口有变化时，同步更新对应的 Storybook 示例，在 [CHANGELOG](CHANGELOG.md) 的「未发布」下说明使用者能看到的变化。发版时更新 `package.json` 的版本，将对应条目移到该版本标题下。兼容修复使用 patch，兼容新增使用 minor，破坏性变更需显式记录并说明迁移方式。
+组件或公开接口有变化时，同步更新对应的 Storybook 示例，在 [CHANGELOG](CHANGELOG.md) 的「未发布」下说明使用者能看到的变化。含「未发布」条目的改动进入 `main` 后，GitHub Actions 自动升一个 patch、归档变更日志并通过 npm Trusted Publishing 发布，成功后创建对应的 `v*` tag。「未发布」为空时跳过自动发包。Storybook 继续由 Vercel 部署。
+
+指定版本时，先让 `main` 上的 `package.json` 和 changelog 包含该版本，再推送指向该提交的匹配 tag，例如 `v0.2.0`。如果自动发布中断，可以在 GitHub Actions 重新运行发布 workflow，或在 `main` 手动运行 **Publish npm package**，继续处理未完成的版本。回滚默认安装版本时，由 npm 管理员把 `latest` 指向上一个已发布版本。
 
 发布前运行：
 
