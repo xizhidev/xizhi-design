@@ -2,7 +2,7 @@
 
 <!-- 由 bun scripts/generate-skill-component-reference.ts 生成。内容来源为 src/docs/components.ts。 -->
 
-收录 145 条入口。按组件名、中文名或 Storybook ID 查找，再打开对应文件查看导入、接口和示例。
+收录 146 条入口。按组件名、中文名或 Storybook ID 查找，再打开对应文件查看导入、接口和示例。
 
 ## AI Element
 
@@ -21,7 +21,7 @@
 - [AiDaySeparator · 日期分隔](components/ai-day-separator.md) · `ai-day-separator`
 - [AiDiagram · 文本图示](components/ai-diagram.md) · `ai-diagram`
 - [AiDirectiveText · 指令文本](components/ai-directive-text.md) · `ai-directive-text`
-- [AiEmbeddedAppCard · MCP App 对话卡片](components/ai-embedded-app-card.md) · `ai-embedded-app-card`
+- [AiEmbeddedCard · 通用嵌入卡片](components/ai-embedded-app-card.md) · `ai-embedded-app-card`
 - [AiEmptyState · 空会话](components/ai-empty-state.md) · `ai-empty-state`
 - [AiErrorState · 错误状态](components/ai-error-state.md) · `ai-error-state`
 - [AiFlowGraph · 流程关系](components/ai-flow-graph.md) · `ai-flow-graph`
@@ -33,6 +33,7 @@
 - [AiLinkPreview · 链接预览](components/ai-link-preview.md) · `ai-link-preview`
 - [AiMarkdownText · 富文本渲染](components/ai-markdown-text.md) · `ai-markdown-text`
 - [AiMath · 数学公式](components/ai-math.md) · `ai-math`
+- [AiMcpAppFrame · MCP App 容器](components/ai-mcp-app-frame.md) · `ai-mcp-app-frame`
 - [AiMermaidDiagram · 流程图渲染](components/ai-mermaid-diagram.md) · `ai-mermaid-diagram`
 - [AiMessageActions · 消息操作](components/ai-message-actions.md) · `ai-message-actions`
 - [AiMessageBranches · 消息分支](components/ai-message-branches.md) · `ai-message-branches`

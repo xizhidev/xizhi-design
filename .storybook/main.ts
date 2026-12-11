@@ -8,7 +8,7 @@ import { exampleSourcePlugin } from './example-source';
 const config: StorybookConfig = {
   core: { disableTelemetry: true },
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
-  staticDirs: [{ from: '../skills', to: '/skills' }],
+  staticDirs: ['../public', { from: '../skills', to: '/skills' }],
   typescript: {
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {

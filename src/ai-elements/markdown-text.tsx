@@ -17,7 +17,7 @@ import DOMPurify from 'dompurify';
 import type { Element } from 'hast';
 import { toJsxRuntime, type Components } from 'hast-util-to-jsx-runtime';
 import { jsx, jsxs } from 'react/jsx-runtime';
-import { readMarkdownAst, type MarkdownAstCache } from './markdown-ast.js';
+import { readMarkdownAst, type MarkdownAstCache, type MarkdownLinkTransform } from './markdown-ast.js';
 import { scanMarkdownBlocks, type MarkdownBlock } from './markdown-blocks.js';
 import { MarkdownDiagram, MarkdownMath } from './markdown-enhancements.js';
 import { cn } from './cn.js';
@@ -26,6 +26,8 @@ import { InlineCitation, LinkPreview } from './content-elements.js';
 export type MarkdownTextProps = Partial<TextMessagePartProps> & {
   components?: Parameters<typeof memoizeMarkdownComponents>[0];
   componentsByLanguage?: MarkdownTextPrimitiveProps["componentsByLanguage"];
+  /** Rewrites Markdown anchor URLs before sanitization. Return undefined to remove the href. */
+  transformLinkHref?: MarkdownLinkTransform;
   onPublishHtml?: (code: string) => void;
   /** Reports layout size without controlling the conversation viewport. */
   onHeightChange?: (height: number) => void;
@@ -62,6 +64,7 @@ type BlockRenderOptions = {
   languages: MarkdownTextProps['componentsByLanguage'];
   cancelled: boolean;
   idPrefix: string;
+  transformLinkHref?: MarkdownLinkTransform;
 };
 
 function PlainSource({ raw }: { raw: string }) {
@@ -105,7 +108,7 @@ function BlockContent({ block, cache, options }: {
   cache?: MarkdownAstCache;
   options: BlockRenderOptions;
 }) {
-  const tree = readMarkdownAst(block, cache, options.idPrefix);
+  const tree = readMarkdownAst(block, cache, options.idPrefix, options.transformLinkHref);
   const {
     SyntaxHighlighter,
     CodeHeader: HeaderOverride,
@@ -198,6 +201,7 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({
   components,
   componentsByLanguage,
   onPublishHtml,
+  transformLinkHref,
   onHeightChange,
   virtualize = false,
 }) => {
@@ -209,7 +213,7 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({
   const streaming = status?.type === 'running';
   const cancelled = (status?.type === 'incomplete' && status.reason === 'cancelled') ||
     (messageStatus?.type === 'incomplete' && messageStatus.reason === 'cancelled');
-  const cache = useMemo<MarkdownAstCache | undefined>(() => cancelled ? undefined : new Map(), [cancelled, messageId]);
+  const cache = useMemo<MarkdownAstCache | undefined>(() => cancelled ? undefined : new Map(), [cancelled, messageId, transformLinkHref]);
   const stableComponents = useShallowStable(components);
   const stableLanguages = useShallowStable(componentsByLanguage);
   const idPrefix = useId() + '-';
@@ -218,7 +222,8 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({
     languages: stableLanguages,
     cancelled,
     idPrefix,
-  }), [stableComponents, stableLanguages, cancelled, idPrefix]);
+    transformLinkHref,
+  }), [stableComponents, stableLanguages, cancelled, idPrefix, transformLinkHref]);
   const blocks = useMemo(() => scanMarkdownBlocks(text, !streaming && !cancelled), [text, streaming, cancelled]);
   const root = useRef<HTMLDivElement>(null);
 

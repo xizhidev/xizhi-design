@@ -329,7 +329,7 @@ export function Example() {
     "id": "ai-tool-call",
     "title": "工具调用",
     "description": "展开查看工具请求和结果，并展示运行状态。",
-    "api": "运行中可用 elapsedLabel 传入格式化后的耗时。保持同一次调用的 React key 稳定，更新耗时会保留同一个运行圆环。",
+    "api": "运行中可用 elapsedLabel 传入格式化后的耗时。保持同一次调用的 React key 稳定，更新耗时会保留同一个运行圆环。结果保留换行，可通过 data-slot=tool-call-result 定制样式。",
     "code": "import { useState } from \"react\";\nimport { ToolCall } from \"@xizhidev/design/ai-elements\";\n\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <ToolCall label=\"读取资料\" activeLabel=\"正在读取\" query=\"会议纪要\" request=\"查找项目会议记录\" result=\"找到一份会议纪要。\" running elapsedLabel=\"已运行 8 秒\" open={open} onOpenChange={setOpen} />\n  );\n}"
   },
   "AiToolGroup": {
@@ -392,7 +392,7 @@ export function Example() {
     "id": "ai-markdown-text",
     "title": "富文本渲染",
     "description": "在消息文本插槽中渲染列表、链接和代码。",
-    "api": "默认从会话运行时读取内容和状态，也可直接传入 text 与 status。闭合块缓存解析结果，流式尾块使用宽松解析。代码高亮、Mermaid 和公式在闭合后加载。onHeightChange 上报高度，virtualize 可跳过已结束消息的屏外布局。HTML 预览与发布回调使用清洗后的内容。",
+    "api": "默认从会话运行时读取内容和状态，也可直接传入 text 与 status。闭合块缓存解析结果，流式尾块使用宽松解析。代码高亮、Mermaid 和公式在闭合后加载。onHeightChange 上报高度，virtualize 可跳过已结束消息的屏外布局。HTML 预览与发布回调使用清洗后的内容。transformLinkHref 在安全净化前改写 Markdown 链接，可将业务协议映射到应用路径。返回 undefined 移除链接地址。",
     "code": "import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from \"@assistant-ui/react\";\nimport { MarkdownText } from \"@xizhidev/design/ai-elements\";\n\nconst adapter = {\n  async run() {\n    return { content: [{ type: \"text\" as const, text: \"已收到消息。\\n\\n- 可以继续补充信息。\" }] };\n  },\n};\n\nfunction Response() {\n  return <MessagePrimitive.Parts components={{ Text: MarkdownText }} />;\n}\n\nexport function Example() {\n  const runtime = useLocalRuntime(adapter, {\n    initialMessages: [{ role: \"assistant\", content: \"**已完成**\\n\\n- 整理会议纪要\\n- 提取待办事项\" }],\n  });\n  return (\n    <AssistantRuntimeProvider runtime={runtime}>\n      <div className=\"grid w-full max-w-md gap-3\">\n        <ThreadPrimitive.Messages components={{ Message: Response }} />\n      </div>\n    </AssistantRuntimeProvider>\n  );\n}"
   },
   "AiThread": {

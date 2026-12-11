@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactN
 import { AppWindow, CircleAlert, LoaderCircle, Maximize, Minimize } from 'lucide-react';
 import { cn } from '../lib/cn.js';
 
-export type EmbeddedAppCardProps = Omit<ComponentPropsWithoutRef<'section'>, 'title'> & {
+export type EmbeddedCardProps = Omit<ComponentPropsWithoutRef<'section'>, 'title'> & {
   children?: ReactNode;
   heading?: ReactNode;
   statusText?: string;
@@ -15,7 +15,7 @@ export type EmbeddedAppCardProps = Omit<ComponentPropsWithoutRef<'section'>, 'ti
   fullscreen?: boolean;
 };
 
-export function EmbeddedAppCard({
+export function EmbeddedCard({
   children,
   heading,
   statusText,
@@ -27,7 +27,7 @@ export function EmbeddedAppCard({
   className,
   onKeyDown,
   ...sectionProps
-}: EmbeddedAppCardProps) {
+}: EmbeddedCardProps) {
   const card = useRef<HTMLElement>(null);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -110,3 +110,9 @@ export function EmbeddedAppCard({
     </section>
   );
 }
+
+/** @deprecated Use EmbeddedCard. */
+export const EmbeddedAppCard = EmbeddedCard;
+
+/** @deprecated Use EmbeddedCardProps. */
+export type EmbeddedAppCardProps = EmbeddedCardProps;

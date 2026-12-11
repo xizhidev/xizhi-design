@@ -8,19 +8,28 @@ import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 import type { MarkdownBlock } from './markdown-blocks.js';
 
+export type MarkdownLinkTransform = (href: string) => string | undefined;
+
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkMath)
   .use(remarkRehype, { allowDangerousHtml: true })
-  .use(() => (tree: Root) => {
-    function escapeRaw(children: RootContent[]) {
+  .use(() => (tree: Root, file) => {
+    const transformLinkHref = file.data.transformLinkHref as MarkdownLinkTransform | undefined;
+    function prepareNodes(children: RootContent[]) {
       children.forEach((child, index) => {
         if (child.type === 'raw') children[index] = { type: 'text', value: child.value };
-        if (child.type === 'element') escapeRaw(child.children);
+        if (child.type !== 'element') return;
+        if (child.tagName === 'a' && typeof child.properties.href === 'string' && transformLinkHref) {
+          const href = transformLinkHref(child.properties.href);
+          if (href === undefined) delete child.properties.href;
+          else child.properties.href = href;
+        }
+        prepareNodes(child.children);
       });
     }
-    escapeRaw(tree.children);
+    prepareNodes(tree.children);
   })
   .use(rehypeSanitize, {
     ...defaultSchema,
@@ -35,7 +44,7 @@ const processor = unified()
 
 export type MarkdownAstCache = Map<number, { raw: string; tree: Root }>;
 
-export function readMarkdownAst(block: MarkdownBlock, cache: MarkdownAstCache | undefined, idPrefix = ''): Root {
+export function readMarkdownAst(block: MarkdownBlock, cache: MarkdownAstCache | undefined, idPrefix = '', transformLinkHref?: MarkdownLinkTransform): Root {
   const cached = block.closed ? cache?.get(block.hash) : undefined;
   if (cached?.raw === block.raw) return cached.tree;
 
@@ -44,7 +53,7 @@ export function readMarkdownAst(block: MarkdownBlock, cache: MarkdownAstCache | 
     linkMode: 'text-only',
     katex: false,
   });
-  const tree = processor.runSync(processor.parse(text));
+  const tree = processor.runSync(processor.parse(text), { data: { transformLinkHref } });
   if (idPrefix) scopeFootnotes(tree.children, idPrefix);
   if (block.closed) cache?.set(block.hash, { raw: block.raw, tree });
   return tree;

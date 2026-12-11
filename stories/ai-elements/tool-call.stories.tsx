@@ -35,11 +35,30 @@ function RunningTool() {
   );
 }
 
+function CompletedTool() {
+  const [open, setOpen] = useState(true);
+  return (
+    <ToolCall
+      label="已提取待办"
+      activeLabel="正在提取待办"
+      query="会议记录"
+      request="提取待办事项"
+      result={"1. 确认上线时间\n2. 更新回归清单\n\n共找到两项待办。"}
+      running={false}
+      open={open}
+      onOpenChange={setOpen}
+    />
+  );
+}
+
 export const WorkExample: StoryObj = {
   name: "Work 对话示例",
   render: () => (
     <WorkConversationExample scenario="tool-call" executionOpen>
-      <RunningTool />
+      <div className="grid gap-3">
+        <RunningTool />
+        <CompletedTool />
+      </div>
     </WorkConversationExample>
   ),
 };
