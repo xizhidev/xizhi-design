@@ -70,17 +70,44 @@ export const components = {
     return { ...doc, code: "import '@xizhidev/design/blocknote.css';\n" + doc.code };
   })(),
 
-  AiEmbeddedAppCard: component(
-    'ai-embedded-app-card',
-    'MCP App 对话卡片',
-    '在助手回复里展示宿主已经渲染的交互界面，例如选择器或表单。',
-    'children 接收宿主渲染的内容。loading 显示加载状态，error 显示失败原因，fallback 提供原始工具结果。fullscreen 默认开启。MCP 资源加载、沙箱通信和会话草稿由宿主处理。',
-    {
-      imports: ['EmbeddedAppCard'],
-      packageName: '@xizhidev/design/ai-elements',
-      jsx: '<EmbeddedAppCard heading="交互预览"><button type="button">确认选择</button></EmbeddedAppCard>',
-    },
-  ),
+  AiEmbeddedCard: {
+    id: "ai-embedded-app-card",
+    title: "通用嵌入卡片",
+    description: "在对话里展示表单、数据面板、网页、地图或 MCP App。卡片提供统一的标题、状态和全屏交互。",
+    api: "children 接收 React 内容。heading 设置标题，loading、statusText 和 error 由宿主提供。fullscreen 控制卡片上的全屏入口。",
+    code: `import { EmbeddedCard, McpAppFrame } from "@xizhidev/design/ai-elements";
+
+export function ProjectFilter() {
+  return (
+    <EmbeddedCard heading="项目筛选">
+      <label><input type="checkbox" defaultChecked />只显示我负责的项目</label>
+    </EmbeddedCard>
+  );
+}
+
+export function EmbeddedTool({ sandboxUrl }: { sandboxUrl: string }) {
+  return (
+    <EmbeddedCard heading="披萨选择器">
+      <McpAppFrame title="披萨选择器沙箱" sandboxUrl={sandboxUrl} height={240} />
+    </EmbeddedCard>
+  );
+}`,
+  },
+  AiMcpAppFrame: {
+    id: "ai-mcp-app-frame",
+    title: "MCP App 容器",
+    description: "独立挂载应用沙箱，在对话、侧栏或工作区内渲染 MCP App。",
+    api: "sandboxUrl 和 sandboxDocument 接收宿主沙箱代理，appUrl 可为 HTTPS 页面创建双层 iframe。MCP 会话、资源读取和应用消息由宿主处理。",
+    code: `import { McpAppFrame } from "@xizhidev/design/ai-elements";
+
+export function AppPanel({ sandboxUrl }: { sandboxUrl: string }) {
+  return <McpAppFrame title="交互应用" sandboxUrl={sandboxUrl} height={460} />;
+}`,
+    composition: [
+      "披萨示例验证独立 iframe 的消息回传。",
+      "本地开发 Storybook 从 draw.io 与 Excalidraw 官方端点读取 UI 并显示示例工具结果。",
+    ].join("\n"),
+  },
   ...shadcnComponents,
   ...aiElementDocs,
   LineChart: component('ui-chart-line', '折线图', '可直接在业务页面中使用的折线图。', 'data 接收 label 和 value，height 设置绘图区高度，title 提供图表标题。',

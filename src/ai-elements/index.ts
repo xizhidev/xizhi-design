@@ -19,6 +19,7 @@ export * from './generative-ui.js';
 export * from './image.js';
 export * from './microphone-dictation.js';
 export * from './markdown-text.js';
+export * from './mcp-app-frame.js';
 export * from './mermaid-diagram.js';
 export { MermaidDiagram as MermaidDiagramPart } from './mermaid-diagram.aui.js';
 export * from './message-actions.js';

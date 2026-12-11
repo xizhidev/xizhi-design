@@ -1,9 +1,10 @@
 import { WorkConversationExample } from "./support/work-conversation-example.js";
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { Button } from "../../src/index.js";
 import type { Meta, StoryObj } from "@storybook/react";
 import { AssistantRuntimeProvider, MessagePrimitive, ThreadPrimitive, useLocalRuntime } from "@assistant-ui/react";
-import { MarkdownText } from "../../src/ai-elements/index.js";
+import { ArtifactCard, ArtifactPreview, MarkdownText, type MarkdownTextProps } from "../../src/ai-elements/index.js";
 
 const adapter = {
   async run() {
@@ -36,6 +37,8 @@ export default {
 } satisfies Meta;
 
 export const Preview: StoryObj = { name: "交互预览", render: () => <Example /> };
+
+const artifactHref = "sandbox:/mnt/data/release-review.pdf";
 
 const releaseReply = `## 支付接口灰度发布复盘
 
@@ -90,11 +93,16 @@ function decide({ errorRate, p95Ms, stableMinutes }: Metrics) {
   2. 抽查延迟最高的支付请求。
 - [ ] 下一次评估前确认回滚开关可用。
 
+### 复盘附件
+
+详细指标和监控截图见[支付接口灰度复盘报告（PDF）](${artifactHref})。
+
 [^window]: 本例按 15 分钟窗口计算，使用 22,500 次请求和 36 次失败。`;
 
 function ReplayableReleaseReply() {
   const runtime = useLocalRuntime(adapter);
   const [length, setLength] = useState(releaseReply.length);
+  const [replayId, setReplayId] = useState(0);
   const [cancelled, setCancelled] = useState(false);
   const playing = length < releaseReply.length && !cancelled;
 
@@ -107,6 +115,7 @@ function ReplayableReleaseReply() {
   }, [playing]);
 
   function replay() {
+    setReplayId((previous) => previous + 1);
     setCancelled(false);
     setLength(0);
   }
@@ -118,7 +127,7 @@ function ReplayableReleaseReply() {
           <Button size="sm" variant="outline" onClick={replay}>重新播放</Button>
           {playing && <Button size="sm" variant="ghost" onClick={() => setCancelled(true)}>停止播放</Button>}
         </div>
-        <MarkdownText text={releaseReply.slice(0, length)}
+        <ArtifactMarkdown key={replayId} text={releaseReply.slice(0, length)}
           status={cancelled ? { type: "incomplete", reason: "cancelled" } : { type: playing ? "running" : "complete" }} />
       </div>
     </AssistantRuntimeProvider>
@@ -165,3 +174,66 @@ function StreamingExample() {
 }
 
 export const Streaming: StoryObj = { name: "增量流式渲染", render: StreamingExample };
+
+const transformArtifactHref = (href: string) =>
+  href === artifactHref ? "#artifact-report" : href;
+
+const reportTitle = "支付接口灰度复盘报告";
+const reportName = "release-review.pdf";
+const samplePdf = new URL("./support/artifact-fixtures/review-notes.pdf", import.meta.url).href;
+const samplePage = new URL("./support/artifact-fixtures/review-1.png", import.meta.url).href;
+
+function ArtifactMarkdown({ text, status }: Pick<MarkdownTextProps, "text" | "status">) {
+  const [opened, setOpened] = useState(false);
+  const showCard = status?.type !== "running" && text?.includes(artifactHref);
+  const openPreview = () => setOpened(true);
+
+  return (
+    <div className={opened ? "grid min-w-0 items-start gap-4 lg:grid-cols-2" : undefined}>
+      <div className="grid min-w-0 gap-3">
+        <MarkdownText
+          text={text}
+          status={status}
+          transformLinkHref={transformArtifactHref}
+          components={{
+            a: ({ href, children, title, className }) => href === "#artifact-report"
+              ? <button type="button" className="text-primary underline underline-offset-2" onClick={openPreview}>{children}</button>
+              : <a href={href} title={title} className={className}>{children}</a>,
+          }}
+        />
+        {showCard && (
+          <div className="relative w-full max-w-xs">
+            <ArtifactCard title={reportTitle} kind="PDF" description={reportName} />
+            <button
+              type="button"
+              aria-label={`预览${reportTitle}`}
+              className="absolute inset-0 cursor-pointer rounded-[20px] focus-visible:outline-2 focus-visible:outline-ring"
+              onClick={openPreview}
+            />
+          </div>
+        )}
+      </div>
+      {opened && (
+        <aside aria-label="产物预览" className="grid min-w-0 gap-2 rounded-xl border p-3">
+          <header className="flex items-center justify-between gap-2">
+            <strong>产物预览</strong>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label="关闭预览" title="关闭预览" onClick={() => setOpened(false)}>
+              <X aria-hidden="true" />
+            </Button>
+          </header>
+          <ArtifactPreview
+            status="ready"
+            artifact={{
+              id: "release-review",
+              name: reportName,
+              kind: "pdf",
+              pages: [{ id: "cover", url: samplePage, label: "示例报告第 1 页" }],
+              pdfUrl: samplePdf,
+              downloadUrl: samplePdf,
+            }}
+          />
+        </aside>
+      )}
+    </div>
+  );
+}
