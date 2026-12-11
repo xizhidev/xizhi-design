@@ -2,6 +2,8 @@
 
 ## 未发布
 
+## 0.1.3
+
 - MarkdownText 支持净化前改写链接，ToolCall 保留结果换行。
 - 新增独立 McpAppFrame 文档和远程示例。EmbeddedCard 支持通用内容，兼容原名称，并新增网页与本地交互地图预览。
 
